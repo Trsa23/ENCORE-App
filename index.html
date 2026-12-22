@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ENCOR in short rounds</title>
-<meta name="claude:search" content="Study app for Cisco ENCOR 350-401 v1.2 in simple English, chapter by chapter from zero. Each round has short cards, exam-style questions and a small terminal where you type real IOS commands. The home screen is a rack of switches where every port is a lesson. Flashcards, quiz, CLI simulator, spaced review.">
+<meta name="claude:search" content="Study app for Cisco ENCOR 350-401 v1.2 in simple English, chapter by chapter from zero, with a switch to Serbian. Each round has short cards, exam-style questions and a small terminal where you type real IOS commands. The home screen is a rack of switches where every port is a lesson. Flashcards, quiz, CLI simulator, spaced review.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f21);--ink:light-dark(#10292b,#e9f2f0);--soft:light-dark(#4b6365,#a5bcba);--line:light-dark(#cfdcda,#28484a);--deep:#0d3b3f;--hot:#ff7a1a;--ok:light-dark(#137a3a,#5fd88a);--bad:light-dark(#b3261e,#ff9a8f);--tint:light-dark(#eaf3f1,#14343a)}
@@ -16,6 +16,7 @@ a{color:inherit}button{font:600 17px/1.2 Barlow,system-ui,sans-serif;min-height:
 .wrap{width:100%;max-width:860px;margin-inline:auto;padding-inline:max(16px,4vw)}
 pre{margin:0;overflow-x:auto;background:#0a2629;color:#d9f3ea;border-radius:8px;padding:14px;font:13.5px/1.55 "IBM Plex Mono",monospace}
 code{font:.92em "IBM Plex Mono",monospace;overflow-wrap:anywhere}[hidden]{display:none!important}
+.lang{flex:none;display:flex;padding:0;min-height:44px;border:1.5px solid currentColor;overflow:hidden}.lang span{padding:11px 11px}.lang .on{background:var(--hot);color:#1d0d00}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -23,6 +24,7 @@ code{font:.92em "IBM Plex Mono",monospace;overflow-wrap:anywhere}[hidden]{displa
 <main id="home">
 <style>
 .top{background:var(--deep);color:#fff;padding-block:32px 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .top p{margin:10px 0 0;max-width:46ch;color:#cfe5e1}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
 .go .main{flex:1 1 100%;font-size:19px;min-height:56px}.go .ghost{flex:1 1 140px}
@@ -30,27 +32,28 @@ code{font:.92em "IBM Plex Mono",monospace;overflow-wrap:anywhere}[hidden]{displa
 .unit{background:linear-gradient(#dfe5e4,#b9c4c3);border-radius:10px;padding:14px;color:#10292b;box-shadow:0 8px 0 #072528;margin-top:22px}
 .unit h2{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px}
 .rst{font-size:15px;min-height:44px;padding:4px 0;margin:-8px 0 4px;text-decoration:underline;text-underline-offset:3px}
+.unit h3{font-size:15px;margin:14px 0 8px;padding-top:12px;border-top:1px solid #8c9b99}
 .ports{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px 10px}
 .ports button{padding:0 0 4px;min-height:0;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:4px}
 .ports svg{width:100%;max-width:92px;display:block}
 .plan{padding-block:36px 56px;display:grid;gap:12px}#sync{font-size:14px;color:var(--soft)}
 </style>
 <section class="top"><div class="wrap">
-<h1>ENCOR in short rounds</h1>
-<p>Exam 350-401, version 1.2. Learn, answer, type the commands. You can stop at any card and continue later.</p>
+<div class="head"><h1 id="title"></h1><button class="lang"></button></div>
+<p id="lead">Exam 350-401, version 1.2. Learn, answer, type the commands. You can stop at any card and continue later.</p>
 <div class="meter"><i id="fill"></i></div><span id="count"></span>
 <div class="go"><button class="main" id="start"></button><button class="ghost" id="rev"></button><button class="ghost" id="labs">Type commands</button><button class="ghost" id="test">Test, 20 questions</button></div>
 <div id="rack"></div>
 </div></section>
-<div class="wrap plan"><h2>What is left out</h2>
-<p>Wireless, 802.1X, MAB and WebAuth are in your book but not in the v1.2 exam topics. VTP details, GLBP, zone-based firewall and NFV are left out for the same reason.</p>
-<h2>What to add before the exam</h2>
-<p>Build the commands in a real lab too (Cisco Modeling Labs, EVE-NG or GNS3), and do full practice exams in the last weeks. The terminal here checks your typing, it is not a real router.</p>
-<h2>Start over</h2><p>To repeat one lesson, open its port again. To clear a chapter, use Reset chapter on its switch.</p><p><button class="ghost" id="all">Reset everything</button></p>
+<div class="wrap plan"><h2 id="h_out"></h2>
+<p id="p_out">Wireless, 802.1X, MAB and WebAuth are in your book but not in the v1.2 exam topics. VTP details, GLBP, zone-based firewall and NFV are left out for the same reason.</p>
+<h2 id="h_add"></h2>
+<p id="p_add">Build the commands in a real lab too (Cisco Modeling Labs, EVE-NG or GNS3), and do full practice exams in the last weeks. The terminal here checks your typing, it is not a real router.</p>
+<h2 id="h_over"></h2><p id="p_over">To repeat one lesson, open its port again. To clear a chapter, use Reset chapter on its switch.</p><p><button class="ghost" id="all">Reset everything</button></p>
 <p id="sync">Progress is saved in this browser.</p></div></main>
 
 <main id="list" hidden><style>#list{padding-block:16px 48px}#list ul{list-style:none;margin:16px 0 0;padding:0}#list li button{width:100%;text-align:left;border-top:1px solid var(--line);border-radius:0;padding-inline:0;display:flex;justify-content:space-between;gap:12px}#list li span{color:var(--soft);font-weight:500}</style>
-<div class="wrap"><button class="ghost" id="lback">Back</button><h2 style="margin-top:20px">Type commands</h2><p>Pick an exercise. Short forms work, as on a real device.</p><ul id="lablist"></ul></div></main>
+<div class="wrap"><button class="ghost" id="lback">Back</button><h2 id="h_labs" style="margin-top:20px"></h2><p id="p_labs">Pick an exercise. Short forms work, as on a real device.</p><ul id="lablist"></ul></div></main>
 
 <main id="play" hidden>
 <style>
@@ -72,10 +75,11 @@ code{font:.92em "IBM Plex Mono",monospace;overflow-wrap:anywhere}[hidden]{displa
 .tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{flex:1 1 130px}#task{font-weight:600}
 .foot{position:sticky;bottom:0;background:var(--bg);padding-block:10px 16px;display:flex;gap:10px}.foot .main{flex:1}
 </style>
-<div class="wrap bar"><button id="quit">&larr; All lessons</button><div id="steps" aria-hidden="true"></div></div>
+<div class="wrap bar"><button id="quit">&larr; All lessons</button><div id="steps" aria-hidden="true"></div><button class="lang"></button></div>
 <div class="wrap" id="card"></div>
 <div class="wrap foot"><button class="ghost" id="back">Back</button><button class="main" id="next">Next</button></div>
 </main>
 
-<script src="h.js"></script><script src="l1.js"></script><script src="l2.js"></script><script src="l3.js"></script><script src="l4.js"></script><script src="l5.js"></script>
+<script src="h.js"></script><script src="l1.js"></script><script src="l2.js"></script><script src="l3.js"></script><script src="l4.js"></script><script src="l5.js"></script><script src="sr1.js"></script><script src="sr2.js"></script><script src="sr3.js"></script><script src="sr4.js"></script>
+<script src="d1.js"></script><script src="d2.js"></script>
 <script src="app.js"></script></body></html>

@@ -1,6 +1,17 @@
 {
 const CH={1:'Packet forwarding',2:'Spanning Tree',3:'STP protection',4:'MST',5:'Trunks and EtherChannel',6:'IP routing',7:'EIGRP',8:'OSPF',9:'Advanced OSPF',10:'OSPFv3',11:'BGP',12:'Advanced BGP',13:'Multicast',14:'QoS',15:'IP services',16:'Overlay tunnels',22:'Network architecture',23:'SD-Access and SD-WAN',24:'Network assurance',25:'Security design',26:'Device security',27:'Virtualization',28:'Programmability',29:'Automation tools'};
-const VERB={do:'be able to configure or fix it',know:'be able to explain it',base:'you need it for everything else'};
+const CHS={1:'Kako ide paket',2:'Spanning Tree',3:'STP zaštita',4:'MST',5:'Trunk i EtherChannel',6:'IP rutiranje',7:'EIGRP',8:'OSPF',9:'Napredni OSPF',10:'OSPFv3',11:'BGP',12:'Napredni BGP',13:'Multicast',14:'QoS',15:'IP servisi',16:'Overlay tuneli',22:'Arhitektura mreže',23:'SD-Access i SD-WAN',24:'Nadzor mreže',25:'Bezbednosni dizajn',26:'Zaštita uređaja',27:'Virtualizacija',28:'Programiranje mreže',29:'Alati za automatizaciju'};
+const VERB={do:['be able to configure or fix it','moraš umeti da podesiš ili popraviš'],know:['be able to explain it','moraš umeti da objasniš'],base:['you need it for everything else','treba ti za sve ostalo']};
+// interface texts: key -> [English, Serbian]
+const UI={title:['ENCOR in short rounds','ENCOR po malo'],lead:['Exam 350-401, version 1.2. Learn, answer, type the commands. You can stop at any card and continue later.','Ispit 350-401, verzija 1.2. Učiš, odgovaraš, kucaš komande. Možeš da staneš na bilo kojoj kartici i nastaviš kasnije.'],
+labs:['Type commands','Kucaj komande'],test:['Test, 20 questions','Test, 20 pitanja'],h_out:['What is left out','Šta je izostavljeno'],p_out:['Wireless, 802.1X, MAB and WebAuth are in your book but not in the v1.2 exam topics. VTP details, GLBP, zone-based firewall and NFV are left out for the same reason.','Wireless, 802.1X, MAB i WebAuth su u tvojoj knjizi, ali nisu u temama za v1.2. Iz istog razloga nema ni detalja o VTP-u, GLBP-a, zone-based firewall-a i NFV-a.'],
+h_add:['What to add before the exam','Šta dodaj pred ispit'],p_add:['Build the commands in a real lab too (Cisco Modeling Labs, EVE-NG or GNS3), and do full practice exams in the last weeks. The terminal here checks your typing, it is not a real router.','Komande isprobaj i u pravom labu (Cisco Modeling Labs, EVE-NG ili GNS3), a poslednjih nedelja radi cele probne testove. Terminal ovde proverava kucanje, nije pravi ruter.'],
+h_over:['Start over','Kreni ispočetka'],p_over:['To repeat one lesson, open its port again. To clear a chapter, use Reset chapter on its switch.','Da ponoviš jednu lekciju, otvori njen port ponovo. Da vratiš poglavlje na nulu, klikni Resetuj poglavlje na njegovom sviču.'],
+all:['Reset everything','Resetuj sve'],lback:['Back','Nazad'],h_labs:['Type commands','Kucaj komande'],p_labs:['Pick an exercise. Short forms work, as on a real device.','Izaberi vežbu. Rade i skraćenice, kao na pravom uređaju.'],quit:['\u2190 All lessons','\u2190 Sve lekcije'],back:['Back','Nazad']};
+const LK='encor-lang';let lang='en';try{lang=localStorage.getItem(LK)=='sr'?'sr':'en'}catch(e){}
+const tr=(e,x)=>lang=='sr'?x:e;
+// a lesson in the chosen language; command blocks and drawings are shared
+const V=l=>{const x=lang=='sr'&&SR[l.id];if(!x)return l;return{...l,...x,q:x.q.map((q,i)=>[q[0],q[1],q[2],l.q[i][3]]),k:l.k&&[x.k[0],...l.k.slice(1)],c:x.c.map((c,j)=>{const e=l.c[j],pre=((e[1]+(e[2]||'')).match(/<pre>[\s\S]*?<\/pre>/g)||[]).join(''),f=h=>h.replace(/@/g,()=>pre);return[c[0],f(c[1]),c[2]!=null?f(c[2]):c[1].includes('@')?'':e[2]]})}};
 const $=i=>document.getElementById(i),KEY='encor-v1',RK='encor-round',GAP=[1,2,4,9,20];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -15,10 +26,11 @@ const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
 const at=v=>v<1e6?v*864e5:v;
 const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];for(const k of [0,1,2,3,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
 const merge=o=>{if(!o)return;for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean()};
+let syn=0;const synced=()=>$('sync').textContent=syn?tr('Progress is saved to your account, so it follows you between phone and laptop.','Napredak je sačuvan na tvom nalogu, pa te prati i na telefonu i na laptopu.'):tr('Progress is saved only in this browser for now.','Napredak je za sada sačuvan samo u ovom pregledaču.');
 async function sync(){
   if(!remote)return;if(busy){again=true;return}busy=true;
-  try{const s=await remote.get();if(!s.metadata?.fromCache){merge(s.exists?s.data():null);await remote.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Progress is saved to your account, so it follows you between phone and laptop.'}write(KEY,S);if(!R&&$('list').hidden)home()}
-  catch(e){$('sync').textContent='Progress is saved only in this browser for now.'}
+  try{const s=await remote.get();if(!s.metadata?.fromCache){merge(s.exists?s.data():null);await remote.set(JSON.parse(JSON.stringify(S)));syn=1;synced()}write(KEY,S);if(!R&&$('list').hidden)home()}
+  catch(e){syn=0;synced()}
   busy=false;if(again){again=false;sync()}
 }
 const save=()=>{write(KEY,S);sync()};
@@ -26,35 +38,39 @@ const due=()=>Object.values(QS).filter(x=>S.q[x.k]&&S.q[x.k].due<=day()).sort((a
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const quiz=k=>({t:'q',k,o:mix([0,1,2]),a:null}),lab=id=>({t:'k',id,i:0,log:[],hint:0,miss:0,ok:false});
 const grade=(k,good)=>{const p=S.q[k]?.box??-1,b=good?Math.min(p+1,4):0;S.q[k]={box:b,due:day()+GAP[b],t:Date.now()};save()};
+function paint(){document.documentElement.lang=lang=='sr'?'sr-Latn':'en';for(const k in UI)$(k)&&($(k).textContent=UI[k][lang=='sr'?1:0]);document.querySelectorAll('.lang').forEach(b=>{b.innerHTML=`<span class="${lang=='en'?'on':''}">EN</span><span class="${lang=='sr'?'on':''}">SR</span>`;b.setAttribute('aria-label',tr('Language: English. Switch to Serbian','Jezik: srpski. Prebaci na engleski'))})}
+function flip(){lang=lang=='sr'?'en':'sr';try{localStorage.setItem(LK,lang)}catch(e){}paint();if(R)draw();else if(!$('list').hidden)labs();else home()}
 const show=id=>['home','list','play'].forEach(x=>$(x).hidden=x!=id);
 
+L.sort((a,b)=>a.ch-b.ch||(a.lvl||1)-(b.lvl||1));
 /* ---------- home ---------- */
 const port=l=>{const d=S.done[l.id]!=null;
- return `<button data-id="${l.id}" aria-label="${l.n}${d?', done':''}"><svg viewBox="0 0 80 62" aria-hidden="true"><rect x="2" y="2" width="76" height="58" rx="5" fill="#8c9b99"/><path d="M12 54V22H26V13H54V22H68V54Z" fill="#132c2e"/>${d?'<path d="M22 62V30H58V62Z" fill="#ff7a1a"/><path d="M33 30V22H47V30Z" fill="#ffb27a"/>':[24,31,38,45,52].map(x=>`<path d="M${x} 46V54" stroke="#d9b24a" stroke-width="3"/>`).join('')}<circle cx="11" cy="10" r="4.5" fill="${d?'#3dff86':'#40504f'}"/></svg>${l.n}</button>`};
+ return `<button data-id="${l.id}" aria-label="${V(l).n}${d?', '+tr('done','završeno'):''}"><svg viewBox="0 0 80 62" aria-hidden="true"><rect x="2" y="2" width="76" height="58" rx="5" fill="#8c9b99"/><path d="M12 54V22H26V13H54V22H68V54Z" fill="#132c2e"/>${d?'<path d="M22 62V30H58V62Z" fill="#ff7a1a"/><path d="M33 30V22H47V30Z" fill="#ffb27a"/>':[24,31,38,45,52].map(x=>`<path d="M${x} 46V54" stroke="#d9b24a" stroke-width="3"/>`).join('')}<circle cx="11" cy="10" r="4.5" fill="${d?'#3dff86':'#40504f'}"/></svg>${V(l).n}</button>`};
+const nm=n=>({Test:'Test',Review:tr('Review','Ponavljanje'),Commands:tr('Commands','Komande')})[n]||n;
 const touched=l=>S.done[l.id]!=null||[0,1,2,3,'k'].some(k=>S.q[l.id+k]);
 function reset(a){const t=Date.now();for(const l of a)S.rs[l.id]=t;clean();if(saved?.id&&a.some(l=>l.id==saved.id)){saved=null;write(RK,null)}save();home()}
 let armed=null,tm;
 // first tap asks, second tap within 5 seconds resets
-function ask(b,a){if(armed==b)return armed=null,clearTimeout(tm),reset(a);if(armed)armed.textContent=armed.dataset.t;armed=b;b.dataset.t=b.textContent;b.textContent='Tap again to reset';clearTimeout(tm);tm=setTimeout(()=>{if(armed){armed.textContent=armed.dataset.t;armed=null}},5000)}
-function home(){armed=null;
+function ask(b,a){if(armed==b)return armed=null,clearTimeout(tm),reset(a);if(armed)armed.textContent=armed.dataset.t;armed=b;b.dataset.t=b.textContent;b.textContent=tr('Tap again to reset','Klikni opet za reset');clearTimeout(tm);tm=setTimeout(()=>{if(armed){armed.textContent=armed.dataset.t;armed=null}},5000)}
+function home(){armed=null;synced();
  show('home');const n=L.filter(l=>S.done[l.id]!=null).length,nx=L.find(l=>S.done[l.id]==null),d=due().length;
- $('rack').innerHTML=Object.keys(CH).map(Number).map(c=>{const a=L.filter(l=>l.ch==c);return `<section class="unit"><h2><span>${c}. ${CH[c]}</span><span>${a.filter(l=>S.done[l.id]!=null).length}/${a.length}</span></h2>${a.some(touched)?`<button class="rst" data-reset="${c}">Reset chapter</button>`:''}<div class="ports">${a.map(port).join('')}</div></section>`}).join('');
- $('fill').style.width=100*n/L.length+'%';$('count').textContent=`${n} of ${L.length} lessons done`;
- $('start').textContent=saved?`Continue: ${saved.id?L[byId(saved.id)].n:saved.name}`:nx?`Start: ${nx.n}`:'All lessons done. Take a test';
- $('rev').textContent=`Review (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
+ $('rack').innerHTML=Object.keys(CH).map(Number).map(c=>{const a=L.filter(l=>l.ch==c);return `<section class="unit"><h2><span>${c}. ${tr(CH,CHS)[c]}</span><span>${a.filter(l=>S.done[l.id]!=null).length}/${a.length}</span></h2>${a.some(touched)?`<button class="rst" data-reset="${c}">${tr('Reset chapter','Resetuj poglavlje')}</button>`:''}<div class="ports">${a.filter(l=>!l.lvl).map(port).join('')}</div>${a.some(l=>l.lvl)?`<h3>${tr("Level 2: find the fault","Nivo 2: nađi grešku")}</h3><div class="ports">${a.filter(l=>l.lvl).map(port).join("")}</div>`:""}</section>`}).join('');
+ $('fill').style.width=100*n/L.length+'%';$('count').textContent=tr(`${n} of ${L.length} lessons done`,`${n} od ${L.length} lekcija završeno`);
+ $('start').textContent=saved?`${tr('Continue','Nastavi')}: ${saved.id?V(L[byId(saved.id)]).n:nm(saved.name)}`:nx?`${tr('Start','Kreni')}: ${V(nx).n}`:tr('All lessons done. Take a test','Sve lekcije su gotove. Uradi test');
+ $('rev').textContent=`${tr('Review','Ponovi')} (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
 }
-function begin(id){const l=L[byId(id)];R={id,p:0,s:[...due().filter(x=>x.l!==l).slice(0,3).map(x=>quiz(x.k)),...l.c.map((_,j)=>({t:'c',j})),{t:'w'},...l.q.map((_,j)=>quiz(l.id+j)),...(l.k?[lab(l.id)]:[]),{t:'end'}]};draw()}
+function begin(id){const l=L[byId(id)];R={id,p:0,s:[...due().filter(x=>x.l!==l).slice(0,3).map(x=>quiz(x.k)),...l.c.map((_,j)=>({t:'c',j})),...(l.w?[{t:'w'}]:[]),...l.q.map((_,j)=>quiz(l.id+j)),...(l.k?[lab(l.id)]:[]),{t:'end'}]};draw()}
 const set=(name,s)=>{R={id:null,name,p:0,s:[...s,{t:'end'}]};draw()};
 const test=()=>{const d=Object.values(QS).filter(x=>S.done[x.l.id]!=null);set('Test',mix(d.length>=20?d:Object.values(QS)).slice(0,20).map(x=>quiz(x.k)))};
-function labs(){show('list');$('lablist').innerHTML=L.filter(l=>l.k).map(l=>`<li><button data-id="${l.id}">${esc(l.k[0])}<span>${S.q[l.id+'k']?.box>=0?(S.q[l.id+'k'].box?'done':'try again'):l.n}</span></button></li>`).join('');scrollTo(0,0)}
+function labs(){show('list');$('lablist').innerHTML=L.filter(l=>l.k).map(l=>`<li><button data-id="${l.id}">${esc(V(l).k[0])}<span>${S.q[l.id+'k']?.box>=0?(S.q[l.id+'k'].box?tr('done','urađeno'):tr('try again','probaj opet')):V(l).n}</span></button></li>`).join('');scrollTo(0,0)}
 
 /* ---------- terminal ---------- */
 const MODES=[[/^configure terminal/,'config'],[/^interface range/,'config-if-range'],[/^interface/,'config-if'],[/^router/,'config-router'],[/^vlan \d/,'config-vlan'],[/^line/,'config-line'],[/^ip access-list ext/,'config-ext-nacl'],[/^ip access-list sta/,'config-std-nacl'],[/^route-map/,'config-route-map'],[/^class-map/,'config-cmap'],[/^policy-map/,'config-pmap'],[/^class /,'config-pmap-c'],[/^ip sla \d/,'config-ip-sla'],[/^icmp-echo/,'config-ip-sla-echo'],[/^flow record/,'config-flow-record'],[/^flow monitor/,'config-flow-monitor'],[/^vrf definition/,'config-vrf'],[/^spanning-tree mst conf/,'config-mst'],[/^crypto ipsec transform/,'cfg-crypto-trans'],[/^crypto ipsec profile/,'ipsec-profile'],[/^tacacs server/,'config-server-tacacs'],[/^event manager applet/,'config-applet'],[/^control-plane/,'config-cp'],[/^track \d/,'config-track']];
-function steps(l){const o=[],h=l.k[1];let m='';const push=(t,c)=>o.push({t,c,p:h+(m?`(${m})`:'')+'#'});
- for(const s of l.k.slice(2)){const i=s.indexOf('|'),t=s.slice(0,i),g=s[i+1]=='^',c=s.slice(i+1).split('~').map(x=>x.replace(/^\^/,''));
+function steps(l){const o=[],h=l.k[1],x=lang=='sr'&&SR[l.id]?.k;let m='';const push=(t,c)=>o.push({t,c,p:h+(m?`(${m})`:'')+'#'});
+ for(const [j,s] of l.k.slice(2).entries()){const i=s.indexOf('|'),t=x?x[j+1]:s.slice(0,i),g=s[i+1]=='^',c=s.slice(i+1).split('~').map(x=>x.replace(/^\^/,''));
   const ex=/^(show|ping|traceroute|debug|undebug|event manager run)\b/.test(c[0]);
-  if(!ex&&!m){push('Enter configuration mode',['configure terminal']);m='config'}
-  if(ex&&m){push('Leave configuration mode',['end']);m=''}
+  if(!ex&&!m){push(tr('Enter configuration mode','Uđi u režim za podešavanje'),['configure terminal']);m='config'}
+  if(ex&&m){push(tr('Leave configuration mode','Izađi iz režima za podešavanje'),['end']);m=''}
   push(t,c);if(!ex){const e=/^address-family/.test(c[0])?(m=='config-vrf'?'config-vrf-af':'config-router-af'):MODES.find(x=>x[0].test(c[0]))?.[1];m=e||(g?'config':m)}}
  return o}
 const norm=s=>s.trim().replace(/["“”]/g,'').replace(/\b(gigabitethernet|gigabit|gig|gi|g)\s*(?=\d)/gi,'gi').replace(/\b(loopback|loop|lo)\s*(?=\d)/gi,'lo').replace(/\b(tunnel|tun|tu)\s*(?=\d)/gi,'tu').replace(/\b(port-channel|po)\s*(?=\d)/gi,'po').replace(/\bvlan(?=\d)/gi,'vlan ').replace(/\s*-\s*(?=\d)/g,'-').replace(/\s*,\s*/g,',').split(/\s+/);
@@ -74,25 +90,25 @@ function help(full){const s=R.s[R.p],c=steps(L[byId(s.id)])[s.i];if(!c)return;co
  s.log.push('! '+w.slice(0,s.hint).join(' ')+(s.hint<w.length?' ...':''));term()}
 function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];if(R.p)write(RK,R);
  $('log').textContent=s.log.join('\n');$('log').scrollTop=1e6;$('tform').hidden=$('tools').hidden=s.ok;
- $('task').textContent=s.ok?(s.miss?'Done. Try it again tomorrow without showing the command.':'Done, all by yourself.'):`${s.i+1} of ${st.length}: ${c.t}`;
+ $('task').textContent=s.ok?(s.miss?tr('Done. Try it again tomorrow without showing the command.','Gotovo. Probaj sutra opet, bez prikazane komande.'):tr('Done, all by yourself.','Gotovo, sve si sam.')):`${s.i+1} ${tr('of','od')} ${st.length}: ${c.t}`;
  if(!s.ok){$('prompt').textContent=c.p;$('cmd').value='';$('cmd').focus({preventScroll:true})}
- $('next').textContent=s.ok?'Next':'Skip';if(s.ok)$('next').focus({preventScroll:true})}
+ $('next').textContent=s.ok?tr('Next','Dalje'):tr('Skip','Preskoči');if(s.ok)$('next').focus({preventScroll:true})}
 
 /* ---------- round ---------- */
 function draw(){
- const s=R.s[R.p],l=R.id?L[byId(R.id)]:null;show('play');if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
+ const s=R.s[R.p],l=R.id?V(L[byId(R.id)]):null;show('play');if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
 
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
- $('back').hidden=!R.p||s.t=='end';$('next').hidden=false;$('next').textContent='Next';let h='';
- if(s.t=='c'){const c=l.c[s.j];h=`<p class="lab">${s.j?`${l.n}, card ${s.j+1} of ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?'Exam topic '+l.x:'Basics'}: ${VERB[l.v]}`}</p><h2 tabindex="-1">${c[0]}</h2>${c[1].startsWith('<pre')||c[1].startsWith('<div')?c[1]:`<div><p>${c[1].replace(/<div class="scroll">|<pre>/,m=>'</p></div>'+m)}${/<div class="scroll">|<pre>/.test(c[1])?'':'</p></div>'}`}${c[2]||''}`}
- if(s.t=='w')h=`<p class="lab">On the job</p><h2 tabindex="-1">Where you will meet it</h2><p>${l.w}</p>`;
- if(s.t=='q'){const x=QS[s.k],old=x.l!==l;
-  h=`<p class="lab">${!l?(R.name+': '+x.l.n):old?'Review: '+x.l.n:s.r?'Once more':'Check yourself'}</p><h2 tabindex="-1">${esc(x.q[0])}</h2><div class="opts">${s.o.map(o=>`<button data-o="${o}" ${s.a!=null?'disabled':''} class="${s.a!=null?(o==0?'good':o==s.a?'wrong':''):''}">${esc(x.q[1][o])}</button>`).join('')}</div><div aria-live="polite" class="why">${s.a!=null?`<p><b>${s.a==0?'Correct.':'Not this one.'}</b>${esc(x.q[2])}</p>`:''}</div>`;
+ $('back').hidden=!R.p||s.t=='end';$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
+ if(s.t=='c'){const c=l.c[s.j];h=`<p class="lab">${s.j?`${l.n}, ${tr('card','kartica')} ${s.j+1} ${tr('of','od')} ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}`}</p><h2 tabindex="-1">${c[0]}</h2>${c[1].startsWith('<pre')||c[1].startsWith('<div')?c[1]:`<div><p>${c[1].replace(/<div class="scroll">|<pre>/,m=>'</p></div>'+m)}${/<div class="scroll">|<pre>/.test(c[1])?'':'</p></div>'}`}${c[2]||''}`}
+ if(s.t=='w')h=`<p class="lab">${tr('On the job','Na poslu')}</p><h2 tabindex="-1">${tr('Where you will meet it','Gde ćeš to sresti')}</h2><p>${l.w}</p>`;
+ if(s.t=='q'){const z=QS[s.k],xl=V(z.l),x={q:xl.q[z.l.q.indexOf(z.q)]},old=z.l.id!=R.id;
+  h=`<p class="lab">${!l?(nm(R.name)+': '+xl.n):old?tr('Review','Ponavljanje')+': '+xl.n:s.r?tr('Once more','Još jednom'):tr('Check yourself','Proveri se')}</p><h2 tabindex="-1">${esc(x.q[0])}</h2>${x.q[3]||''}<div class="opts">${s.o.map(o=>`<button data-o="${o}" ${s.a!=null?'disabled':''} class="${s.a!=null?(o==0?'good':o==s.a?'wrong':''):''}">${esc(x.q[1][o])}</button>`).join('')}</div><div aria-live="polite" class="why">${s.a!=null?`<p><b>${s.a==0?tr('Correct.','Tačno.'):tr('Not this one.','Nije to.')}</b>${esc(x.q[2])}</p>`:''}</div>`;
   $('next').hidden=s.a==null}
- if(s.t=='k'){const k=L[byId(s.id)].k;h=`<p class="lab">Type the commands</p><h2 tabindex="-1">${esc(k[0])}</h2><p id="task" aria-live="polite"></p><div class="term"><pre id="log"></pre><form id="tform"><label for="cmd" id="prompt"></label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></form></div><div class="tools" id="tools"><button class="ghost" data-h="1">Next word</button><button class="ghost" data-h="2">Show command</button></div>`}
+ if(s.t=='k'){const k=V(L[byId(s.id)]).k;h=`<p class="lab">${tr('Type the commands','Kucaj komande')}</p><h2 tabindex="-1">${esc(k[0])}</h2><p id="task" aria-live="polite"></p><div class="term"><pre id="log"></pre><form id="tform"><label for="cmd" id="prompt"></label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></form></div><div class="tools" id="tools"><button class="ghost" data-h="1">${tr('Next word','Sledeća reč')}</button><button class="ghost" data-h="2">${tr('Show command','Pokaži komandu')}</button></div>`}
  if(s.t=='end'){const f=R.s.filter(x=>x.t=='q'&&!x.r),g=f.filter(x=>x.a==0).length;
   if(l&&S.done[l.id]==null){S.done[l.id]=Date.now();save()}
-  h=`<h2 tabindex="-1">Round finished</h2>${f.length?`<p>${g} of ${f.length} correct on the first try.${g<f.length?' The ones you missed come back tomorrow.':''}</p>`:''}${l?`<p>${/^not/.test(l.r)?'This topic is not in the book.':'Want more detail? Book pages '+l.r+'.'}</p>`:''}<p>Take a break before the next one. That is when it settles.</p>`;$('next').textContent='Finish'}
+  h=`<h2 tabindex="-1">${tr('Round finished','Runda je gotova')}</h2>${f.length?`<p>${tr(`${g} of ${f.length} correct on the first try.`,`Iz prve tačno: ${g} od ${f.length}.`)}${g<f.length?tr(' The ones you missed come back tomorrow.',' Ono što si promašio vraća se sutra.'):''}</p>`:''}${l?`<p>${/^not/.test(l.r)?tr('This topic is not in the book.','Ove teme nema u knjizi.'):tr('In the book, if you ever want it: pages ','U knjizi, ako ti nekad zatreba: strane ')+l.r.replace(' (AI part not in the book)',tr(' (AI part not in the book)',' (AI deo nije u knjizi)')).replace(' (only the ideas)',tr(' (only the ideas)',' (samo ideje)'))+'.'}</p>`:''}<p>${tr('Take a break before the next one. That is when it settles.','Napravi pauzu pre sledeće. Tada se gradivo slegne.')}</p>`;$('next').textContent=tr('Finish','Završi')}
  $('card').innerHTML=h;scrollTo(0,0);
  if(s.t=='k')term();else $('card').querySelector('h2').focus({preventScroll:true});
 }
@@ -114,6 +130,7 @@ let x0=null,y0=0;
 $('card').addEventListener('touchstart',e=>{x0=e.target.closest('pre,.term,.scroll')?null:e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 $('card').addEventListener('touchend',e=>{if(x0==null||!R)return;const t=e.changedTouches[0],d=t.clientX-x0,s=R.s[R.p].t;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(t.clientY-y0)){if(d>0)back();else if(s!='end'&&s!='k')next()}x0=null},{passive:true});
 addEventListener('keydown',e=>{if(R&&e.key=='Escape')return leave();if(!R||e.target.tagName=='INPUT')return;if(e.key=='ArrowRight'&&R.s[R.p].t!='end')next();if(e.key=='ArrowLeft')back()});
+document.querySelectorAll('.lang').forEach(b=>b.onclick=flip);paint();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({R}));
 home();hot?.ready?.(d=>{if(!R&&okRound(d?.R)){R=d.R;draw()}});
 (async()=>{try{const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;remote=db.doc('data/users/'+id+'/progress');sync()}catch(e){}})();

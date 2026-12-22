@@ -1,0 +1,106 @@
+sr('mac',{n:'Kako svič pamti',c:[
+['Svič pamti ko je gde','Svaka mrežna kartica ima MAC adresu. Kad frejm uđe u port, svič pročita <b>izvornu</b> (source) MAC i zapiše: ova adresa je iza ovog porta. Taj spisak je <b>MAC address table</b>.'],
+['Kad ne zna, šalje svima','Svič onda traži <b>odredišnu</b> (destination) MAC. Ako je nađe, šalje samo na taj port. Ako je nema, šalje na sve portove u istom VLAN-u, osim na onaj sa kog je frejm došao. To je <b>unknown unicast flooding</b>. Broadcast uvek ide svima.'],
+['Čitanje tabele','U VLAN-u 10 ta adresa je iza Gi1/0/2. Zapis koji se ne koristi podrazumevano nestaje posle 300 sekundi.']],
+w:'Korisnik se preselio za drugi sto, a tebi treba njegov port? Nađi MAC i prati ga od sviča do sviča: <code>show mac address-table address ...</code> dok ne dođeš do porta iza kog je PC, a ne drugi svič.',
+q:[['Iz čega svič uči gde je uređaj?',['Iz izvorne MAC adrese','Iz odredišne MAC adrese','Iz izvorne IP adrese'],'Izvor kaže ko je poslao frejm, pa taj uređaj mora biti iza tog porta.'],
+['Odredišne MAC adrese nema u tabeli. Šta se dešava?',['Frejm ide na sve portove u tom VLAN-u','Frejm se odbacuje uz grešku','Frejm ide samo ka gateway-u'],'Kad cilj odgovori, svič nauči i njegov port.'],
+['Koliko podrazumevano ostaje dinamički zapis koji se ne koristi?',['300 sekundi','30 sekundi','4 sata'],'4 sata je ARP vreme na Cisco ruterima, to se često pomeša.']],
+k:['Nađi uređaj na SW1','Prikaži samo dinamički naučene MAC adrese','Prikaži stanje svih portova']});
+sr('vlan',{n:'VLAN',c:[
+['Jedan svič, više odvojenih mreža','Računari i kamere su na istom sviču. Staviš ih u različite VLAN-ove i ponašaju se kao da su na odvojenim svičevima. Broadcast iz jednog VLAN-a ne ulazi u drugi: VLAN je jedan <b>broadcast domain</b>.'],
+['Access port nosi jedan VLAN','Port ka računaru ili štampaču je <b>access</b> port. PC ne zna ništa o VLAN-u. Svič svrstava frejm u VLAN.'],
+['Brojevi VLAN-ova','VLAN 1 postoji od početka i svi portovi kreću u njemu. Polje u tagu ima 12 bita, zato brojevi idu do 4094.',t('Opseg|Naziv\n1 - 1005|Normal\n1006 - 4094|Extended')],
+['Između VLAN-ova treba rutiranje','Dva VLAN-a su dve IP mreže. PC iz VLAN-a 10 stiže do kamere u VLAN-u 20 samo preko rutera ili Layer 3 sviča.']],
+w:'„Nemam mrežu na svom stolu" je često port u pogrešnom VLAN-u. <code>show vlan brief</code> ti to kaže za par sekundi.',
+q:[['Dva PC-ja na istom sviču su u VLAN-ovima 10 i 20. Šta im treba da komuniciraju?',['Ruter ili Layer 3 svič','Samo trunk port','Ista MAC adresa'],'Različiti VLAN-ovi su različite mreže, pa treba rutiranje.'],
+['Koja komanda stavlja access port u VLAN 10?',['switchport access vlan 10','switchport trunk native vlan 10','vlan 10 access'],'Ide na interfejs, zajedno sa switchport mode access.'],
+['Dokle stiže broadcast iz VLAN-a 10?',['Samo do uređaja u VLAN-u 10','Do svih portova na sviču','Do svih VLAN-ova na trunku'],'VLAN je jedan broadcast domain.']],
+k:['Napravi VLAN 10 sa imenom USERS i stavi port Gi1/0/5 u njega','Napravi VLAN 10','Daj mu ime USERS','Otvori port Gi1/0/5','Neka bude access port','Stavi ga u VLAN 10','Proveri sve VLAN-ove u kratkom obliku']});
+sr('trunk',{n:'802.1Q trunk',c:[
+['Jedan kabl, mnogo VLAN-ova','Između svičeva ne vučeš kabl za svaki VLAN. Jedan <b>trunk</b> nosi sve. Oznaka od 4 bajta, <b>802.1Q tag</b>, u svakom frejmu kaže kom VLAN-u pripada.'],
+['Native VLAN nema tag','Jedan VLAN prolazi trunk bez oznake: <b>native VLAN</b>, podrazumevano VLAN 1. Mora biti isti na oba kraja. Dobra praksa: izaberi VLAN u kom nema uređaja.'],
+['Biraš ko sme da prođe','Trunk podrazumevano pušta sve VLAN-ove. Ostavi samo ono što treba.'],
+['Zamka sa rečju add','Hoćeš da dodaš VLAN 30 i ukucaš <code>allowed vlan 30</code>. Time si <b>zamenio</b> spisak, pa su 10 i 20 odsečeni. Koristi <code>add</code>.'],
+['Kvar tražiš ovim redom','<code>show interfaces trunk</code> ima četiri dela. Idi odozgo nadole: da li je trunk, da li je native VLAN isti, da li je VLAN dozvoljen, da li VLAN postoji i prolazi kroz STP.']],
+w:'Zaboravljeno <code>add</code> je oborilo mnoge kancelarije. Pre nego što diraš trunk, pogledaj trenutni spisak i pročitaj komandu dvaput.',
+q:[['Trunk pušta 10 i 20. Ukucaš: switchport trunk allowed vlan 30. Šta sada prolazi?',['Samo VLAN 30','VLAN 10, 20 i 30','Samo VLAN 10 i 20'],'Bez add, novi spisak zamenjuje stari.'],
+['Kako native VLAN prolazi kroz trunk?',['Bez 802.1Q taga','Sa tagom 1','Sa dva taga'],'To je jedini VLAN bez oznake na trunku.'],
+['Između dva sviča VLAN 10 radi, a VLAN 20 ne. Šta prvo proveravaš?',['Da li je VLAN 20 dozvoljen na trunku','Da li je kabl priključen','Da li PC-jevi imaju istu MAC'],'VLAN 10 radi, pa je kabl u redu.']],
+k:['Napravi trunk na Gi1/0/1, pa bezbedno dodaj još jedan VLAN','Otvori port Gi1/0/1','Neka bude statički trunk','Native VLAN 99','Pusti samo VLAN-ove 10 i 20','Sada dodaj VLAN 30, a da ne izgubiš 10 i 20','Proveri trunk']});
+sr('gw',{n:'Između mreža',c:[
+['Ista mreža ili ne?','PC poredi ciljnu IP adresu sa svojom mrežom. Ista mreža: šalje direktno. Druga mreža: šalje na <b>default gateway</b>.'],
+['ARP nalazi MAC','Da bi poslao frejm, treba ti MAC. <b>ARP</b> pita sve: ko ima 10.1.10.1? Vlasnik odgovara svojom MAC adresom. Za drugu mrežu PC traži MAC gateway-a, ne servera.'],
+['MAC se menja, IP ostaje','Na svakom ruteru frejm dobija novu izvornu i odredišnu MAC. Izvorna i odredišna IP ostaju iste od početka do kraja (osim kad se koristi NAT).'],
+['SVI: gateway u sviču','Na Layer 3 sviču <code>interface vlan 10</code> je virtuelni interfejs (SVI), gateway za VLAN 10. Radi samo ako VLAN 10 postoji i ima bar jedan aktivan port. <code>ip routing</code> uključuje rutiranje.']],
+w:'PC vidi svoj VLAN i ništa više? Prvo pinguj njegov gateway. Onda pogledaj masku i gateway na PC-ju, pa SVI.',
+q:[['PC šalje serveru u drugoj mreži. Koja odredišna MAC je u frejmu?',['MAC gateway-a','MAC servera','MAC za upravljanje svičem'],'MAC adrese važe samo na lokalnom segmentu.'],
+['Šta ostaje isto od PC-ja do servera, bez NAT-a?',['Izvorna i odredišna IP','Izvorna i odredišna MAC','I MAC i IP'],'Svaki ruter upisuje novo Layer 2 zaglavlje.'],
+['interface vlan 10 je down/down. Verovatan razlog?',['Nema aktivnog porta u VLAN-u 10','ARP vreme je prekratko','Native VLAN je 1'],'SVI traži VLAN koji postoji i aktivan port u njemu, ili trunk koji ga nosi.']],
+k:['Neka SW1 bude gateway za VLAN 10','Uključi rutiranje','Otvori SVI za VLAN 10','Adresa 10.1.10.1, maska /24','Uključi ga','Prikaži interfejse i IP adrese u kratkom obliku']});
+sr('stp',{n:'STP: bez petlji',c:[
+['Petlja može da obori mrežu','Kad svičevi čine krug, broadcast kruži bez kraja, jer Layer 2 frejm nema TTL. <b>STP</b> blokira jedan link i otvori ga ako drugi pukne.'],
+['Korak 1: bira se root bridge','Pobeđuje <b>najniži</b> bridge ID: prvo priority, pa MAC. Podrazumevani priority je 32768, plus broj VLAN-a. Zato VLAN 10 pokazuje 32778.'],
+['Korak 2: svaki svič bira root port','Port sa najmanjom ukupnom cenom do roota je <b>root port</b>. Sam root ga nema. Ako je cena ista: najniži bridge ID suseda, pa najniži port ID suseda.',t('Brzina|Short cena|Long cena\n100 Mbps|19|200000\n1 Gbps|4|20000\n10 Gbps|2|2000')],
+['Korak 3: designated ili blokiran','Svaki link dobija jedan <b>designated port</b>, na strani koja ima bolji put do roota. Na root bridge-u su normalno svi portovi designated. Ostalo se blokira.'],
+['Root biraš ti','Ako ne uradiš ništa, root može da postane stari svič sa niskom MAC adresom. Priority ide u koracima od 4096.']],
+w:'U svakoj novoj mreži prvo nađi root: <code>show spanning-tree root</code>. Ako je to mali access svič, saobraćaj ide čudnim putevima. Neka root bude core ili distribution svič.',
+q:[['Ko postaje root?',['SW1 sa priority 4096','SW2 sa priority 32768 i najnižom MAC','SW3 sa priority 61440'],'Pobeđuje najniži priority. MAC odlučuje samo kad je nerešeno.'],
+['Zašto VLAN 20 pokazuje priority 32788?',['32768 plus broj VLAN-a','Neko ga je ručno promenio','32768 plus cena puta'],'32768 + 20. To je extended system ID.'],
+['Short cena: jedan link od 1 Gbps ili dva linka od 10 Gbps zaredom. Šta je jeftinije?',['Nijedno, oba koštaju 4','Jedan link od 1 Gbps','Dva linka od 10 Gbps'],'1 Gbps = 4. 10 Gbps = 2, dvaput = 4. Onda odlučuje bridge ID suseda.'],
+['Koliko root portova ima root bridge?',['Nijedan','Jedan po VLAN-u','Jedan po susedu'],'Root port gleda ka rootu, a on je root.']],
+k:['Neka SW1 bude root za VLAN 10','Postavi priority 4096 za VLAN 10','Proveri VLAN 10','Prikaži root za sve VLAN-ove']});
+sr('rstp',{n:'RSTP: brz oporavak',c:[
+['Zašto je stari STP bio spor','802.1D čeka: do 20 s max age, 15 s listening, 15 s learning. To je 30 do 50 sekundi bez mreže. <b>RSTP</b> (802.1w) se brzo dogovori sa susedom, umesto da čeka tajmere.'],
+['Tri stanja',t('RSTP stanje|Uči MAC|Prosleđuje\nDiscarding|Ne|Ne\nLearning|Da|Ne\nForwarding|Da|Da')+'<p>Discarding menja disabled, blocking i listening.</p>'],
+['Dve rezervne uloge','<b>Alternate</b>: drugi put do roota, preko drugog sviča. Odmah preuzima kad root port padne. <b>Backup</b>: drugi port na istom deljenom segmentu. Danas redak.'],
+['Tip porta je važan','Brz dogovor radi na <b>point-to-point</b> linkovima, a to znači full duplex. <b>Edge</b> port ide ka krajnjem uređaju i odmah prosleđuje. Na Cisco sviču edge port praviš sa PortFast.']],
+w:'Koristi rapid-pvst ili MST na svim svičevima. Ako jedan svič još radi stari PVST+, linkovi ka njemu se vraćaju na sporo ponašanje.',
+q:[['Koji RSTP port odmah menja root port koji je pao?',['Alternate','Designated','Edge'],'On već zna drugi put do roota.'],
+['Koje RSTP stanje uči MAC adrese, a ne prosleđuje podatke?',['Learning','Discarding','Listening'],'Listening u RSTP-u ne postoji.'],
+['Kada RSTP smatra link za point-to-point?',['Kad je full duplex','Kad je trunk','Kad radi na 10 Gbps'],'Half duplex može da znači deljeni segment sa hubom.']],
+k:['Uključi rapid STP','Postavi režim rapid PVST+','Prikaži kratak pregled']});
+sr('guard',{n:'STP zaštita',c:[
+['PortFast','PC ne može da napravi petlju, pa njegov port ne mora da čeka. <b>PortFast</b> odmah prosleđuje, a port ne javlja promenu topologije kad se PC uključi ili ugasi.'],
+['BPDU guard: za portove ka korisnicima','Neko priključi svič u korisnički port. Stigne BPDU i <b>BPDU guard</b> stavi port u <b>err-disabled</b>. Vraćaš ga sa <code>shutdown</code> i <code>no shutdown</code>, ili automatskim oporavkom.'],
+['Root guard: za portove ka svičevima','Ide na designated port ka sviču koji nikad ne sme da bude root. <b>Bolji</b> BPDU stavi port u <b>root inconsistent</b>. Oporavi se sam kad ti BPDU-ovi prestanu.'],
+['Loop guard, UDLD i BPDU filter',t('Funkcija|Šta radi\nLoop guard|Root ili alternate port prestane da prima BPDU: blokira ga umesto da ga otvori\nUDLD|Nalazi optiku koja radi samo u jednom smeru\nBPDU filter|Zaustavlja BPDU na portu. Na interfejsu praktično gasi STP, što je rizično')]],
+w:'Korisnički port je err-disabled. Nemoj samo da ga vratiš. Pokreni <code>show interfaces status err-disabled</code>, pročitaj razlog, pa nađi mali svič ispod stola.',
+q:[['Svič je priključen u port sa PortFast i BPDU guard. Šta se dešava?',['Port ide u err-disabled','Port postaje root port','Port postaje trunk'],'BPDU guard reaguje na svaki BPDU.'],
+['Root guard u odnosu na BPDU guard?',['Root guard reaguje samo na bolji BPDU','Root guard reaguje na svaki BPDU','To je ista funkcija'],'BPDU guard ide ka korisnicima, root guard ka svičevima.'],
+['Šta blokira port koji naglo prestane da prima BPDU?',['Loop guard','PortFast','Root guard'],'Bez njega bi tišina mogla da otvori blokiran port i napravi petlju.']],
+k:['Zaštiti korisnički port Gi1/0/5 i port ka sviču Gi1/0/24','Otvori port Gi1/0/5','Preskoči čekanje na ovom portu','Ugasi ga ako stigne BPDU','Otvori port Gi1/0/24','Svič iza njega nikad ne sme da bude root','Prikaži portove koje je zaštita blokirala']});
+sr('mst',{n:'MST',c:[
+['Stablo za svaki VLAN je rasipanje','Sa 500 VLAN-ova PVST+ vodi 500 stabala, a pravih puteva imaš obično dva. <b>MST</b> (802.1s) stavlja mnogo VLAN-ova u jednu <b>instancu</b>. Sa dve instance koristiš oba uplinka.',t('Instanca|VLAN-ovi|Root\n1|10, 20|SW1\n2|30, 40|SW2')],
+['Region mora potpuno da se poklopi','Svičevi su u istom <b>regionu</b> samo ako im je isto troje: <b>ime</b>, <b>revision</b> broj i <b>raspored VLAN-ova po instancama</b>.'],
+['Instanca 0 je posebna','Instanca 0 je <b>IST</b>. Svi VLAN-ovi kreću u njoj. Ona nosi BPDU-ove za ceo region i priča sa svičevima spolja. Spolja region izgleda kao jedan veliki svič.'],
+['Podešavanje','@'],
+['Dve klasične greške','<b>VLAN-ovi ostali u IST-u</b>, pa se opterećenje ne deli kako si planirao. <b>Izbacivanje VLAN-ova sa trunka</b>: MST blokira po instanci, ne po VLAN-u. Ako na link pustiš samo neke VLAN-ove iz instance, neki VLAN može da ostane bez puta.']],
+w:'Kad promeniš raspored VLAN-ova na jednom sviču, on je u drugom regionu dok ne promeniš i ostale. Isplaniraj ceo raspored na početku, i za VLAN-ove koje ćeš dodati kasnije.',
+q:[['Šta mora da se poklopi da svičevi budu u istom MST regionu?',['Ime, revision i raspored VLAN-ova po instancama','Ime, root priority i native VLAN','Revision, VTP domen i hello tajmer'],'Sve troje, potpuno isto.'],
+['Koja instanca je IST?',['0','1','4094'],'Svaki VLAN je u njoj dok ga ne premestiš.'],
+['Glavna prednost MST-a nad PVST+?',['Manje stabala za mnogo VLAN-ova','Nema blokiranih portova','Rutira između VLAN-ova'],'Manje opterećuje CPU, a različite instance i dalje koriste različite linkove.']],
+k:['Napravi MST region ENCOR, SW1 je root za instancu 1','Prebaci režim na MST','Uđi u podešavanja MST regiona','Ime regiona ENCOR','Revision 1','Stavi VLAN 10 i 20 u instancu 1','SW1 je root za instancu 1: priority 4096','Proveri podešavanja regiona']});
+sr('dtp',{n:'DTP: dinamički trunk',c:[
+['Svičevi mogu da se dogovore','Cisco svičevi preko <b>DTP</b> protokola pitaju suseda: hoćemo li trunk? Ako je VTP domen podešen, mora biti isti na oba kraja.'],
+['Ko pita, ko čeka','<b>desirable</b> pita. <b>auto</b> samo odgovara. <b>trunk</b> je uvek trunk i takođe pita. Dvoje koji samo čekaju nikad ne naprave trunk.',tbl([['','auto','desirable'],['<b>auto</b>','access','trunk'],['<b>desirable</b>','trunk','trunk'],['<b>trunk</b>','trunk','trunk']])],
+['Trunk na jednoj, access na drugoj strani','To je pokvareno podešavanje. DTP ne može da promeni fiksan režim. Link je podignut, ali prolazi samo deo saobraćaja. Ispit ovo voli.'],
+['Isključi ga','Najsigurnije: fiksiraj oba kraja i ugasi pregovaranje. Tada niko ne može da priključi uređaj i nagovori port da bude trunk.']],
+w:'Uporedi <b>Administrative Mode</b> (šta si zadao) i <b>Operational Mode</b> (šta stvarno jeste) u <code>show interfaces ... switchport</code>. Razlika je često odgovor.',
+q:[['Oba kraja su dynamic auto. Šta dobijaš?',['Access link','Trunk','Err-disabled port'],'Oba čekaju i niko ne pita.'],
+['SW1 je dynamic desirable, SW2 dynamic auto. Šta dobijaš?',['Trunk','Access link','Pogrešan native VLAN'],'Desirable pita, auto pristaje.'],
+['SW1: mode trunk sa nonegotiate. SW2: dynamic auto. Šta radi SW2?',['Ostaje access, ne čuje DTP','Postaje trunk','Gasi port'],'Nonegotiate zaustavlja DTP, pa auto nikad ne dobije pitanje.']],
+k:['Neka Gi1/0/1 bude trunk bez DTP-a','Otvori port Gi1/0/1','Statički trunk','Zaustavi DTP','Proveri switchport detalje za Gi1/0/1']});
+sr('ec',{n:'EtherChannel',c:[
+['Više kablova, jedan link','Dva kabla između dva sviča: STP jedan blokira. <b>EtherChannel</b> ih spaja u jedan logički link, pa rade oba. Ako jedan pukne, drugi nastavlja.'],
+['LACP, PAgP ili on','Bar jedna strana mora da pita. Protokoli ne mogu da se mešaju. <b>on</b> ne šalje ništa, pa radi samo sa <b>on</b>.',t('Protokol|Pita|Čeka\nLACP (standard)|active|passive\nPAgP (Cisco)|desirable|auto')],
+['Podešavanje','@<p>Posle toga izmene radiš na port-channel interfejsu, ne na članovima.</p>'],
+['Čitanje pregleda','Hoćeš da vidiš <b>SU</b> (Layer 2, u upotrebi) i <b>P</b> kod svakog člana.','@'+t('Oznaka|Značenje\nP|U paketu, dobro\nI|Samostalan, nema LACP partnera\ns|Suspendovan, podešavanja se ne slažu\nD|Ne radi\nR / S|Layer 3 / Layer 2')],
+['Kad neće da se podigne','Članovi moraju imati isto: brzinu, duplex, access ili trunk, native VLAN i dozvoljene VLAN-ove. Onda proveri režime na oba kraja.'],
+['Podela opterećenja ide po toku','Link se bira računanjem (hash) iz adresa. Jedan razgovor uvek ide jednim linkom, pa dva linka od 1 Gbps nikad ne daju 2 Gbps jednom prenosu.']],
+w:'Izbegavaj režim <code>on</code> u produkciji. Ako je druga strana pogrešno povezana, LACP to primeti, a <code>on</code> ne, pa možeš dobiti petlju.',
+q:[['Koji par podiže EtherChannel?',['active i passive','passive i passive','active i desirable'],'Active pita, passive odgovara. Desirable pripada PAgP-u.'],
+['SW1 je mode on, SW2 active. Da li radi?',['Ne, on ne šalje LACP','Da, on prihvata svaki protokol','Da, ali sa jednim linkom'],'Active čeka LACP odgovor koji nikad ne stiže.'],
+['Član pokazuje (s). Šta to znači?',['Suspendovan, obično neslaganje','Izabran kao najbolji link','U pripravnosti'],'Uporedi brzinu, režim i VLAN-ove sa ostalim članovima.'],
+['Spojena su dva linka od 1 Gbps. Koliko brzo može jedan tok?',['1 Gbps','2 Gbps','500 Mbps'],'Hash drži jedan tok na jednom linku.']],
+k:['Spoji Gi1/0/1 i Gi1/0/2 preko LACP-a, pa napravi trunk','Otvori oba porta odjednom','Stavi ih u grupu 1, LACP, ova strana pita','Otvori logički interfejs','Neka bude trunk','Proveri paket']});

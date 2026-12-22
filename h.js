@@ -9,3 +9,10 @@ const two=(a,b,t,u)=>fig(130,ln(100,65,300,65,H)+sw(70,65,a)+sw(330,65,b)+tx(200
 const row=a=>fig(100,a.map((_,i)=>i?ln(50+300*(i-1)/(a.length-1),50,50+300*i/(a.length-1),50,H):'').join('')+a.map((t,i)=>sw(50+300*i/(a.length-1),50,t)).join(''),a.join(' to '));
 const cli=s=>`<pre>${s.replace(/</g,'&lt;')}</pre>`;
 const tbl=r=>`<div class="scroll"><table><thead><tr>${r[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// Serbian texts. sr(id,{n,c:[[title,html,extra?]],w,q:[[question,[options],why]],k:[title,...instructions]}). "@" is replaced by the command blocks of the English card.
+const SR={},sr=(id,o)=>{SR[id]=o};
+const t=s=>tbl(s.split('\n').map(r=>r.split('|')));
+// Level 2: d(base id, [EN name, SR name], cards, cases). Card: [EN title, EN html, SR title, SR html, shared extra]. Case: [shared output, EN [question, options, why], SR [same]]
+const d=(b,n,c,q)=>{const x=L.find(l=>l.id==b),id=b+'_d';
+ L.push({ch:x.ch,id,lvl:2,n:n[0],x:x.x,v:x.v,r:x.r,c:c.map(k=>[k[0],k[1],k[4]]),q:q.map(k=>[...k[1],k[0]?cli(k[0]):''])});
+ SR[id]={n:n[1],c:c.map(k=>[k[2],k[3]]),q:q.map(k=>k[2])}};
