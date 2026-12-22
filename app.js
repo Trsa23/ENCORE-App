@@ -9,6 +9,7 @@ h_add:['What to add before the exam','Šta dodaj pred ispit'],p_add:['Build the 
 h_over:['Start over','Kreni ispočetka'],p_over:['To repeat one lesson, open its port again. To clear a chapter, use Reset chapter on its switch.','Da ponoviš jednu lekciju, otvori njen port ponovo. Da vratiš poglavlje na nulu, klikni Resetuj poglavlje na njegovom sviču.'],
 all:['Reset everything','Resetuj sve'],lback:['Back','Nazad'],h_labs:['Type commands','Kucaj komande'],p_labs:['Pick an exercise. Short forms work, as on a real device.','Izaberi vežbu. Rade i skraćenice, kao na pravom uređaju.'],quit:['\u2190 All lessons','\u2190 Sve lekcije'],back:['Back','Nazad']};
 const LK='encor-lang';let lang='en';try{lang=localStorage.getItem(LK)=='sr'?'sr':'en'}catch(e){}
+let moreOpen=true;try{moreOpen=localStorage.getItem('encor-more')!='0'}catch(e){}
 const tr=(e,x)=>lang=='sr'?x:e;
 // a lesson in the chosen language; command blocks and drawings are shared
 const V=l=>{const x=lang=='sr'&&SR[l.id];if(!x)return l;return{...l,...x,q:x.q.map((q,i)=>[q[0],q[1],q[2],l.q[i][3]]),k:l.k&&[x.k[0],...l.k.slice(1)],c:x.c.map((c,j)=>{const e=l.c[j],pre=((e[1]+(e[2]||'')).match(/<pre>[\s\S]*?<\/pre>/g)||[]).join(''),f=h=>h.replace(/@/g,()=>pre);return[c[0],f(c[1]),c[2]!=null?f(c[2]):c[1].includes('@')?'':e[2]]})}};
@@ -100,7 +101,7 @@ function draw(){
 
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
  $('back').hidden=!R.p||s.t=='end';$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
- if(s.t=='c'){const c=l.c[s.j];h=`<p class="lab">${s.j?`${l.n}, ${tr('card','kartica')} ${s.j+1} ${tr('of','od')} ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}`}</p><h2 tabindex="-1">${c[0]}</h2>${c[1].startsWith('<pre')||c[1].startsWith('<div')?c[1]:`<div><p>${c[1].replace(/<div class="scroll">|<pre>/,m=>'</p></div>'+m)}${/<div class="scroll">|<pre>/.test(c[1])?'':'</p></div>'}`}${c[2]||''}`}
+ if(s.t=='c'){let c=l.c[s.j];LANG=lang;const pic=PIC[l.id]?.[s.j];if(pic)c=c.map(x=>x&&x.replace(/<div class="fig"><svg[\s\S]*?<\/svg><\/div>/g,''));h=`<p class="lab">${s.j?`${l.n}, ${tr('card','kartica')} ${s.j+1} ${tr('of','od')} ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}`}</p><h2 tabindex="-1">${c[0]}</h2>${pic?pic():''}${c[1].startsWith('<pre')||c[1].startsWith('<div')?c[1]:`<div><p>${c[1].replace(/<div class="scroll">|<pre>/,m=>'</p></div>'+m)}${/<div class="scroll">|<pre>/.test(c[1])?'':'</p></div>'}`}${c[2]||''}${MORE[l.id]?.[s.j]?`<details id="more" ${moreOpen?'open':''}><summary>${tr('Explained in detail','Objašnjeno detaljno')}</summary><p>${MORE[l.id][s.j][lang=='sr'?1:0]}</p></details>`:''}`}
  if(s.t=='w')h=`<p class="lab">${tr('On the job','Na poslu')}</p><h2 tabindex="-1">${tr('Where you will meet it','Gde ćeš to sresti')}</h2><p>${l.w}</p>`;
  if(s.t=='q'){const z=QS[s.k],xl=V(z.l),x={q:xl.q[z.l.q.indexOf(z.q)]},old=z.l.id!=R.id;
   h=`<p class="lab">${!l?(nm(R.name)+': '+xl.n):old?tr('Review','Ponavljanje')+': '+xl.n:s.r?tr('Once more','Još jednom'):tr('Check yourself','Proveri se')}</p><h2 tabindex="-1">${esc(x.q[0])}</h2>${x.q[3]||''}<div class="opts">${s.o.map(o=>`<button data-o="${o}" ${s.a!=null?'disabled':''} class="${s.a!=null?(o==0?'good':o==s.a?'wrong':''):''}">${esc(x.q[1][o])}</button>`).join('')}</div><div aria-live="polite" class="why">${s.a!=null?`<p><b>${s.a==0?tr('Correct.','Tačno.'):tr('Not this one.','Nije to.')}</b>${esc(x.q[2])}</p>`:''}</div>`;
@@ -123,6 +124,7 @@ $('start').onclick=()=>{if(saved){R=saved;return draw()}const n=L.find(l=>S.done
 $('all').onclick=e=>ask(e.currentTarget,L);
 $('rev').onclick=()=>set('Review',due().slice(0,12).map(x=>quiz(x.k)));$('test').onclick=test;$('labs').onclick=labs;$('lback').onclick=home;
 $('lablist').onclick=e=>{const b=e.target.closest('[data-id]');if(b)set('Commands',[lab(b.dataset.id)])};
+$('card').addEventListener('toggle',e=>{if(e.target.id=='more'){moreOpen=e.target.open;try{localStorage.setItem('encor-more',moreOpen?'1':'0')}catch(x){}}},true);
 $('next').onclick=next;$('back').onclick=back;$('quit').onclick=leave;
 $('card').onclick=e=>{const b=e.target.closest('[data-o]'),h=e.target.closest('[data-h]');if(b)answer(+b.dataset.o);if(h)help(h.dataset.h=='2')};
 $('card').addEventListener('submit',e=>{e.preventDefault();enter($('cmd').value)});
