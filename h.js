@@ -1,0 +1,11 @@
+// Shared helpers. Each lesson: ch, id, n(ame), x(exam topic), v('do'|'know'|'base'), r(book pages), c(ards), w(ork tip), q(uestions, first option is correct), k(command lab)
+const W='var(--ink)',H='#ff7a1a',L=[];
+const add=o=>L.push(o);
+const sw=(x,y,t,c)=>`<rect x="${x-46}" y="${y-17}" width="92" height="34" rx="5" fill="${c||'var(--bg)'}" stroke="${W}" stroke-width="2"/><text x="${x}" y="${y+5}" ${c?'style="fill:#1d0d00"':''}>${t}</text>`;
+const ln=(a,b,c,d,s)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${s||W}" stroke-width="${s?5:2.5}" fill="none"/>`;
+const tx=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
+const fig=(h,s,l)=>`<div class="fig"><svg viewBox="0 0 400 ${h}" role="img" aria-label="${l}">${s}</svg></div>`;
+const two=(a,b,t,u)=>fig(130,ln(100,65,300,65,H)+sw(70,65,a)+sw(330,65,b)+tx(200,45,t)+tx(200,95,u||''),`${a} connected to ${b}: ${t}`);
+const row=a=>fig(100,a.map((_,i)=>i?ln(50+300*(i-1)/(a.length-1),50,50+300*i/(a.length-1),50,H):'').join('')+a.map((t,i)=>sw(50+300*i/(a.length-1),50,t)).join(''),a.join(' to '));
+const cli=s=>`<pre>${s.replace(/</g,'&lt;')}</pre>`;
+const tbl=r=>`<div class="scroll"><table><thead><tr>${r[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
