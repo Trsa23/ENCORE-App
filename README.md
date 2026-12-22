@@ -20,4 +20,4 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `d1.js`, `d2.js`: nivo 2, nađi grešku
 - `ENCOR.ico`: ikonica za prečicu
 - `pic.js`, `p1.js`, `p2.js`: crteži
-- `m1.js`, `m2.js`: detaljna objašnjenja, poglavlja 1 do 12
+- `m1.js` do `m4.js`: detaljna objašnjenja, sva poglavlja
