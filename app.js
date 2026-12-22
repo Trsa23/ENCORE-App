@@ -100,7 +100,7 @@ function draw(){
  const s=R.s[R.p],l=R.id?V(L[byId(R.id)]):null;show('play');if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
 
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
- $('back').hidden=!R.p||s.t=='end';$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
+ $('back').hidden=!R.p||s.t=='end';$('back').textContent=tr('Back','Nazad');$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
  if(s.t=='c'){let c=l.c[s.j];LANG=lang;const pic=PIC[l.id]?.[s.j];if(pic)c=c.map(x=>x&&x.replace(/<div class="fig"><svg[\s\S]*?<\/svg><\/div>/g,''));h=`<p class="lab">${s.j?`${l.n}, ${tr('card','kartica')} ${s.j+1} ${tr('of','od')} ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}`}</p><h2 tabindex="-1">${c[0]}</h2>${pic?pic():''}${c[1].startsWith('<pre')||c[1].startsWith('<div')?c[1]:`<div><p>${c[1].replace(/<div class="scroll">|<pre>/,m=>'</p></div>'+m)}${/<div class="scroll">|<pre>/.test(c[1])?'':'</p></div>'}`}${c[2]||''}${MORE[l.id]?.[s.j]?`<details id="more" ${moreOpen?'open':''}><summary>${tr('Explained in detail','Objašnjeno detaljno')}</summary><p>${MORE[l.id][s.j][lang=='sr'?1:0]}</p></details>`:''}`}
  if(s.t=='w')h=`<p class="lab">${tr('On the job','Na poslu')}</p><h2 tabindex="-1">${tr('Where you will meet it','Gde ćeš to sresti')}</h2><p>${l.w}</p>`;
  if(s.t=='q'){const z=QS[s.k],xl=V(z.l),x={q:xl.q[z.l.q.indexOf(z.q)]},old=z.l.id!=R.id;
@@ -109,15 +109,17 @@ function draw(){
  if(s.t=='k'){const k=V(L[byId(s.id)]).k;h=`<p class="lab">${tr('Type the commands','Kucaj komande')}</p><h2 tabindex="-1">${esc(k[0])}</h2><p id="task" aria-live="polite"></p><div class="term"><pre id="log"></pre><form id="tform"><label for="cmd" id="prompt"></label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></form></div><div class="tools" id="tools"><button class="ghost" data-h="1">${tr('Next word','Sledeća reč')}</button><button class="ghost" data-h="2">${tr('Show command','Pokaži komandu')}</button></div>`}
  if(s.t=='end'){const f=R.s.filter(x=>x.t=='q'&&!x.r),g=f.filter(x=>x.a==0).length;
   if(l&&S.done[l.id]==null){S.done[l.id]=Date.now();save()}
-  h=`<h2 tabindex="-1">${tr('Round finished','Runda je gotova')}</h2>${f.length?`<p>${tr(`${g} of ${f.length} correct on the first try.`,`Iz prve tačno: ${g} od ${f.length}.`)}${g<f.length?tr(' The ones you missed come back tomorrow.',' Ono što si promašio vraća se sutra.'):''}</p>`:''}${l?`<p>${/^not/.test(l.r)?tr('This topic is not in the book.','Ove teme nema u knjizi.'):tr('In the book, if you ever want it: pages ','U knjizi, ako ti nekad zatreba: strane ')+l.r.replace(' (AI part not in the book)',tr(' (AI part not in the book)',' (AI deo nije u knjizi)')).replace(' (only the ideas)',tr(' (only the ideas)',' (samo ideje)'))+'.'}</p>`:''}<p>${tr('Take a break before the next one. That is when it settles.','Napravi pauzu pre sledeće. Tada se gradivo slegne.')}</p>`;$('next').textContent=tr('Finish','Završi')}
+  h=`<h2 tabindex="-1">${tr('Round finished','Runda je gotova')}</h2>${f.length?`<p>${tr(`${g} of ${f.length} correct on the first try.`,`Iz prve tačno: ${g} od ${f.length}.`)}${g<f.length?tr(' The ones you missed come back tomorrow.',' Ono što si promašio vraća se sutra.'):''}</p>`:''}${l?`<p>${/^not/.test(l.r)?tr('This topic is not in the book.','Ove teme nema u knjizi.'):tr('In the book, if you ever want it: pages ','U knjizi, ako ti nekad zatreba: strane ')+l.r.replace(' (AI part not in the book)',tr(' (AI part not in the book)',' (AI deo nije u knjizi)')).replace(' (only the ideas)',tr(' (only the ideas)',' (samo ideje)'))+'.'}</p>`:''}<p>${tr('Take a break before the next one. That is when it settles.','Napravi pauzu pre sledeće. Tada se gradivo slegne.')}</p>`;const n=after();$('next').textContent=n?tr('Next: ','Sledeća: ')+V(n).n:tr('Finish','Završi');if(n){$('back').hidden=false;$('back').textContent=tr('All lessons','Sve lekcije')}}
  $('card').innerHTML=h;scrollTo(0,0);
  if(s.t=='k')term();else $('card').querySelector('h2').focus({preventScroll:true});
 }
 function answer(o){const s=R.s[R.p];if(s.a!=null)return;s.a=o;
  if(!s.r){grade(s.k,o==0);if(o&&R.name!='Test')R.s.splice(R.s.length-1,0,{...quiz(s.k),r:1})}
  draw();$('next').focus({preventScroll:true})}
+// the lesson to offer at the end: the next unfinished one after this, else the first unfinished one
+function after(){if(!R?.id)return null;const i=byId(R.id),u=l=>S.done[l.id]==null;return L.slice(i+1).find(u)||L.find(u)||null}
 function leave(){R=null;home();scrollTo(0,0)}
-function next(){const s=R.s[R.p];if(s.t=='q'&&s.a==null)return;if(s.t=='end')return leave();R.p++;draw()}
+function next(){const s=R.s[R.p];if(s.t=='q'&&s.a==null)return;if(s.t=='end'){const n=after();return n?begin(n.id):leave()}R.p++;draw()}
 const back=()=>{if(R.p&&R.s[R.p].t!='end'){R.p--;draw()}};
 $('rack').onclick=e=>{const z=e.target.closest('[data-reset]');if(z)return ask(z,L.filter(l=>l.ch==z.dataset.reset));const b=e.target.closest('[data-id]');if(b)begin(b.dataset.id)};
 $('start').onclick=()=>{if(saved){R=saved;return draw()}const n=L.find(l=>S.done[l.id]==null);n?begin(n.id):test()};
@@ -125,7 +127,7 @@ $('all').onclick=e=>ask(e.currentTarget,L);
 $('rev').onclick=()=>set('Review',due().slice(0,12).map(x=>quiz(x.k)));$('test').onclick=test;$('labs').onclick=labs;$('lback').onclick=home;
 $('lablist').onclick=e=>{const b=e.target.closest('[data-id]');if(b)set('Commands',[lab(b.dataset.id)])};
 $('card').addEventListener('toggle',e=>{if(e.target.id=='more'){moreOpen=e.target.open;try{localStorage.setItem('encor-more',moreOpen?'1':'0')}catch(x){}}},true);
-$('next').onclick=next;$('back').onclick=back;$('quit').onclick=leave;
+$('next').onclick=next;$('back').onclick=()=>R.s[R.p].t=='end'?leave():back();$('quit').onclick=leave;
 $('card').onclick=e=>{const b=e.target.closest('[data-o]'),h=e.target.closest('[data-h]');if(b)answer(+b.dataset.o);if(h)help(h.dataset.h=='2')};
 $('card').addEventListener('submit',e=>{e.preventDefault();enter($('cmd').value)});
 let x0=null,y0=0;
