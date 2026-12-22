@@ -3,7 +3,7 @@ function setupExam({$,tr,V,S,save,mix,show,home,begin,esc,read,write,byId,sr}){
 const XK='encor-exam',SK='encor-seen';let E=null,tick=null;
 // QE[key]() -> {q,o,n(correct count),x(exhibit),e,s,l(lesson),dm(domain)}; the first n options are correct
 const QE={};EX.forEach(q=>QE[q.k]=()=>({q:q.q,o:q.o,n:q.n,x:q.x?cli(q.x):'',e:q.e,s:q.s,l:q.l,dm:q.dm}));
-for(const dm in DL)for(const id of DL[dm].split(' '))for(const l of L)if(l.id==id||l.id==id+'_d'||l.id==id+'_u')l.q.forEach((q,i)=>QE[l.id+i]=()=>({q:q[0],o:q[1],n:1,x:q[3]||'',e:q[2],s:SR[l.id].q[i][2],l:l.id,dm}));
+for(const dm in DL)for(const id of DL[dm].split(' '))for(const l of L)if(l.id==id||l.id==id+'_d'||l.id==id+'_u'||l.id==id+'_g')l.q.forEach((q,i)=>QE[l.id+i]=()=>({q:q[0],o:q[1],n:1,x:q[3]||'',e:q[2],s:SR[l.id].q[i][2],l:l.id,dm}));
 {const e=read(XK);if(e&&Array.isArray(e.q)&&e.q.every(x=>QE[x.k]&&x.o.length==QE[x.k]().o.length)){E=e;E.run=false}}
 const keep=()=>write(XK,E),good=x=>{const n=QE[x.k]().n;return x.a.length==n&&x.a.every(o=>o<n)};
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,D=m=>DOM[m][sr()?1:0];

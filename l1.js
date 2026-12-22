@@ -92,7 +92,7 @@ k:['Create MST region ENCOR and make SW1 root for instance 1','SW1','Switch the 
 
 add({ch:5,id:'dtp',n:'DTP: dynamic trunks',x:'3.1.a',v:'do',r:'101-103',c:[
 ['Switches can agree on a trunk','Cisco switches use <b>DTP</b> to ask the neighbor: shall we trunk? If a VTP domain is set, it must match on both ends.'],
-['Who asks, who waits','<b>desirable</b> asks. <b>auto</b> only answers. <b>trunk</b> is always a trunk and also asks. Two that only wait never make a trunk.',tbl([['','auto','desirable'],['<b>auto</b>','access','trunk'],['<b>desirable</b>','trunk','trunk'],['<b>trunk</b>','trunk','trunk']])],
+['Who asks, who waits','<b>desirable</b> asks. <b>auto</b> only answers. <b>trunk</b> is always a trunk and also asks. Two that only wait never make a trunk. You type them like this: <code>switchport mode dynamic desirable</code> or <code>switchport mode dynamic auto</code>.',tbl([['','auto','desirable'],['<b>auto</b>','access','trunk'],['<b>desirable</b>','trunk','trunk'],['<b>trunk</b>','trunk','trunk']])],
 ['Trunk on one side, access on the other','This is a broken setup. DTP cannot fix a fixed mode. The link is up, but only limited traffic passes. The exam likes this one.'],
 ['Turn it off','Safest: fix both ends and stop negotiation. Then nobody can plug in a device and talk the port into a trunk.',cli('SW1(config-if)# switchport mode trunk\nSW1(config-if)# switchport nonegotiate\n\nSW1# show interfaces gi1/0/1 switchport\nAdministrative Mode: trunk\nOperational Mode: trunk\nNegotiation of Trunking: Off')]],
 w:'Compare <b>Administrative Mode</b> (what you set) with <b>Operational Mode</b> (what it really is) in <code>show interfaces ... switchport</code>. The difference is often the answer.',

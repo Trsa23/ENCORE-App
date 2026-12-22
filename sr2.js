@@ -88,7 +88,7 @@ sr('ospfnet',{n:'OSPF: cost, DR, tipovi',c:[
 ['Cost','Cost = referentni bandwidth / bandwidth interfejsa. Referenca je 100 Mbps, pa i 100 Mbps, i 1 Gbps, i 10 Gbps koštaju 1. Povećaj referencu na <b>svim</b> ruterima.'],
 ['Čemu DR?','Kad je 10 rutera na jednom segmentu, 45 parova bi razmenjivalo sve. Umesto toga svi postaju Full samo sa <b>DR</b>-om i rezervom, <b>BDR</b>-om.'],
 ['Ko pobeđuje na izboru','Najviši <b>priority interfejsa</b> (podrazumevano 1), pa najviši <b>router ID</b>. Priority 0 nikad nije DR. <b>Nema preempt-a</b>: bolji ruter koji dođe kasnije mora da čeka.'],
-['Tipovi mreže',t('Tip|DR|Hello / dead\nBroadcast|Da|10 / 40\nPoint-to-point|Ne|10 / 40\nNon-broadcast|Da|30 / 120\nPoint-to-multipoint|Ne|30 / 120')+'<p>Loopback se oglašava kao /32. Stavi ga na point-to-point da oglasiš pravu masku.</p>'],
+['Tipovi mreže',t('Tip|DR|Hello / dead\nBroadcast|Da|10 / 40\nPoint-to-point|Ne|10 / 40\nNon-broadcast (NBMA)|Da|30 / 120\nPoint-to-multipoint|Ne|30 / 120')+'<p>Loopback se oglašava kao /32. Stavi ga na point-to-point da oglasiš pravu masku.</p>'],
 ['Dva rutera na Ethernetu? DR ne treba','Stavi oba kraja na point-to-point. Nema izbora, baza je jednostavnija.']],
 w:'Ako samo jedna strana ima promenjenu referencu, saobraćaj može da ide jednim putem, a vraća se drugim. Takav asimetričan put često smeta fajervolu.',
 q:[['R1 ima priority 1, RID 9.9.9.9. R2 ima priority 10, RID 1.1.1.1. Kreću zajedno. Ko je DR?',['R2','R1','Nijedan'],'Prvo se poredi priority.'],

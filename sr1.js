@@ -83,7 +83,7 @@ q:[['Šta mora da se poklopi da svičevi budu u istom MST regionu?',['Ime, revis
 k:['Napravi MST region ENCOR, SW1 je root za instancu 1','Prebaci režim na MST','Uđi u podešavanja MST regiona','Ime regiona ENCOR','Revision 1','Stavi VLAN 10 i 20 u instancu 1','SW1 je root za instancu 1: priority 4096','Proveri podešavanja regiona']});
 sr('dtp',{n:'DTP: dinamički trunk',c:[
 ['Svičevi mogu da se dogovore','Cisco svičevi preko <b>DTP</b> protokola pitaju suseda: hoćemo li trunk? Ako je VTP domen podešen, mora biti isti na oba kraja.'],
-['Ko pita, ko čeka','<b>desirable</b> pita. <b>auto</b> samo odgovara. <b>trunk</b> je uvek trunk i takođe pita. Dvoje koji samo čekaju nikad ne naprave trunk.',tbl([['','auto','desirable'],['<b>auto</b>','access','trunk'],['<b>desirable</b>','trunk','trunk'],['<b>trunk</b>','trunk','trunk']])],
+['Ko pita, ko čeka','<b>desirable</b> pita. <b>auto</b> samo odgovara. <b>trunk</b> je uvek trunk i takođe pita. Dvoje koji samo čekaju nikad ne naprave trunk. Kucaš ih ovako: <code>switchport mode dynamic desirable</code> ili <code>switchport mode dynamic auto</code>.',tbl([['','auto','desirable'],['<b>auto</b>','access','trunk'],['<b>desirable</b>','trunk','trunk'],['<b>trunk</b>','trunk','trunk']])],
 ['Trunk na jednoj, access na drugoj strani','To je pokvareno podešavanje. DTP ne može da promeni fiksan režim. Link je podignut, ali prolazi samo deo saobraćaja. Ispit ovo voli.'],
 ['Isključi ga','Najsigurnije: fiksiraj oba kraja i ugasi pregovaranje. Tada niko ne može da priključi uređaj i nagovori port da bude trunk.']],
 w:'Uporedi <b>Administrative Mode</b> (šta si zadao) i <b>Operational Mode</b> (šta stvarno jeste) u <code>show interfaces ... switchport</code>. Razlika je često odgovor.',

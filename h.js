@@ -18,3 +18,6 @@ const d=(b,n,c,q,suf='_d',lvl=2)=>{const x=L.find(l=>l.id==b),id=b+suf;
  SR[id]={n:n[1],c:c.map(k=>[k[2],k[3]]),q:q.map(k=>k[2])}};
 // "How it really works": same shape as d, shown between the basic lessons and Level 2
 const u=(b,n,c,q)=>d(b,n,c,q,'_u',1.5);
+
+// "More from the chapter": same shape, plus an optional lab [[EN title, SR title], host, [EN step, SR step, command], ...]
+const g=(b,n,c,q,k)=>{d(b,n,c,q,'_g',1.2);if(k){const l=L[L.length-1];l.k=[k[0][0],k[1],...k.slice(2).map(s=>s[0]+'|'+s[2])];SR[l.id].k=[k[0][1],...k.slice(2).map(s=>s[1])]}};
