@@ -72,7 +72,7 @@ function help(full){const s=R.s[R.p],c=steps(L[byId(s.id)])[s.i];if(!c)return;co
  if(full){s.hint=w.length;s.miss++}else s.hint=Math.min(s.hint+1,w.length);
  if(!full&&s.hint==w.length&&w.length>1)s.miss++;
  s.log.push('! '+w.slice(0,s.hint).join(' ')+(s.hint<w.length?' ...':''));term()}
-function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];write(RK,R);
+function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];if(R.p)write(RK,R);
  $('log').textContent=s.log.join('\n');$('log').scrollTop=1e6;$('tform').hidden=$('tools').hidden=s.ok;
  $('task').textContent=s.ok?(s.miss?'Done. Try it again tomorrow without showing the command.':'Done, all by yourself.'):`${s.i+1} of ${st.length}: ${c.t}`;
  if(!s.ok){$('prompt').textContent=c.p;$('cmd').value='';$('cmd').focus({preventScroll:true})}
@@ -80,7 +80,8 @@ function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];write(RK,R);
 
 /* ---------- round ---------- */
 function draw(){
- const s=R.s[R.p],l=R.id?L[byId(R.id)]:null;show('play');write(RK,s.t=='end'?null:R);saved=s.t=='end'?null:R;
+ const s=R.s[R.p],l=R.id?L[byId(R.id)]:null;show('play');if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
+
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
  $('back').hidden=!R.p||s.t=='end';$('next').hidden=false;$('next').textContent='Next';let h='';
  if(s.t=='c'){const c=l.c[s.j];h=`<p class="lab">${s.j?`${l.n}, card ${s.j+1} of ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?'Exam topic '+l.x:'Basics'}: ${VERB[l.v]}`}</p><h2 tabindex="-1">${c[0]}</h2>${c[1].startsWith('<pre')||c[1].startsWith('<div')?c[1]:`<div><p>${c[1].replace(/<div class="scroll">|<pre>/,m=>'</p></div>'+m)}${/<div class="scroll">|<pre>/.test(c[1])?'':'</p></div>'}`}${c[2]||''}`}
@@ -112,7 +113,7 @@ $('card').addEventListener('submit',e=>{e.preventDefault();enter($('cmd').value)
 let x0=null,y0=0;
 $('card').addEventListener('touchstart',e=>{x0=e.target.closest('pre,.term,.scroll')?null:e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 $('card').addEventListener('touchend',e=>{if(x0==null||!R)return;const t=e.changedTouches[0],d=t.clientX-x0,s=R.s[R.p].t;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(t.clientY-y0)){if(d>0)back();else if(s!='end'&&s!='k')next()}x0=null},{passive:true});
-addEventListener('keydown',e=>{if(!R||e.target.tagName=='INPUT')return;if(e.key=='ArrowRight'&&R.s[R.p].t!='end')next();if(e.key=='ArrowLeft')back()});
+addEventListener('keydown',e=>{if(R&&e.key=='Escape')return leave();if(!R||e.target.tagName=='INPUT')return;if(e.key=='ArrowRight'&&R.s[R.p].t!='end')next();if(e.key=='ArrowLeft')back()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({R}));
 home();hot?.ready?.(d=>{if(!R&&okRound(d?.R)){R=d.R;draw()}});
 (async()=>{try{const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;remote=db.doc('data/users/'+id+'/progress');sync()}catch(e){}})();
