@@ -21,3 +21,4 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `ENCOR.ico`: ikonica za prečicu
 - `pic.js`, `p1.js`, `p2.js`: crteži
 - `m1.js` do `m4.js`: detaljna objašnjenja, sva poglavlja
+- `exam.js`, `x1.js`, `x2.js`: probni ispit i pitanja

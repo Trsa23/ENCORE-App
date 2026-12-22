@@ -7,7 +7,7 @@ const UI={title:['ENCOR in short rounds','ENCOR po malo'],lead:['Exam 350-401, v
 labs:['Type commands','Kucaj komande'],test:['Test, 20 questions','Test, 20 pitanja'],h_out:['What is left out','Šta je izostavljeno'],p_out:['Wireless, 802.1X, MAB and WebAuth are in your book but not in the v1.2 exam topics. VTP details, GLBP, zone-based firewall and NFV are left out for the same reason.','Wireless, 802.1X, MAB i WebAuth su u tvojoj knjizi, ali nisu u temama za v1.2. Iz istog razloga nema ni detalja o VTP-u, GLBP-a, zone-based firewall-a i NFV-a.'],
 h_add:['What to add before the exam','Šta dodaj pred ispit'],p_add:['Build the commands in a real lab too (Cisco Modeling Labs, EVE-NG or GNS3), and do full practice exams in the last weeks. The terminal here checks your typing, it is not a real router.','Komande isprobaj i u pravom labu (Cisco Modeling Labs, EVE-NG ili GNS3), a poslednjih nedelja radi cele probne testove. Terminal ovde proverava kucanje, nije pravi ruter.'],
 h_over:['Start over','Kreni ispočetka'],p_over:['To repeat one lesson, open its port again. To clear a chapter, use Reset chapter on its switch.','Da ponoviš jednu lekciju, otvori njen port ponovo. Da vratiš poglavlje na nulu, klikni Resetuj poglavlje na njegovom sviču.'],
-all:['Reset everything','Resetuj sve'],lback:['Back','Nazad'],h_labs:['Type commands','Kucaj komande'],p_labs:['Pick an exercise. Short forms work, as on a real device.','Izaberi vežbu. Rade i skraćenice, kao na pravom uređaju.'],quit:['\u2190 All lessons','\u2190 Sve lekcije'],back:['Back','Nazad']};
+all:['Reset everything','Resetuj sve'],lback:['Back','Nazad'],examb:['Practice exam','Probni ispit'],h_labs:['Type commands','Kucaj komande'],p_labs:['Pick an exercise. Short forms work, as on a real device.','Izaberi vežbu. Rade i skraćenice, kao na pravom uređaju.'],quit:['\u2190 All lessons','\u2190 Sve lekcije'],back:['Back','Nazad']};
 const LK='encor-lang';let lang='en';try{lang=localStorage.getItem(LK)=='sr'?'sr':'en'}catch(e){}
 let moreOpen=true;try{moreOpen=localStorage.getItem('encor-more')!='0'}catch(e){}
 const tr=(e,x)=>lang=='sr'?x:e;
@@ -18,7 +18,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
 let S={done:{},q:{}},R=null,saved=null,remote=null,busy=false,again=false;
-{const o=read(KEY);if(o&&o.done&&o.q)S=o}S.rs??={};
+{const o=read(KEY);if(o&&o.done&&o.q)S=o}S.rs??={};S.ex??=[];
 const byId=id=>L.findIndex(l=>l.id==id);
 const okRound=r=>r&&Array.isArray(r.s)&&r.p<r.s.length&&(r.id==null||byId(r.id)>=0)&&r.s.every(s=>s.t!='q'||QS[s.k]);
 const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
@@ -26,11 +26,11 @@ const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
 // done values: a day number in old saves, a timestamp in new ones. rs[lesson] = when it was reset, so a reset also wins on other devices
 const at=v=>v<1e6?v*864e5:v;
 const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];for(const k of [0,1,2,3,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
-const merge=o=>{if(!o)return;for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean()};
+const merge=o=>{if(!o)return;for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean();for(const x of o.ex||[])if(!S.ex.some(y=>y.t==x.t))S.ex.push({...x});S.ex.sort((a,b)=>b.t-a.t).splice(30)};
 let syn=0;const synced=()=>$('sync').textContent=syn?tr('Progress is saved to your account, so it follows you between phone and laptop.','Napredak je sačuvan na tvom nalogu, pa te prati i na telefonu i na laptopu.'):tr('Progress is saved only in this browser for now.','Napredak je za sada sačuvan samo u ovom pregledaču.');
 async function sync(){
   if(!remote)return;if(busy){again=true;return}busy=true;
-  try{const s=await remote.get();if(!s.metadata?.fromCache){merge(s.exists?s.data():null);await remote.set(JSON.parse(JSON.stringify(S)));syn=1;synced()}write(KEY,S);if(!R&&$('list').hidden)home()}
+  try{const s=await remote.get();if(!s.metadata?.fromCache){merge(s.exists?s.data():null);await remote.set(JSON.parse(JSON.stringify(S)));syn=1;synced()}write(KEY,S);if(!R&&!$('home').hidden)home()}
   catch(e){syn=0;synced()}
   busy=false;if(again){again=false;sync()}
 }
@@ -40,8 +40,8 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const quiz=k=>({t:'q',k,o:mix([0,1,2]),a:null}),lab=id=>({t:'k',id,i:0,log:[],hint:0,miss:0,ok:false});
 const grade=(k,good)=>{const p=S.q[k]?.box??-1,b=good?Math.min(p+1,4):0;S.q[k]={box:b,due:day()+GAP[b],t:Date.now()};save()};
 function paint(){document.documentElement.lang=lang=='sr'?'sr-Latn':'en';for(const k in UI)$(k)&&($(k).textContent=UI[k][lang=='sr'?1:0]);document.querySelectorAll('.lang').forEach(b=>{b.innerHTML=`<span class="${lang=='en'?'on':''}">EN</span><span class="${lang=='sr'?'on':''}">SR</span>`;b.setAttribute('aria-label',tr('Language: English. Switch to Serbian','Jezik: srpski. Prebaci na engleski'))})}
-function flip(){lang=lang=='sr'?'en':'sr';try{localStorage.setItem(LK,lang)}catch(e){}paint();if(R)draw();else if(!$('list').hidden)labs();else home()}
-const show=id=>['home','list','play'].forEach(x=>$(x).hidden=x!=id);
+function flip(){lang=lang=='sr'?'en':'sr';try{localStorage.setItem(LK,lang)}catch(e){}paint();if(R)draw();else if(!$('list').hidden)labs();else if(!$('exam').hidden)examPaint();else home()}
+const show=id=>['home','list','play','exam'].forEach(x=>$(x).hidden=x!=id);
 
 L.sort((a,b)=>a.ch-b.ch||(a.lvl||1)-(b.lvl||1));
 /* ---------- home ---------- */
@@ -133,6 +133,7 @@ $('card').addEventListener('touchstart',e=>{x0=e.target.closest('pre,.term,.scro
 $('card').addEventListener('touchend',e=>{if(x0==null||!R)return;const t=e.changedTouches[0],d=t.clientX-x0,s=R.s[R.p].t;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(t.clientY-y0)){if(d>0)back();else if(s!='end'&&s!='k')next()}x0=null},{passive:true});
 addEventListener('keydown',e=>{if(R&&e.key=='Escape')return leave();if(!R||e.target.tagName=='INPUT')return;if(e.key=='ArrowRight'&&R.s[R.p].t!='end')next();if(e.key=='ArrowLeft')back()});
 document.querySelectorAll('.lang').forEach(b=>b.onclick=flip);paint();
+const examPaint=setupExam({$,tr,V,S,save,mix,show,home,begin,esc,read,write,byId,sr:()=>lang=='sr'});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({R}));
 home();hot?.ready?.(d=>{if(!R&&okRound(d?.R)){R=d.R;draw()}});
 (async()=>{try{const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;remote=db.doc('data/users/'+id+'/progress');sync()}catch(e){}})();
