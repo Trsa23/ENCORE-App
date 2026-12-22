@@ -18,15 +18,15 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
 let S={done:{},q:{}},R=null,saved=null,remote=null,busy=false,again=false;
-{const o=read(KEY);if(o&&o.done&&o.q)S=o}S.rs??={};S.ex??=[];
+{const o=read(KEY);if(o&&o.done&&o.q)S=o}S.rs??={};S.ex??=[];S.st??={};
 const byId=id=>L.findIndex(l=>l.id==id);
 const okRound=r=>r&&Array.isArray(r.s)&&r.p<r.s.length&&(r.id==null||byId(r.id)>=0)&&r.s.every(s=>s.t!='q'||QS[s.k]);
 const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
 {const r=read(RK);if(okRound(r))saved=r}
 // done values: a day number in old saves, a timestamp in new ones. rs[lesson] = when it was reset, so a reset also wins on other devices
 const at=v=>v<1e6?v*864e5:v;
-const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];for(const k of [0,1,2,3,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
-const merge=o=>{if(!o)return;for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean();for(const x of o.ex||[])if(!S.ex.some(y=>y.t==x.t))S.ex.push({...x});S.ex.sort((a,b)=>b.t-a.t).splice(30)};
+const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];if(S.st[id]<=S.rs[id])delete S.st[id];for(const k of [0,1,2,3,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
+const merge=o=>{if(!o)return;for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.st||{})S.st[k]=Math.max(S.st[k]||0,o.st[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean();for(const x of o.ex||[])if(!S.ex.some(y=>y.t==x.t))S.ex.push({...x});S.ex.sort((a,b)=>b.t-a.t).splice(30)};
 let syn=0;const synced=()=>$('sync').textContent=syn?tr('Progress is saved to your account, so it follows you between phone and laptop.','Napredak je sačuvan na tvom nalogu, pa te prati i na telefonu i na laptopu.'):tr('Progress is saved only in this browser for now.','Napredak je za sada sačuvan samo u ovom pregledaču.');
 async function sync(){
   if(!remote)return;if(busy){again=true;return}busy=true;
@@ -45,17 +45,18 @@ const show=id=>['home','list','play','exam'].forEach(x=>$(x).hidden=x!=id);
 
 L.sort((a,b)=>a.ch-b.ch||(a.lvl||1)-(b.lvl||1));
 /* ---------- home ---------- */
-const port=l=>{const d=S.done[l.id]!=null;
- return `<button data-id="${l.id}" aria-label="${V(l).n}${d?', '+tr('done','završeno'):''}"><svg viewBox="0 0 80 62" aria-hidden="true"><rect x="2" y="2" width="76" height="58" rx="5" fill="#8c9b99"/><path d="M12 54V22H26V13H54V22H68V54Z" fill="#132c2e"/>${d?'<path d="M22 62V30H58V62Z" fill="#ff7a1a"/><path d="M33 30V22H47V30Z" fill="#ffb27a"/>':[24,31,38,45,52].map(x=>`<path d="M${x} 46V54" stroke="#d9b24a" stroke-width="3"/>`).join('')}<circle cx="11" cy="10" r="4.5" fill="${d?'#3dff86':'#40504f'}"/></svg>${V(l).n}</button>`};
+// lamp: grey = not opened, orange = started, green = finished
+const port=l=>{const d=S.done[l.id]!=null,b=!d&&S.st[l.id];
+ return `<button data-id="${l.id}" aria-label="${V(l).n}${d?', '+tr('done','završeno'):b?', '+tr('started','započeto'):''}"><svg viewBox="0 0 80 62" aria-hidden="true"><rect x="2" y="2" width="76" height="58" rx="5" fill="#8c9b99"/><path d="M12 54V22H26V13H54V22H68V54Z" fill="#132c2e"/>${d?'<path d="M22 62V30H58V62Z" fill="#ff7a1a"/><path d="M33 30V22H47V30Z" fill="#ffb27a"/>':[24,31,38,45,52].map(x=>`<path d="M${x} 46V54" stroke="#d9b24a" stroke-width="3"/>`).join('')}<circle cx="11" cy="10" r="${d||b?5.5:4.5}" fill="${d?'#3dff86':b?'#ff7a1a':'#40504f'}"/></svg>${V(l).n}</button>`};
 const nm=n=>({Test:'Test',Review:tr('Review','Ponavljanje'),Commands:tr('Commands','Komande')})[n]||n;
-const touched=l=>S.done[l.id]!=null||[0,1,2,3,'k'].some(k=>S.q[l.id+k]);
+const touched=l=>S.done[l.id]!=null||S.st[l.id]||[0,1,2,3,'k'].some(k=>S.q[l.id+k]);
 function reset(a){const t=Date.now();for(const l of a)S.rs[l.id]=t;clean();if(saved?.id&&a.some(l=>l.id==saved.id)){saved=null;write(RK,null)}save();home()}
 let armed=null,tm;
 // first tap asks, second tap within 5 seconds resets
 function ask(b,a){if(armed==b)return armed=null,clearTimeout(tm),reset(a);if(armed)armed.textContent=armed.dataset.t;armed=b;b.dataset.t=b.textContent;b.textContent=tr('Tap again to reset','Klikni opet za reset');clearTimeout(tm);tm=setTimeout(()=>{if(armed){armed.textContent=armed.dataset.t;armed=null}},5000)}
 function home(){armed=null;synced();
  show('home');const n=L.filter(l=>S.done[l.id]!=null).length,nx=L.find(l=>S.done[l.id]==null),d=due().length;
- $('rack').innerHTML=Object.keys(CH).map(Number).map(c=>{const a=L.filter(l=>l.ch==c);return `<section class="unit"><h2><span>${c}. ${tr(CH,CHS)[c]}</span><span>${a.filter(l=>S.done[l.id]!=null).length}/${a.length}</span></h2>${a.some(touched)?`<button class="rst" data-reset="${c}">${tr('Reset chapter','Resetuj poglavlje')}</button>`:''}<div class="ports">${a.filter(l=>!l.lvl).map(port).join('')}</div>${a.some(l=>l.lvl)?`<h3>${tr("Level 2: find the fault","Nivo 2: nađi grešku")}</h3><div class="ports">${a.filter(l=>l.lvl).map(port).join("")}</div>`:""}</section>`}).join('');
+ $('rack').innerHTML=Object.keys(CH).map(Number).map(c=>{const a=L.filter(l=>l.ch==c);return `<section class="unit"><h2><span>${c}. ${tr(CH,CHS)[c]}</span><span>${a.filter(l=>S.done[l.id]!=null).length}/${a.length}</span></h2>${a.some(touched)?`<button class="rst" data-reset="${c}">${tr('Reset chapter','Resetuj poglavlje')}</button>`:''}<div class="ports">${a.filter(l=>!l.lvl).map(port).join('')}</div>${[[1.5,"How it really works","Kako stvarno radi"],[2,"Level 2: find the fault","Nivo 2: nađi grešku"]].map(([v,e,x])=>a.some(l=>l.lvl==v)?`<h3>${tr(e,x)}</h3><div class="ports">${a.filter(l=>l.lvl==v).map(port).join("")}</div>`:"").join("")}</section>`}).join('');
  $('fill').style.width=100*n/L.length+'%';$('count').textContent=tr(`${n} of ${L.length} lessons done`,`${n} od ${L.length} lekcija završeno`);
  $('start').textContent=saved?`${tr('Continue','Nastavi')}: ${saved.id?V(L[byId(saved.id)]).n:nm(saved.name)}`:nx?`${tr('Start','Kreni')}: ${V(nx).n}`:tr('All lessons done. Take a test','Sve lekcije su gotove. Uradi test');
  $('rev').textContent=`${tr('Review','Ponovi')} (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
@@ -97,7 +98,7 @@ function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];if(R.p)write(
 
 /* ---------- round ---------- */
 function draw(){
- const s=R.s[R.p],l=R.id?V(L[byId(R.id)]):null;show('play');if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
+ const s=R.s[R.p],l=R.id?V(L[byId(R.id)]):null;show('play');if(R.p&&R.id&&!S.st[R.id]){S.st[R.id]=Date.now();save()}if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
 
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
  $('back').hidden=!R.p||s.t=='end';$('back').textContent=tr('Back','Nazad');$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';

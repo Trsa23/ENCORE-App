@@ -13,6 +13,8 @@ const tbl=r=>`<div class="scroll"><table><thead><tr>${r[0].map(c=>`<th>${c}</th>
 const SR={},sr=(id,o)=>{SR[id]=o};
 const t=s=>tbl(s.split('\n').map(r=>r.split('|')));
 // Level 2: d(base id, [EN name, SR name], cards, cases). Card: [EN title, EN html, SR title, SR html, shared extra]. Case: [shared output, EN [question, options, why], SR [same]]
-const d=(b,n,c,q)=>{const x=L.find(l=>l.id==b),id=b+'_d';
- L.push({ch:x.ch,id,lvl:2,n:n[0],x:x.x,v:x.v,r:x.r,c:c.map(k=>[k[0],k[1],k[4]]),q:q.map(k=>[...k[1],k[0]?cli(k[0]):''])});
+const d=(b,n,c,q,suf='_d',lvl=2)=>{const x=L.find(l=>l.id==b),id=b+suf;
+ L.push({ch:x.ch,id,lvl,n:n[0],x:x.x,v:x.v,r:x.r,c:c.map(k=>[k[0],k[1],k[4]]),q:q.map(k=>[...k[1],k[0]?cli(k[0]):''])});
  SR[id]={n:n[1],c:c.map(k=>[k[2],k[3]]),q:q.map(k=>k[2])}};
+// "How it really works": same shape as d, shown between the basic lessons and Level 2
+const u=(b,n,c,q)=>d(b,n,c,q,'_u',1.5);
