@@ -30,12 +30,14 @@ code{font:.92em "IBM Plex Mono",monospace;overflow-wrap:anywhere}[hidden]{displa
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
 .go .main{flex:1 1 100%;font-size:19px;min-height:56px}.go .ghost{flex:1 1 140px}
 .meter{height:10px;border-radius:5px;background:#072528;margin:18px 0 6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--hot)}
-.unit{background:linear-gradient(#dfe5e4,#b9c4c3);border-radius:10px;padding:14px;color:#10292b;box-shadow:0 8px 0 #072528;margin-top:22px}
-.unit h2{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px}
-.rst{font-size:15px;min-height:44px;padding:4px 0;margin:-8px 0 4px;text-decoration:underline;text-underline-offset:3px}
-.unit h3{font-size:15px;margin:14px 0 8px;padding-top:12px;border-top:1px solid #8c9b99}
-.ports{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px 10px}
-.ports button{padding:0 0 4px;min-height:0;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:4px}
+#rack{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:18px}@media(min-width:700px){#rack{grid-template-columns:repeat(2,minmax(0,1fr))}.unit.on{grid-column:1/-1}}
+.unit{background:linear-gradient(#dfe5e4,#c6cfce);border-radius:8px;color:#10292b}.unit h2{font-size:17px}
+.unit h2 button{width:100%;min-height:46px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:17px;text-align:left}.unit h2 i{flex:none;width:11px;height:11px;border-radius:50%}.unit h2 span:first-of-type{flex:1}.unit h2 .n{color:#40504f;font-weight:500}.unit h2 svg{flex:none;width:14px}.unit.on h2 svg{transform:rotate(180deg)}
+.gs{display:flex;flex-wrap:wrap;gap:14px 20px;padding:4px 12px 14px}.grp{width:calc(var(--n)*98px - 10px);min-width:110px;max-width:100%}
+.rst{font-size:15px;min-height:44px;padding:0 12px 8px;text-decoration:underline;text-underline-offset:3px}
+.unit h3{font-size:14px;margin:0 0 7px;padding-top:9px;border-top:1px solid #8c9b99}
+.ports{display:flex;flex-wrap:wrap;gap:12px 10px}
+.ports button{width:88px;padding:0 0 4px;min-height:0;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:4px}
 .ports svg{width:100%;max-width:92px;display:block}
 .plan{padding-block:36px 56px;display:grid;gap:12px}#sync{font-size:14px;color:var(--soft)}
 #home #plan{margin:18px 0 16px;color:#fff;border-left:4px solid var(--hot);padding-left:14px}#plan b{font-size:26px;color:#ffb27a}
