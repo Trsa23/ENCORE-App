@@ -105,8 +105,8 @@ function words(mode,now){if(!vocab){vocab={};const put=(m,c)=>(vocab[m]??=[]).pu
 const value=w=>/[\dA-Z^$."/]/.test(w);
 function complete(txt,mode,now){const cut=txt.search(/\S*$/),last=txt.slice(cut).toLowerCase();if(!last)return[];let pre=txt.slice(0,cut).trim();pre=pre?norm(pre):[];
  const find=(V,p)=>[...new Set(V.filter(c=>c.length>p.length&&p.every((w,i)=>value(c[i])||c[i].toLowerCase().startsWith(w.toLowerCase()))&&!value(c[p.length])&&c[p.length].startsWith(last)).map(c=>c[p.length]))].sort();
- let V=words(mode,now),o=find(V,pre);if(!o.length&&pre[0]=='no')o=find(V,pre.slice(1));if(!o.length&&!pre.length&&'no'.startsWith(last)&&mode)o=['no'];if(!o.length&&mode&&mode!='config')o=find(words('config',now),pre);
- return o.includes(last)?[last]:o}
+ let V=words(mode,now),o=find(V,pre);if(!o.length&&pre[0]=='no')o=find(V,pre.slice(1));if(!o.length&&!pre.length&&'no'.startsWith(last)&&mode)o=['no'];if(o.length>1&&o.every(w=>(o[0]+'s').startsWith(w)))o=[o[o.length-1]];if(!o.length&&mode&&mode!='config')o=find(words('config',now),pre);
+ return o.length>1&&o.includes(last)?[last]:o}
 // returns false when there is nothing to complete, so that Tab can move the focus as usual
 function tab(){const s=R.s[R.p],i=$('cmd'),txt=i.value;if(!txt.trim()||s.ok)return false;const c=steps(L[byId(s.id)])[s.i],o=complete(txt,modeOf(c.p),c.c);
  if(o.length==1)i.value=txt.replace(/\S*$/,o[0]+' ');
