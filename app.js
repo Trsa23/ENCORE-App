@@ -182,7 +182,7 @@ addEventListener('keydown',e=>{if(R&&e.key=='Escape')return leave();if(!R||e.tar
 document.querySelectorAll('.lang').forEach(b=>b.onclick=flip);paint();
 const examPaint=setupExam({$,tr,V,S,save,mix,show,home,begin,esc,read,write,byId,sr:()=>lang=='sr'});
 const dutyPaint=setupDuty({$,tr,V,S,save,mix,show,home,begin,byId,sr:()=>lang=='sr'});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({R}));
-home();hot?.ready?.(d=>{if(!R&&okRound(d?.R)){R=d.R;draw()}});
+// the page always opens on the first page. The round in progress waits under Continue, nothing may open a lesson by itself
+home();
 (async()=>{try{const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;remote=db.doc('data/users/'+id+'/progress');sync()}catch(e){}})();
 }
