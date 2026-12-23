@@ -145,7 +145,7 @@ function draw(){
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
  $('back').hidden=!R.p||s.t=='end';$('back').textContent=tr('Back','Nazad');$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
  if(s.t=='c'){let c=l.c[s.j];LANG=lang;const pic=PIC[l.id]?.[s.j];if(pic)c=c.map(x=>x&&x.replace(/<div class="fig"><svg[\s\S]*?<\/svg><\/div>/g,''));h=`<p class="lab">${s.j?`${l.n}, ${tr('card','kartica')} ${s.j+1} ${tr('of','od')} ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}`}</p><h2 tabindex="-1">${c[0]}</h2>${pic?pic():''}${body(c[1])}${body(c[2])}${MORE[l.id]?.[s.j]?`<details id="more" ${moreOpen?'open':''}><summary>${tr('Explained in detail','Objašnjeno detaljno')}</summary><p>${MORE[l.id][s.j][lang=='sr'?1:0]}</p></details>`:''}`}
- if(s.t=='i'){LANG=lang;h=`<p class="lab">${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}</p><h2 tabindex="-1">${tr('Picture this','Zamisli ovako')}</h2><p>${IDEA[l.id].t[lang=='sr'?1:0]}</p>${ideaPic(l.id)}`}
+ if(s.t=='i'){LANG=lang;const m=l.c.length;$('next').textContent=tr('Start the lesson','Kreni na lekciju');h=`<p class="lab">${tr('Lesson','Lekcija')}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}</p><h2 tabindex="-1">${l.n}</h2><p><b>${tr('Picture this.','Zamisli ovako.')}</b> ${IDEA[l.id].t[lang=='sr'?1:0]}</p>${ideaPic(l.id)}<p>${tr(`This is only the introduction. Next: ${m} cards, then questions${l.k?' and typing commands':''}.`,`Ovo je samo uvod. Kartica u lekciji: ${m}. Posle njih idu pitanja${l.k?' i kucanje komandi':''}.`)}</p>`}
  if(s.t=='w')h=`<p class="lab">${tr('On the job','Na poslu')}</p><h2 tabindex="-1">${tr('Where you will meet it','Gde ćeš to sresti')}</h2><p>${l.w}</p>`;
  if(s.t=='q'){const z=QS[s.k],xl=V(z.l),x={q:xl.q[z.l.q.indexOf(z.q)]},old=z.l.id!=R.id;
   h=`<p class="lab">${!l?(nm(R.name)+': '+xl.n):old?tr('Review','Ponavljanje')+': '+xl.n:s.r?tr('Once more','Još jednom'):tr('Check yourself','Proveri se')}</p><h2 tabindex="-1">${esc(x.q[0])}</h2>${x.q[3]||''}<div class="opts">${s.o.map(o=>`<button data-o="${o}" ${s.a!=null?'disabled':''} class="${s.a!=null?(o==0?'good':o==s.a?'wrong':''):''}">${esc(x.q[1][o])}</button>`).join('')}</div><div aria-live="polite" class="why">${s.a!=null?`<p><b>${s.a==0?tr('Correct.','Tačno.'):tr('Not this one.','Nije to.')}</b>${esc(x.q[2])}</p>`:''}</div>`;
@@ -162,14 +162,16 @@ function answer(o){const s=R.s[R.p];if(s.a!=null)return;s.a=o;
  draw();$('next').focus({preventScroll:true})}
 // the lesson to offer at the end: the next unfinished one after this, else the first unfinished one
 function after(){if(!R?.id)return null;const i=byId(R.id),u=l=>S.done[l.id]==null;return L.slice(i+1).find(u)||L.find(u)||null}
-function leave(){R=null;home();scrollTo(0,0)}
+// leaving a lesson goes back to where it was opened: the same place in the dictionary or exercise list, or the port of the lesson on the first page
+let ret=null;
+function leave(){const id=R?.id,b=ret;R=null;ret=null;home();if(b){b.f();return scrollTo(0,b.y)}const e=id&&$('rack').querySelector(`[data-id="${id}"]`);if(!e)return scrollTo(0,0);e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}
 function next(){const s=R.s[R.p];if(s.t=='q'&&s.a==null)return;if(s.t=='end'){const n=after();return n?begin(n.id):leave()}R.p++;draw()}
 const back=()=>{if(R.p&&R.s[R.p].t!='end'){R.p--;draw()}};
 $('rack').onclick=e=>{const z=e.target.closest('[data-reset]');if(z)return ask(z,L.filter(l=>l.ch==z.dataset.reset));const b=e.target.closest('[data-id]');if(b)begin(b.dataset.id)};
 $('start').onclick=()=>{if(saved){R=saved;return draw()}const n=L.find(l=>S.done[l.id]==null);n?begin(n.id):test()};
 $('all').onclick=e=>ask(e.currentTarget,L);
-$('rev').onclick=()=>set('Review',due().slice(0,12).map(x=>quiz(x.k)));$('test').onclick=test;$('labs').onclick=labs;$('lback').onclick=home;$('dictb').onclick=()=>{$('dcq').value='';dict();scrollTo(0,0)};$('dcback').onclick=()=>{home();scrollTo(0,0)};$('dcq').oninput=dictList;$('dcl').onclick=e=>{const b=e.target.closest('[data-id]');if(b)begin(b.dataset.id)};
-$('lablist').onclick=e=>{const b=e.target.closest('[data-id]');if(b)set('Commands',[lab(b.dataset.id)])};
+$('rev').onclick=()=>set('Review',due().slice(0,12).map(x=>quiz(x.k)));$('test').onclick=test;$('labs').onclick=labs;$('lback').onclick=home;$('dictb').onclick=()=>{$('dcq').value='';dict();scrollTo(0,0)};$('dcback').onclick=()=>{home();scrollTo(0,0)};$('dcq').oninput=dictList;$('dcl').onclick=e=>{const b=e.target.closest('[data-id]');if(b){ret={f:dict,y:scrollY};begin(b.dataset.id)}};
+$('lablist').onclick=e=>{const b=e.target.closest('[data-id]');if(b){ret={f:labs,y:scrollY};set('Commands',[lab(b.dataset.id)])}};
 $('card').addEventListener('toggle',e=>{if(e.target.id=='more'){moreOpen=e.target.open;try{localStorage.setItem('encor-more',moreOpen?'1':'0')}catch(x){}}},true);
 $('next').onclick=next;$('back').onclick=()=>R.s[R.p].t=='end'?leave():back();$('quit').onclick=leave;
 $('card').onclick=e=>{if(e.target.id=='tabb')return tab();const b=e.target.closest('[data-o]'),h=e.target.closest('[data-h]');if(b)answer(+b.dataset.o);if(h)help(h.dataset.h=='2')};
