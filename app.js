@@ -22,7 +22,9 @@ let S={done:{},q:{}},R=null,saved=null,remote=null,busy=false,again=false;
 const byId=id=>L.findIndex(l=>l.id==id);
 const okRound=r=>r&&Array.isArray(r.s)&&r.p<r.s.length&&(r.id==null||byId(r.id)>=0)&&r.s.every(s=>s.t!='q'||QS[s.k]);
 const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
-{const r=read(RK);if(okRound(r))saved=r}
+{const r=read(RK);if(okRound(r)){ // rounds saved by an older version began with review questions from other lessons
+ if(r.id){const old=s=>s.t=='q'&&QS[s.k].l.id!=r.id;r.p-=r.s.slice(0,r.p).filter(old).length;r.s=r.s.filter(s=>!old(s))}
+ saved=r.p?r:null}}
 // done values: a day number in old saves, a timestamp in new ones. rs[lesson] = when it was reset, so a reset also wins on other devices
 const at=v=>v<1e6?v*864e5:v;
 const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];if(S.st[id]<=S.rs[id])delete S.st[id];for(const k of [0,1,2,3,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
@@ -61,7 +63,8 @@ function home(){armed=null;synced();
  $('start').textContent=saved?`${tr('Continue','Nastavi')}: ${saved.id?V(L[byId(saved.id)]).n:nm(saved.name)}`:nx?`${tr('Start','Kreni')}: ${V(nx).n}`:tr('All lessons done. Take a test','Sve lekcije su gotove. Uradi test');
  $('rev').textContent=`${tr('Review','Ponovi')} (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
 }
-function begin(id){const l=L[byId(id)];R={id,p:0,s:[...due().filter(x=>x.l!==l).slice(0,3).map(x=>quiz(x.k)),...l.c.map((_,j)=>({t:'c',j})),...(l.w?[{t:'w'}]:[]),...l.q.map((_,j)=>quiz(l.id+j)),...(l.k?[lab(l.id)]:[]),{t:'end'}]};draw()}
+// a lesson always opens on its own first card; questions due for review wait under the Review button
+function begin(id){const l=L[byId(id)];R={id,p:0,s:[...l.c.map((_,j)=>({t:'c',j})),...(l.w?[{t:'w'}]:[]),...l.q.map((_,j)=>quiz(l.id+j)),...(l.k?[lab(l.id)]:[]),{t:'end'}]};draw()}
 const set=(name,s)=>{R={id:null,name,p:0,s:[...s,{t:'end'}]};draw()};
 const test=()=>{const d=Object.values(QS).filter(x=>S.done[x.l.id]!=null);set('Test',mix(d.length>=20?d:Object.values(QS)).slice(0,20).map(x=>quiz(x.k)))};
 function labs(){show('list');$('lablist').innerHTML=L.filter(l=>l.k).map(l=>`<li><button data-id="${l.id}">${esc(V(l).k[0])}<span>${S.q[l.id+'k']?.box>=0?(S.q[l.id+'k'].box?tr('done','urađeno'):tr('try again','probaj opet')):V(l).n}</span></button></li>`).join('');scrollTo(0,0)}
@@ -110,7 +113,7 @@ function draw(){
  if(s.t=='k'){const k=V(L[byId(s.id)]).k;h=`<p class="lab">${tr('Type the commands','Kucaj komande')}</p><h2 tabindex="-1">${esc(k[0])}</h2><p id="task" aria-live="polite"></p><div class="term"><pre id="log"></pre><form id="tform"><label for="cmd" id="prompt"></label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></form></div><div class="tools" id="tools"><button class="ghost" data-h="1">${tr('Next word','Sledeća reč')}</button><button class="ghost" data-h="2">${tr('Show command','Pokaži komandu')}</button></div>`}
  if(s.t=='end'){const f=R.s.filter(x=>x.t=='q'&&!x.r),g=f.filter(x=>x.a==0).length;
   if(l&&S.done[l.id]==null){S.done[l.id]=Date.now();save()}
-  h=`<h2 tabindex="-1">${tr('Round finished','Runda je gotova')}</h2>${f.length?`<p>${tr(`${g} of ${f.length} correct on the first try.`,`Iz prve tačno: ${g} od ${f.length}.`)}${g<f.length?tr(' The ones you missed come back tomorrow.',' Ono što si promašio vraća se sutra.'):''}</p>`:''}${l?`<p>${/^not/.test(l.r)?tr('This topic is not in the book.','Ove teme nema u knjizi.'):tr('In the book, if you ever want it: pages ','U knjizi, ako ti nekad zatreba: strane ')+l.r.replace(' (AI part not in the book)',tr(' (AI part not in the book)',' (AI deo nije u knjizi)')).replace(' (only the ideas)',tr(' (only the ideas)',' (samo ideje)'))+'.'}</p>`:''}<p>${tr('Take a break before the next one. That is when it settles.','Napravi pauzu pre sledeće. Tada se gradivo slegne.')}</p>`;const n=after();$('next').textContent=n?tr('Next: ','Sledeća: ')+V(n).n:tr('Finish','Završi');if(n){$('back').hidden=false;$('back').textContent=tr('All lessons','Sve lekcije')}}
+  h=`<h2 tabindex="-1">${tr('Round finished','Runda je gotova')}</h2>${f.length?`<p>${tr(`${g} of ${f.length} correct on the first try.`,`Iz prve tačno: ${g} od ${f.length}.`)}${g<f.length?tr(' The ones you missed come back tomorrow.',' Ono što si promašio vraća se sutra.'):''}</p>`:''}${l?`<p>${/^not/.test(l.r)?tr('This topic is not in the book.','Ove teme nema u knjizi.'):tr('In the book, if you ever want it: pages ','U knjizi, ako ti nekad zatreba: strane ')+l.r.replace(' (AI part not in the book)',tr(' (AI part not in the book)',' (AI deo nije u knjizi)')).replace(' (only the ideas)',tr(' (only the ideas)',' (samo ideje)'))+'.'}</p>`:''}${due().length?`<p>${tr(`Questions waiting for review: ${due().length}. Use Review on the first page.`,`Pitanja koja čekaju ponavljanje: ${due().length}. Dugme Ponovi je na početnoj strani.`)}</p>`:''}<p>${tr('Take a break before the next one. That is when it settles.','Napravi pauzu pre sledeće. Tada se gradivo slegne.')}</p>`;const n=after();$('next').textContent=n?tr('Next: ','Sledeća: ')+V(n).n:tr('Finish','Završi');if(n){$('back').hidden=false;$('back').textContent=tr('All lessons','Sve lekcije')}}
  $('card').innerHTML=h;scrollTo(0,0);
  if(s.t=='k')term();else $('card').querySelector('h2').focus({preventScroll:true});
 }
