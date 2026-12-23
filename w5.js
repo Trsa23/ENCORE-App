@@ -55,3 +55,4 @@ PIC.eem_k={0:()=>flow([['event','red','Lo0 down'],['1.0 enable','gold',''],['2.0
 26|acl|ipv6 access-list WEB6|A list for IPv6, always with a name.|Spisak za IPv6, uvek sa imenom.
 26|acl|time-range WORK|Hours when an ACL line is valid. Then <code>periodic weekdays 08:00 to 16:00</code>.|Vreme kad red u ACL-u važi. Zatim <code>periodic weekdays 08:00 to 16:00</code>.
 26|acl|show access-lists|All lists with counters.|Svi spiskovi sa brojačima.`.split('\n').forEach(l=>{const[c,id,m,e,s]=l.split('|');DICT.push([+c,m,e,s,id])});
+PIC.gw_g[6]=()=>stack([['switch|svič',[['CPU: OSPF, SSH','gold'],['FIB + adjacency','green'],['ASIC: packets|ASIC: paketi','hot'],['1  2  3 ... 48','']]]]);
