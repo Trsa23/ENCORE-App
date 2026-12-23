@@ -76,7 +76,7 @@ function home(){armed=null;synced();
  $('rev').textContent=`${tr('Review','Ponovi')} (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
 }
 // a lesson always opens on its own first card; questions due for review wait under the Review button
-function begin(id){const l=L[byId(id)];R={id,p:0,s:[...l.c.map((_,j)=>({t:'c',j})),...(l.w?[{t:'w'}]:[]),...l.q.map((_,j)=>quiz(l.id+j)),...(l.k?[lab(l.id)]:[]),{t:'end'}]};draw()}
+function begin(id){const l=L[byId(id)];R={id,p:0,s:[...(IDEA[id]?[{t:'i'}]:[]),...l.c.map((_,j)=>({t:'c',j})),...(l.w?[{t:'w'}]:[]),...l.q.map((_,j)=>quiz(l.id+j)),...(l.k?[lab(l.id)]:[]),{t:'end'}]};draw()}
 const set=(name,s)=>{R={id:null,name,p:0,s:[...s,{t:'end'}]};draw()};
 const test=()=>{const d=Object.values(QS).filter(x=>S.done[x.l.id]!=null);set('Test',mix(d.length>=20?d:Object.values(QS)).slice(0,20).map(x=>quiz(x.k)))};
 function labs(){show('list');$('lablist').innerHTML=L.filter(l=>l.k).map(l=>`<li><button data-id="${l.id}">${esc(V(l).k[0])}<span>${S.q[l.id+'k']?.box>=0?(S.q[l.id+'k'].box?tr('done','urađeno'):tr('try again','probaj opet')):V(l).n}</span></button></li>`).join('');scrollTo(0,0)}
@@ -138,6 +138,7 @@ function draw(){
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
  $('back').hidden=!R.p||s.t=='end';$('back').textContent=tr('Back','Nazad');$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
  if(s.t=='c'){let c=l.c[s.j];LANG=lang;const pic=PIC[l.id]?.[s.j];if(pic)c=c.map(x=>x&&x.replace(/<div class="fig"><svg[\s\S]*?<\/svg><\/div>/g,''));h=`<p class="lab">${s.j?`${l.n}, ${tr('card','kartica')} ${s.j+1} ${tr('of','od')} ${l.c.length}`:`${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}`}</p><h2 tabindex="-1">${c[0]}</h2>${pic?pic():''}${body(c[1])}${body(c[2])}${MORE[l.id]?.[s.j]?`<details id="more" ${moreOpen?'open':''}><summary>${tr('Explained in detail','Objašnjeno detaljno')}</summary><p>${MORE[l.id][s.j][lang=='sr'?1:0]}</p></details>`:''}`}
+ if(s.t=='i'){LANG=lang;h=`<p class="lab">${l.n}. ${/^\d/.test(l.x)?tr('Exam topic ','Tema na ispitu ')+tr(l.x,l.x.replace('new in v1.2','novo u v1.2')):tr('Basics','Osnove')}: ${tr(...VERB[l.v])}</p><h2 tabindex="-1">${tr('Picture this','Zamisli ovako')}</h2><p>${IDEA[l.id].t[lang=='sr'?1:0]}</p>${ideaPic(l.id)}`}
  if(s.t=='w')h=`<p class="lab">${tr('On the job','Na poslu')}</p><h2 tabindex="-1">${tr('Where you will meet it','Gde ćeš to sresti')}</h2><p>${l.w}</p>`;
  if(s.t=='q'){const z=QS[s.k],xl=V(z.l),x={q:xl.q[z.l.q.indexOf(z.q)]},old=z.l.id!=R.id;
   h=`<p class="lab">${!l?(nm(R.name)+': '+xl.n):old?tr('Review','Ponavljanje')+': '+xl.n:s.r?tr('Once more','Još jednom'):tr('Check yourself','Proveri se')}</p><h2 tabindex="-1">${esc(x.q[0])}</h2>${x.q[3]||''}<div class="opts">${s.o.map(o=>`<button data-o="${o}" ${s.a!=null?'disabled':''} class="${s.a!=null?(o==0?'good':o==s.a?'wrong':''):''}">${esc(x.q[1][o])}</button>`).join('')}</div><div aria-live="polite" class="why">${s.a!=null?`<p><b>${s.a==0?tr('Correct.','Tačno.'):tr('Not this one.','Nije to.')}</b>${esc(x.q[2])}</p>`:''}</div>`;

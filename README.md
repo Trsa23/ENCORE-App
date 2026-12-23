@@ -24,5 +24,7 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `exam.js`, `x1.js`, `x2.js`: probni ispit i pitanja
 - `game.js`: Dežurstvo, igra traženja kvara
 - `a.js`: dodatne kartice, da svako pitanje ima objašnjenje
+- `i.js`: Zamisli ovako, priča i crtež na početku svake osnovne lekcije
+- `n.js`: crteži za kartice koje ih nisu imale
 - `u1.js` do `u3.js`: kako stvarno radi
 - `g1.js`, `g2.js`: još iz poglavlja (dopune posle provere knjige)
