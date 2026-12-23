@@ -22,6 +22,7 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `pic.js`, `p1.js`, `p2.js`: crteži
 - `m1.js` do `m4.js`: detaljna objašnjenja, sva poglavlja
 - `exam.js`, `x1.js`, `x2.js`: probni ispit i pitanja
+- `game.js`: Dežurstvo, igra traženja kvara
 - `a.js`: dodatne kartice, da svako pitanje ima objašnjenje
 - `u1.js` do `u3.js`: kako stvarno radi
 - `g1.js`, `g2.js`: još iz poglavlja (dopune posle provere knjige)
