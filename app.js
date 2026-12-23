@@ -56,10 +56,22 @@ function reset(a){const t=Date.now();for(const l of a)S.rs[l.id]=t;clean();if(sa
 let armed=null,tm;
 // first tap asks, second tap within 5 seconds resets
 function ask(b,a){if(armed==b)return armed=null,clearTimeout(tm),reset(a);if(armed)armed.textContent=armed.dataset.t;armed=b;b.dataset.t=b.textContent;b.textContent=tr('Tap again to reset','Klikni opet za reset');clearTimeout(tm);tm=setTimeout(()=>{if(armed){armed.textContent=armed.dataset.t;armed=null}},5000)}
+// exam on 8 March 2027: lessons until 7 February (6 days a week), then practice, last week review only
+const dn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5),XD=dn(2027,3,8),LD=dn(2027,2,8),RD0=dn(2027,3,1);
+const doneDay=v=>{if(v<1e6)return v;const d=new Date(v);return dn(d.getFullYear(),d.getMonth()+1,d.getDate())};
+function plan(n){const t=day(),left=XD-t,el=$('plan');el.hidden=left<0;if(left<0)return;
+ const td=L.filter(l=>S.done[l.id]!=null&&doneDay(S.done[l.id])==t).length,rest=L.length-n;let m;
+ if(!left)m=tr('Today is the exam. Read slowly, one question at a time. Good luck!','Danas je ispit. Čitaj polako, pitanje po pitanje. Srećno!');
+ else if(left==1)m=tr('Tomorrow is the exam. Rest today and go to bed early.','Sutra je ispit. Danas se odmori i lezi ranije.');
+ else if(rest&&t<RD0){const g=Math.max(1,Math.ceil((rest+td)/Math.max(1,Math.floor(Math.max(LD-t,Math.min(14,RD0-t))*6/7))));
+  m=td>=g?tr(`Lessons today: ${td} of ${g}. Goal reached, well done!`,`Lekcije danas: ${td} od ${g}. Cilj ispunjen, bravo!`):tr(`Lessons today: ${td} of ${g}.`,`Lekcije danas: ${td} od ${g}.`);if(td<g&&t<LD)m+=' '+tr('One day a week is free.','Jedan dan u nedelji je slobodan.')}
+ else if(t<RD0)m=tr('Lessons done. Now a practice exam every other day, and in between the topics where you were weak.','Lekcije su gotove. Sada svaki drugi dan probni ispit, a između teme na kojima si bio slab.');
+ else m=tr('Last week: only Review and On duty, nothing new.','Poslednja nedelja: samo Ponovi i Dežurstvo, ništa novo.');
+ el.innerHTML=`<b>${tr(left==1?'1 day':left+' days',left%10==1&&left%100!=11?left+' dan':left+' dana')}</b> ${tr('to the exam on 8 March','do ispita 8. marta')}<br>${m}`}
 function home(){armed=null;synced();
  show('home');const n=L.filter(l=>S.done[l.id]!=null).length,nx=L.find(l=>S.done[l.id]==null),d=due().length;
  $('rack').innerHTML=Object.keys(CH).map(Number).map(c=>{const a=L.filter(l=>l.ch==c);return `<section class="unit"><h2><span>${c}. ${tr(CH,CHS)[c]}</span><span>${a.filter(l=>S.done[l.id]!=null).length}/${a.length}</span></h2>${a.some(touched)?`<button class="rst" data-reset="${c}">${tr('Reset chapter','Resetuj poglavlje')}</button>`:''}<div class="ports">${a.filter(l=>!l.lvl).map(port).join('')}</div>${[[1.2,"More from this chapter","Još iz ovog poglavlja"],[1.5,"How it really works","Kako stvarno radi"],[2,"Level 2: find the fault","Nivo 2: nađi grešku"]].map(([v,e,x])=>a.some(l=>l.lvl==v)?`<h3>${tr(e,x)}</h3><div class="ports">${a.filter(l=>l.lvl==v).map(port).join("")}</div>`:"").join("")}</section>`}).join('');
- $('fill').style.width=100*n/L.length+'%';$('count').textContent=tr(`${n} of ${L.length} lessons done`,`${n} od ${L.length} lekcija završeno`);
+ plan(n);$('fill').style.width=100*n/L.length+'%';$('count').textContent=tr(`${n} of ${L.length} lessons done`,`${n} od ${L.length} lekcija završeno`);
  $('start').textContent=saved?`${tr('Continue','Nastavi')}: ${saved.id?V(L[byId(saved.id)]).n:nm(saved.name)}`:nx?`${tr('Start','Kreni')}: ${V(nx).n}`:tr('All lessons done. Take a test','Sve lekcije su gotove. Uradi test');
  $('rev').textContent=`${tr('Review','Ponovi')} (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
 }
