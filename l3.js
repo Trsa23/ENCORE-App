@@ -141,7 +141,7 @@ w:'Ping works through the tunnel, but web pages hang? That is MTU. Set <code>ip 
 q:[['Tunnel destination on R1 must be:',['The public IP of R2','The tunnel IP of R2','The LAN gateway behind R2'],'It must be reachable in the underlay.'],
 ['The tunnel goes up and down with a recursive routing message. Why?',['The destination is learned through the tunnel','The MTU is too big','GRE is not encrypted'],'Use a static route to the destination, or filter it.'],
 ['How many bytes does basic GRE over IPv4 add?',['24','8','50'],'20 for IP and 4 for GRE.']],
-k:['Build a GRE tunnel to 198.51.100.2','R1','Create Tunnel 1|interface tunnel 1','Overlay IP 172.16.0.1/30|ip address 172.16.0.1 255.255.255.252','Underlay source Gi0/0|tunnel source gi0/0','Underlay destination|tunnel destination 198.51.100.2','Make room for the extra header: IP MTU 1400|ip mtu 1400','Check Tunnel 1|show interface tunnel 1']});
+k:['Build a GRE tunnel to 198.51.100.2','R1','Create Tunnel 1|interface tunnel 1','Overlay IP 172.16.0.1/30|ip address 172.16.0.1 255.255.255.252','Underlay source Gi0/0|tunnel source gi0/0','Underlay destination|tunnel destination 198.51.100.2','Make room for the extra header: IP MTU 1400|ip mtu 1400','Check Tunnel 1|show interfaces tunnel 1']});
 
 add({ch:16,id:'ipsec',n:'IPsec',x:'2.2.b',v:'do',r:'475-494',c:[
 ['What IPsec gives','Confidentiality (nobody reads it), integrity (nobody changes it), authentication (it is really you), and protection against replay.'],
