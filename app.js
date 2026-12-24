@@ -91,7 +91,7 @@ function labs(){show('list');$('lablist').innerHTML=L.filter(l=>l.k).map(l=>`<li
 const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/<[^>]*>|&#?\w+;/g,'');
 function dictList(){const w=flat($('dcq').value).split(/\s+/).filter(Boolean),i=lang=='sr'?3:2,a=DICT.filter(r=>{const h=flat(r[1]+' '+r[i]);return w.every(x=>h.includes(x))}),ch=[...new Set(a.map(r=>r[0]))].sort((x,y)=>x-y);
  $('dcn').textContent=a.length?tr(`Commands: ${a.length}`,`Komandi: ${a.length}`):tr('Nothing found. Try one shorter word.','Nema ničega. Probaj jednu kraću reč.');
- $('dcl').innerHTML=ch.map(c=>`<h3>${c}. ${tr(CH,CHS)[c]}</h3><div class="cl">${a.filter(r=>r[0]==c).map(r=>`<div><code>${esc(r[1])}</code><p>${r[i]}</p><button data-id="${r[4]}">${tr('Open the lesson','Otvori lekciju')}</button></div>`).join('')}</div>`).join('')}
+ $('dcl').innerHTML=ch.map(c=>`<h3>${c}. ${tr(CH,CHS)[c]}</h3><div class="cl">${a.filter(r=>r[0]==c).map(r=>`<div><code>${esc(r[1])}</code><p>${r[i]}</p>${lang=='sr'?wwHtml(r[1]):''}<button data-id="${r[4]}">${tr('Open the lesson','Otvori lekciju')}</button></div>`).join('')}</div>`).join('')}
 function dict(){show('dict');dictList()}
 
 /* ---------- terminal ---------- */
