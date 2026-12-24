@@ -88,7 +88,7 @@ VLSM|Variable Length Subnet Mask|Networks of different sizes in the same company
 EIGRP|Enhanced Interior Gateway Routing Protocol|The Cisco protocol that always keeps a plan B.|Cisco protokol koji uvek ima plan B.
 DUAL|Diffusing Update Algorithm|The calculation in EIGRP that finds a route without a loop.|Računica u EIGRP-u koja nalazi put bez petlje.
 FD|Feasible Distance|My best metric to the network.|Moja najbolja metrika do mreže.
-RD|Reported Distance|How far the network is from the neighbor.|Koliko je mreža daleko od suseda.
+RD|Reported Distance|How far the network is from the neighbor. (With a VRF: route distinguisher, a prefix that makes an address unique.)|Koliko je mreža daleko od suseda. (Kod VRF-a: route distinguisher, predbroj koji adresu čini jedinstvenom.)
 OSPF|Open Shortest Path First|Every router has the whole map and calculates the route alone.|Svaki ruter ima celu mapu i sam računa put.
 SPF|Shortest Path First|The calculation (Dijkstra) that finds the shortest route on the map.|Računica (Dijkstra) koja na mapi nađe najkraći put.
 LSA|Link State Advertisement|One page of the OSPF map.|Jedan list OSPF mape.
@@ -404,9 +404,24 @@ PIN|Place in the Network|In Cisco SAFE: a branch, campus, data center...|U Cisco
 NAT-T|NAT Traversal|IPsec packed into UDP 4500 so that it passes through NAT.|IPsec upakovan u UDP 4500 da bi prošao kroz NAT.
 encaps|-|How many packets I packed and sent into the tunnel.|Koliko sam paketa upakovao i poslao u tunel.
 decaps|-|How many I received and unpacked.|Koliko sam ih primio i raspakovao.
+SVL|StackWise Virtual Link|The cable over which two switches act as one.|Kabl preko kog dva sviča glume jedan.
+MEC|Multichassis EtherChannel|A bundle that ends on two different switches.|Snop koji završava na dva različita sviča.
+ISSU|In-Service Software Upgrade|New software without stopping the traffic.|Nov softver bez zaustavljanja saobraćaja.
+SWIM|Software Image Management|The part of Catalyst Center that upgrades software on switches.|Deo Catalyst Center-a koji ažurira softver na svičevima.
+RAG|Retrieval-Augmented Generation|AI that first looks into your documents and then answers.|AI koji prvo pogleda u tvoje dokumente, pa odgovori.
+AIOps|AI for IT Operations|Using AI in the daily running of a network.|Korišćenje AI-ja u svakodnevnom vođenju mreže.
+JWT|JSON Web Token|A signed pass in which it is written who you are and until when it is valid.|Potpisana propusnica u kojoj piše ko si i dokle važi.
+RBAC|Role-Based Access Control|Rights go by role, not by person.|Prava idu po ulozi, a ne po osobi.
+RT|Route Target|A label that says into which VRF the route may enter.|Oznaka koja kaže u koji VRF ruta sme da uđe.
+ZTP|Zero-Touch Provisioning|A new router sets itself up as soon as you plug it in.|Nov ruter se sam podesi čim ga priključiš.
+OVA/OVF|Open Virtualization Format|A VM packed into a file.|VM spakovan u fajl.
+DDoS|Distributed Denial of Service|Thousands of computers choke one service at once.|Hiljade računara odjednom uguše jedan servis.
+SFP|Small Form-factor Pluggable|A small module that you push into a switch, and the fiber goes into it.|Mali modul koji gurneš u svič, a u njega ide optika.
+PuTTY|-|A free program for Windows, over it you go into a device.|Besplatan program za Windows, preko njega ulaziš u uređaj.
+payload|-|The useful content of a packet, without the headers.|Koristan sadržaj paketa, bez zaglavlja.
 GPO|Group Policy Option|An extra field in VXLAN for the SGT.|Dodatno polje u VXLAN-u za SGT.
 `.trim().split('\n').forEach(r=>{let[k,f,e,s]=r.split('|');const b=k[0]=='*';if(b)k=k.slice(1);const a=k.split('/').filter(x=>x.length>1||/\D/.test(x));
 const w=a.map(x=>x.replace(/~$/,'').replace(/[.+*]/g,'\\$&')+(x.endsWith('~')?'\\p{L}*':'')).join('|');
 WORDS.push({n:a[0].replace('~',''),f:f=='-'?'':f,t:[e,s],b,re:new RegExp('(?<![\\p{L}\\d.])(?:'+w+')(?:s|v\\d)?(?![\\p{L}\\d])','u')})});
-const wordsIn=(html,ch)=>{const t=html.replace(/<svg[\s\S]*?<\/svg>|<pre>[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g,' ').replace(/<[^>]+>/g,' ');return WORDS.filter(w=>(!w.b||ch<3)&&w.re.test(t)).map(w=>[t.search(w.re),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+const wordsIn=(html,ch)=>{const t=html.replace(/<svg[\s\S]*?<\/svg>|<pre>[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g,' ').replace(/<[^>]+>/g,' ');return WORDS.filter(w=>(!w.b||ch<2)&&w.re.test(t)).map(w=>[t.search(w.re),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
 const wordBox=(html,ch,sr)=>{const W=wordsIn(html,ch);return W.length?`<details id="words"><summary>${sr?'Šta znači':'What does it mean'}: ${W.slice(0,4).map(w=>w.n).join(', ')}${W.length>4?` +${W.length-4}`:''}</summary><dl>${W.map(w=>`<dt>${w.n}${w.f?` <span>${w.f}</span>`:''}</dt><dd>${w.t[sr?1:0]}</dd>`).join('')}</dl></details>`:''};
