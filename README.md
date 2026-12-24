@@ -30,5 +30,6 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `w5.js`: crteži za te lekcije i dopuna rečnika komandi
 - `w6.js`: pojmovi koji su nedostajali posle provere cele knjige, i dodatak za posao
 - `z.js`: životna objašnjenja za kartice koje su bile suvoparne
+- `r.js`: rečnik skraćenica i stručnih reči koji se pojavi ispod svake kartice
 - `u1.js` do `u3.js`: kako stvarno radi
 - `g1.js`, `g2.js`: još iz poglavlja (dopune posle provere knjige)
