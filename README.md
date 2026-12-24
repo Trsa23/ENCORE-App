@@ -33,6 +33,7 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `w7.js`, `w8.js`: sitni pojmovi koje ispit voli, RSPAN i ERSPAN
 - `w9.js`, `w10.js`, `w11.js`: znanje sprat dublje: DHCP, IPv6 na kablu, show interfaces, redosled u ruteru i MTU, VRF, OSPF za posao, VXLAN i LISP, briga o uređaju
 - `t1.js`, `tricks.js`: Trik pitanja, sa objašnjenjem svakog odgovora
+- `q.js`: pitanja napisana jasnije, da se uvek vidi na koju tabelu ili protokol misle
 - `x3.js`: dodatna pitanja za probni ispit
 - `z.js`: životna objašnjenja za kartice koje su bile suvoparne
 - `r.js`: rečnik skraćenica i stručnih reči koji se pojavi ispod svake kartice
