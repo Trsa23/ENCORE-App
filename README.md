@@ -1,6 +1,6 @@
 # ENCOR in short rounds
 
-Aplikacija za učenje Cisco ENCOR 350-401 v1.2: 150 lekcija, rečnik od 612 komandi, probni ispit, pitanja i vežbe kucanja komandi, na engleskom i srpskom.
+Aplikacija za učenje Cisco ENCOR 350-401 v1.2: 158 lekcija, rečnik od 652 komande, probni ispit, trik pitanja, pitanja i vežbe kucanja komandi, na engleskom i srpskom.
 
 ## Pokretanje na kućnom računaru
 
@@ -31,6 +31,8 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `w6.js`: pojmovi koji su nedostajali posle provere cele knjige, i dodatak za posao
 - `o.js`: početno poglavlje: slojevi, IP adresa i maska, portovi, prvi put na uređaju
 - `w7.js`, `w8.js`: sitni pojmovi koje ispit voli, RSPAN i ERSPAN
+- `w9.js`, `w10.js`, `w11.js`: znanje sprat dublje: DHCP, IPv6 na kablu, show interfaces, redosled u ruteru i MTU, VRF, OSPF za posao, VXLAN i LISP, briga o uređaju
+- `t1.js`, `tricks.js`: Trik pitanja, sa objašnjenjem svakog odgovora
 - `x3.js`: dodatna pitanja za probni ispit
 - `z.js`: životna objašnjenja za kartice koje su bile suvoparne
 - `r.js`: rečnik skraćenica i stručnih reči koji se pojavi ispod svake kartice

@@ -420,6 +420,20 @@ SFP|Small Form-factor Pluggable|A small module that you push into a switch, and 
 PuTTY|-|A free program for Windows, over it you go into a device.|Besplatan program za Windows, preko njega ulaziš u uređaj.
 payload|-|The useful content of a packet, without the headers.|Koristan sadržaj paketa, bez zaglavlja.
 GPO|Group Policy Option|An extra field in VXLAN for the SGT.|Dodatno polje u VXLAN-u za SGT.
+lease~|-|For how long an address is rented.|Na koliko vremena se adresa iznajmljuje.
+giaddr|Gateway IP address|The field in which the relay writes from which network the question came.|Polje u koje relay upiše iz koje mreže je stiglo pitanje.
+RA|Router Advertisement|The router says: this is the street, and I am the exit.|Ruter kaže: ovo je ulica, a ja sam izlaz.
+RS|Router Solicitation|The computer asks: is there a router here?|Računar pita: ima li ovde rutera?
+NS|Neighbor Solicitation|IPv6 question: who has this address?|IPv6 pitanje: ko ima ovu adresu?
+NA|Neighbor Advertisement|IPv6 answer: I do, here is my MAC.|IPv6 odgovor: ja, evo moje MAC.
+DAD|Duplicate Address Detection|Checking whether somebody already has that address.|Provera da li neko već ima tu adresu.
+dBm|decibel-milliwatt|A unit for the strength of light or signal. Every 3 less = half.|Jedinica za jačinu svetla ili signala. Svaka 3 manje = upola.
+cut-through|-|The switch starts to send a frame before it has received it all.|Svič počne da šalje frejm pre nego što ga celog primi.
+BUM|Broadcast, Unknown unicast, Multicast|Traffic that must go to several places at once.|Saobraćaj koji mora na više mesta odjednom.
+SMR|Solicit Map-Request|LISP message: he moved, ask again.|LISP poruka: preselio se, pitaj opet.
+TAC|Technical Assistance Center|Cisco support.|Cisco podrška.
+checksum|-|A fingerprint of a file. If it is the same, the file is whole.|Otisak fajla. Ako je isti, fajl je ceo.
+rommon|ROM Monitor|A small system that starts before IOS.|Mali sistem koji se pokrene pre IOS-a.
 `.trim().split('\n').forEach(r=>{let[k,f,e,s]=r.split('|');const b=k[0]=='*';if(b)k=k.slice(1);const a=k.split('/').filter(x=>x.length>1||/\D/.test(x));
 const w=a.map(x=>x.replace(/~$/,'').replace(/[.+*]/g,'\\$&')+(x.endsWith('~')?'\\p{L}*':'')).join('|');
 WORDS.push({n:a[0].replace('~',''),f:f=='-'?'':f,t:[e,s],b,re:new RegExp('(?<![\\p{L}\\d.])(?:'+w+')(?:s|v\\d)?(?![\\p{L}\\d])','u')})});

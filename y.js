@@ -1,5 +1,6 @@
 // Line by line: what every line of an example screen means. regex ¦ EN ¦ SR   ($1, $2 = the values from the line)
 const LN=String.raw`
+@key-string ^key 1$ ¦ The first key in the chain. ¦ Prvi ključ u lancu.
 ^vlan (\d+)$ ¦ Makes VLAN $1 (or opens it, if it exists). ¦ Pravi VLAN $1 (ili ga otvori, ako već postoji).
 ^name USERS$ ¦ Gives the VLAN the name USERS, so that people know what it is for. ¦ Da VLAN-u ime USERS, da ljudi znaju čemu služi.
 ^interface range (.+)$ ¦ Opens several ports at once: $1. ¦ Otvori više portova odjednom: $1.
@@ -721,6 +722,80 @@ const LN=String.raw`
 ^with open\( ¦ Open the file, and close it by yourself at the end. ¦ Otvori fajl, a na kraju ga sam zatvori.
 ^names = f\.read ¦ Read everything, every row becomes one item in the list. ¦ Pročitaj sve, svaki red postane jedna stavka u spisku.
 ^type uint32; config false; \}$ ¦ A whole number, and you may only read it. ¦ Ceo broj, i sme samo da se čita.
+^ip dhcp pool USERS$ ¦ Makes a pool of addresses called USERS and opens its menu. ¦ Pravi bazen adresa USERS i otvori njegov meni.
+@dhcp ^network 10\.1\.10\.0 255 ¦ Addresses are given out from this network. ¦ Adrese se dele iz ove mreže.
+^default-router (\S+)$ ¦ Computers get this address as the gateway. ¦ Računari dobiju ovu adresu kao gateway.
+^dns-server (\S+)$ ¦ Computers get this address as the DNS server. ¦ Računari dobiju ovu adresu kao DNS server.
+^lease (\d+)$ ¦ The address is rented for $1 days. ¦ Adresa se iznajmljuje na $1 dana.
+^ipv6 address fe80::1 link-local$ ¦ A short link-local address, typed by hand. ¦ Kratka link-local adresa, ukucana ručno.
+^ipv6 address (\S+)$ ¦ The IPv6 address of the port, with the mask. ¦ IPv6 adresa porta, sa maskom.
+^ipv6 nd other-config-flag$ ¦ Flag O: make the address yourself, ask the DHCPv6 server for the rest. ¦ Zastavica O: adresu napravi sam, a za ostalo pitaj DHCPv6 server.
+^show interfaces (\S+)$ ¦ Shows the whole record of the port $1. ¦ Pokaže ceo karton porta $1.
+^GigabitEthernet1/0/7 is up, line ¦ First word up = there is a signal. Second up = the two sides understand each other. ¦ Prvo up = ima signala. Drugo up = dve strane se razumeju.
+^MTU 1500 bytes, BW ¦ The biggest packet is 1500 bytes, and the speed of the port is 1 Gbps. ¦ Najveći paket je 1500 bajtova, a brzina porta 1 Gbps.
+^reliability 255/255 ¦ 255 of 255 = healthy. txload 12/255 = about 5 % busy on the way out, rxload is the way in. ¦ 255 od 255 = zdrav. txload 12/255 = oko 5 % zauzet na izlazu, rxload je ulaz.
+^Full-duplex, 1000Mb/s$ ¦ Both speak at the same time, at 1 Gbps. This is what you want. ¦ Oboje pričaju u isto vreme, na 1 Gbps. To hoćeš.
+^Last clearing of ¦ The counters have been counting for 5 weeks and 2 days. ¦ Brojači broje već 5 nedelja i 2 dana.
+^Total output drops: (\d+)$ ¦ $1 packets were thrown away on the way out, because the queue was full. ¦ $1 paketa je bačeno na izlazu, jer je red bio pun.
+^5 minute input rate ¦ Average on the way in over 5 minutes: about 11.8 Mbps. ¦ Prosek na ulazu za 5 minuta: oko 11,8 Mbps.
+^0 runts, 0 giants ¦ No frames that are too short (runts) or too long (giants). ¦ Nema prekratkih (runts) ni predugačkih (giants) frejmova.
+^3127 input errors ¦ 3127 frames arrived damaged, and all because of CRC: cable or optics. ¦ 3127 frejmova je stiglo oštećeno, i to sve zbog CRC: kabl ili optika.
+^0 late collision, 2 ¦ No late collisions, so duplex is fine. The port has restarted itself twice. ¦ Nema kasnih kolizija, znači duplex je u redu. Port se sam restartovao dva puta.
+^show interfaces te1/1/1 transceiver ¦ Shows the light of the SFP module. ¦ Pokaže svetlo SFP modula.
+^Temperature +Voltage ¦ Tx = how much light I send, Rx = how much I receive. ¦ Tx = koliko svetla šaljem, Rx = koliko primam.
+^Port +\(Celsius\) ¦ The units: light is measured in dBm. ¦ Jedinice: svetlo se meri u dBm.
+^Te1/1/1 +32 ¦ Sends well (-2.3), but receives almost nothing (-19.7). ¦ Šalje dobro (-2.3), ali prima skoro ništa (-19.7).
+^show cable-diagnostics tdr ¦ Shows the result of the measuring of the copper cable. ¦ Pokaže rezultat merenja bakarnog kabla.
+^Interface Speed Local pair ¦ A copper cable has four pairs of wires. The last column says whether the pair is good. ¦ Bakarni kabl ima četiri parice. Poslednja kolona kaže da li je parica dobra.
+^Gi1/0/7 +1000M Pair A ¦ Pair A is good, 23 meters long. ¦ Parica A je dobra, duga 23 metra.
+^Pair B +11 ¦ Pair B is broken (Open) at about the 11th meter. ¦ Parica B je prekinuta (Open) na oko 11. metru.
+^permit icmp any any packet-too-big$ ¦ Lets the message through: the packet is too big, send smaller ones. ¦ Pusti poruku: paket je prevelik, šalji manje.
+^permit icmp any any echo-reply$ ¦ Lets the answers to our ping through. ¦ Pusti odgovore na naš ping.
+^permit tcp any any established$ ¦ Lets the answers through in conversations that we have started. ¦ Pusti odgovore u razgovorima koje smo mi započeli.
+^show ip cef exact-route ¦ Asks: which way does the traffic between exactly these two addresses go? ¦ Pita: kojim putem ide saobraćaj između baš ove dve adrese?
+^10\.1\.10\.5 -> ¦ The answer: over the port Gi0/1, to the neighbor 10.0.13.3. ¦ Odgovor: preko porta Gi0/1, ka susedu 10.0.13.3.
+^router ospf 10 vrf RED$ ¦ OSPF process 10, only for the VRF RED. ¦ OSPF proces 10, samo za VRF RED.
+^show ip route vrf RED ospf$ ¦ Shows the OSPF routes in the table of RED. ¦ Pokaže OSPF rute u tabeli od RED.
+^O +10\.8\.0\.0/16 ¦ The network 10.8.0.0/16 is behind 10.0.1.2, learned over OSPF. ¦ Mreža 10.8.0.0/16 je iza 10.0.1.2, naučena preko OSPF-a.
+^ip route vrf RED 0\.0\.0\.0 .* global$ ¦ From RED out: everything unknown goes to 203.0.113.1, and global = look for it in the global table. ¦ Iz RED napolje: sve nepoznato ide na 203.0.113.1, a global = traži ga u globalnoj tabeli.
+^ip route 10\.8\.0\.0 255\.255\.0\.0 gi0/0\.10 ¦ The way back: the network of RED is behind the port Gi0/0.10. ¦ Put nazad: mreža od RED je iza porta Gi0/0.10.
+^rd (\S+)$ ¦ RD: an addition in front of the address, so that the addresses of this VRF are unique. ¦ RD: dodatak ispred adrese, da adrese ovog VRF-a budu jedinstvene.
+^route-target export (\S+)$ ¦ On its own routes it sticks the label $1. ¦ Na svoje rute lepi nalepnicu $1.
+^route-target import (\S+)$ ¦ It takes in routes that carry the label $1. ¦ Prima rute koje nose nalepnicu $1.
+^ping vrf Mgmt-vrf ¦ Ping from the world of the management port. ¦ Ping iz sveta porta za upravljanje.
+^ntp server vrf Mgmt-vrf ¦ Takes the time over the management port. ¦ Tačno vreme uzima preko porta za upravljanje.
+^logging host (\S+) vrf Mgmt-vrf$ ¦ Sends the log over the management port. ¦ Log šalje preko porta za upravljanje.
+^ip ospf message-digest-key (\d+) md5 ¦ Key number $1 and the password. By itself it still does not check anything. ¦ Ključ broj $1 i lozinka. Sam po sebi još ništa ne proverava.
+^ip ospf authentication message-digest$ ¦ Turns on the check of the password on this port. ¦ Uključi proveru lozinke na ovom portu.
+^key chain (\S+)$ ¦ Makes a chain of keys called $1. ¦ Pravi lanac ključeva $1.
+^key-string (\S+)$ ¦ The password of that key. ¦ Lozinka tog ključa.
+^cryptographic-algorithm ¦ The way of making the fingerprint: SHA-256, stronger than MD5. ¦ Način pravljenja otiska: SHA-256, jači od MD5.
+^ip ospf authentication key-chain ¦ OSPF on this port uses that chain of keys. ¦ OSPF na ovom portu koristi taj lanac ključeva.
+^bfd interval 300 ¦ A heartbeat every 300 ms in both directions, three missed = dead. ¦ Otkucaj na 300 ms u oba smera, tri propuštena = mrtav.
+^bfd all-interfaces$ ¦ OSPF listens to BFD on all ports. ¦ OSPF sluša BFD na svim portovima.
+^show bfd neighbors$ ¦ Shows with whom I exchange heartbeats. ¦ Pokaže sa kim razmenjujem otkucaje.
+^NeighAddr +LD/RD ¦ LD/RD are the numbers of the two sides. Look at the column State. ¦ LD/RD su brojevi dve strane. Gledaj kolonu State.
+^10\.0\.12\.2 +4097 ¦ With 10.0.12.2 everything is Up. ¦ Sa 10.0.12.2 je sve Up.
+^%OSPF-5-ADJCHG: Process 1, Nbr 2\.2\.2\.2 ¦ OSPF reports a change with the neighbor 2.2.2.2 on Gi0/0. ¦ OSPF javlja promenu sa susedom 2.2.2.2 na Gi0/0.
+^from FULL to DOWN, ¦ He was good and fell. The reason is at the end: I have not heard him for the whole dead time. ¦ Bio je dobar i pao je. Razlog je na kraju: nisam ga čuo celo dead vreme.
+^max-metric router-lsa on-startup (\d+)$ ¦ After a restart it is the last choice for $1 seconds. ¦ Posle restarta je $1 sekundi poslednji izbor.
+^archive$ ¦ Opens the menu for copies of the settings. ¦ Otvori meni za kopije podešavanja.
+^path scp:// ¦ The copies go to this server. $h = name of the device, $t = time. ¦ Kopije idu na ovaj server. $h = ime uređaja, $t = vreme.
+^write-memory$ ¦ A copy is made every time somebody saves the settings. ¦ Kopija se pravi svaki put kad neko sačuva podešavanja.
+^time-period (\d+)$ ¦ And also every $1 minutes. ¦ I još na svakih $1 minuta.
+^show archive config differences ¦ Compares the saved settings with the present ones. ¦ Uporedi sačuvana podešavanja sa sadašnjim.
+^\+interface GigabitEthernet0/1$ ¦ Something was changed on the port Gi0/1. ¦ Na portu Gi0/1 je nešto menjano.
+^\+ ip access-group TEST in$ ¦ Plus = added: somebody hung the ACL TEST here and has not saved it. ¦ Plus = dodato: neko je ovde okačio ACL TEST i nije sačuvao.
+^configure terminal revert timer (\d+)$ ¦ Enters the settings with a parachute of $1 minutes. ¦ Ulazi u podešavanja sa padobranom od $1 minuta.
+^configure confirm$ ¦ Everything is good, the changes stay. ¦ Sve je u redu, izmene ostaju.
+^dir flash:$ ¦ Is there room for the new file? ¦ Ima li mesta za nov fajl?
+^install add file ¦ Unpack, switch over (restart) and confirm, all in one line. ¦ Raspakuj, pređi (restart) i potvrdi, sve u jednom redu.
+^show install summary$ ¦ Which version is installed, and is it confirmed. ¦ Koja verzija je instalirana i da li je potvrđena.
+^show version \| include INSTALL$ ¦ From the long output only the line which says how it was started. ¦ Iz dugog ispisa samo red koji kaže kako je pokrenut.
+^show version \| include register$ ¦ From the long output only the line about the register. ¦ Iz dugog ispisa samo red o registru.
+^Configuration register is 0x2102$ ¦ 0x2102 = start normally, with the saved settings. ¦ 0x2102 = kreni normalno, sa sačuvanim podešavanjima.
+^show tech-support \| redirect ¦ Collects everything about the device and sends it into a file. ¦ Skupi sve o uređaju i pošalji u fajl.
+^copy flash:tech\.txt ¦ Copies that file to the server. ¦ Kopira taj fajl na server.
 `.trim().split('\n').map(r=>{const p=r.split(' ¦ ');if(p.length!=3)throw Error('y: '+r);const g=p[0].match(/^@(\S+) (.*)$/);return[new RegExp(g?g[2]:p[0]),p[1],p[2],g?g[1]:'']});
 const lineOf=raw=>raw.replace(/^\s*[A-Za-z][\w-]+(\([\w-]+\))?[#>]\s*/,'').replace(/\s+#\s.*$/,'').trim();
 const explainLine=(raw,sr,all='')=>{const s=lineOf(raw);if(!s)return'';for(const[r,e,x,g]of LN){if(g&&!all.includes(g))continue;const m=s.match(r);if(m)return(sr?x:e).replace(/\$(\d)/g,(_,n)=>(m[n]??'').trim().replace(/</g,'&lt;'))}return null};
