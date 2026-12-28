@@ -32,7 +32,7 @@ function ask(keep){
  const x=G.a[G.i],q=x.q,l=V(L[byId(q.l)]);
  $('tbody').innerHTML=`<p class="lab">${tr('Trick question','Trik pitanje')} ${G.i+1} ${tr('of','od')} ${G.a.length}</p><h2 tabindex="-1" class="eq">${esc(q.q)}</h2>
  ${sr()?(ruse||x.done?`<p class="tsr">${esc(q.s)}</p>`:`<button class="tlink" id="tsr">Prevedi pitanje na srpski</button>`):''}
- ${q.x?`<pre>${esc(q.x)}</pre>`:''}
+ ${(LANG=sr()?'sr':'en',qpic(q.id,q.x?`<pre>${esc(q.x)}</pre>`:'',x.done))}
  <div class="opts" id="topts">${x.o.map((o,i)=>{const on=x.p.includes(o);return`<button data-x="${o}" ${x.done?'disabled':''} aria-pressed="${on}" class="${x.done?(o<q.n?'good':on?'wrong':''):on?'pick':''}"><b>${'ABCDE'[i]}</b> ${esc(q.o[o][0])}</button>`}).join('')}</div>
  ${!x.done&&q.n>1?`<button class="main" id="tchk" ${x.p.length==q.n?'':'disabled'}>${tr('Check','Proveri')}</button>`:''}
  ${x.done?`<div aria-live="polite" id="tres"><p class="tres"><b>${good(x)?tr('Correct.','Tačno.'):tr('It caught you.','Uhvatila te je.')}</b></p>
