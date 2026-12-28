@@ -4,7 +4,7 @@ const LN=String.raw`
 ^vlan (\d+)$ ¦ Makes VLAN $1 (or opens it, if it exists). ¦ Pravi VLAN $1 (ili ga otvori, ako već postoji).
 ^name USERS$ ¦ Gives the VLAN the name USERS, so that people know what it is for. ¦ Da VLAN-u ime USERS, da ljudi znaju čemu služi.
 ^interface range (.+)$ ¦ Opens several ports at once: $1. ¦ Otvori više portova odjednom: $1.
-^interface port-channel (\d+)$ ¦ Opens the bundle of cables number $1. What you type here goes to all the members. ¦ Otvori snop kablova broj $1. Šta ovde ukucaš, važi za sve članove.
+^interface port-channel (\d+)$ ¦ Opens the bundle of cables number $1. What you type here goes to all the members. ¦ Otvori bundle kablova broj $1. Šta ovde ukucaš, važi za sve članove.
 ^interface tunnel (\d+)$ ¦ Makes tunnel $1 and opens its menu. ¦ Pravi tunel $1 i otvori njegov meni.
 ^interface loopback0$ ¦ Opens the virtual port loopback0. ¦ Otvori virtuelni port loopback0.
 ^interface [Vv]lan ?(\d+)$ ¦ Opens the SVI: the virtual port, the gateway for VLAN $1. ¦ Otvori SVI: virtuelni port, gateway za VLAN $1.
@@ -14,7 +14,7 @@ const LN=String.raw`
 ^switchport mode access$ ¦ The port is for one device. ¦ Port je za jedan uređaj.
 ^switchport access vlan (\d+)$ ¦ The device on it is in VLAN $1. ¦ Uređaj na njemu je u VLAN-u $1.
 ^switchport mode trunk$ ¦ The port carries several VLANs, always, without negotiation of the mode. ¦ Port nosi više VLAN-ova, uvek, bez dogovaranja oko režima.
-^switchport trunk native vlan (\d+)$ ¦ VLAN $1 goes over the trunk without a tag. It must be the same on both ends. ¦ VLAN $1 ide kroz trunk bez oznake. Mora biti isti na oba kraja.
+^switchport trunk native vlan (\d+)$ ¦ VLAN $1 goes over the trunk without a tag. It must be the same on both ends. ¦ VLAN $1 ide kroz trunk bez taga. Mora biti isti na oba kraja.
 ^switchport trunk allowed vlan add (\d+)$ ¦ Adds VLAN $1 to the list. The others stay. ¦ Doda VLAN $1 na spisak. Ostali ostaju.
 ^switchport trunk allowed vlan (.+)$ ¦ Only these VLANs may cross: $1. The old list is replaced. ¦ Samo ovi VLAN-ovi smeju da prođu: $1. Stari spisak se zameni.
 ^switchport nonegotiate$ ¦ Do not send DTP messages, do not negotiate. ¦ Ne šalji DTP poruke, ne pregovaraj.
@@ -50,17 +50,17 @@ const LN=String.raw`
 ^show ip interface brief \| exclude unassigned$ ¦ Shows ports in short, without those that have no address. ¦ Pokaže portove ukratko, bez onih koji nemaju adresu.
 ^Interface +IP-Address +OK\? ¦ Columns: port, address, is it good, how it was given (manual = by hand), cable (Status), protocol. ¦ Kolone: port, adresa, da li je ispravna, kako je dobijena (manual = ručno), kabl (Status), protokol.
 ^GigabitEthernet0/0 +10\.1\.10\.1 +YES ¦ up / up = the cable works and the protocol works. This is what you want. ¦ up / up = radi i kabl i protokol. To hoćeš da vidiš.
-^spanning-tree mode rapid-pvst$ ¦ Switches on the fast STP, a separate tree for each VLAN. ¦ Uključi brzi STP, posebno stablo za svaki VLAN.
+^spanning-tree mode rapid-pvst$ ¦ Switches on the fast STP, a separate tree for each VLAN. ¦ Uključi brzi STP, poseban tree za svaki VLAN.
 ^spanning-tree mode mst$ ¦ Switches on MST. ¦ Uključi MST.
 ^spanning-tree mst configuration$ ¦ Opens the menu where you describe the region. ¦ Otvori meni gde opisuješ region.
 ^name ENCOR$ ¦ The name of the region. The same to the letter on all switches. ¦ Ime regiona. Isto u slovo na svim svičevima.
 ^revision (\d+)$ ¦ The number of the version, $1. The same everywhere. ¦ Broj verzije, $1. Svuda isti.
-^instance (\d+) vlan (.+)$ ¦ VLANs $2 go into instance $1, into the same tree. ¦ VLAN-ovi $2 idu u instancu $1, u isto stablo.
+^instance (\d+) vlan (.+)$ ¦ VLANs $2 go into instance $1, into the same tree. ¦ VLAN-ovi $2 idu u instancu $1, u isti tree.
 ^spanning-tree mst (\d+) priority (\d+)$ ¦ For instance $1 the priority of this switch is $2. The lowest becomes the root. ¦ Za instancu $1 priority ovog sviča je $2. Najmanji postaje root.
-^spanning-tree mst (\d+) cost (\d+)$ ¦ For instance $1 this port costs $2. A lower price = I would rather go this way. ¦ Za instancu $1 ovaj port košta $2. Manja cena = radije idem ovuda.
-^spanning-tree mst (\d+) port-priority (\d+)$ ¦ For instance $1 this port has priority $2. The neighbor below looks at it when everything else is the same. ¦ Za instancu $1 ovaj port ima prednost $2. Gleda je sused ispod, kad je sve ostalo isto.
-^show spanning-tree mst (\d+)$ ¦ Shows the tree of instance $1. ¦ Pokaže stablo instance $1.
-^show spanning-tree mst configuration$ ¦ Shows the description of the region. Compare it on two neighbors. ¦ Pokaže opis regiona. Uporedi ga na dva suseda.
+^spanning-tree mst (\d+) cost (\d+)$ ¦ For instance $1 this port costs $2. A lower price = I would rather go this way. ¦ Za instancu $1 ovaj port košta $2. Manji cost = radije idem ovuda.
+^spanning-tree mst (\d+) port-priority (\d+)$ ¦ For instance $1 this port has priority $2. The neighbor below looks at it when everything else is the same. ¦ Za instancu $1 ovaj port ima prednost $2. Gleda je neighbor ispod, kad je sve ostalo isto.
+^show spanning-tree mst (\d+)$ ¦ Shows the tree of instance $1. ¦ Pokaže tree instance $1.
+^show spanning-tree mst configuration$ ¦ Shows the description of the region. Compare it on two neighbors. ¦ Pokaže opis regiona. Uporedi ga na dva neighbor-a.
 ^Name +\[(\w+)\]$ ¦ The name of the region is $1. ¦ Ime regiona je $1.
 ^Revision +(\d+) +Instances configured (\d+)$ ¦ Version $1, and there are $2 instances (with instance 0). ¦ Verzija $1, a instanci ima $2 (sa instancom 0).
 ^Instance +Vlans mapped$ ¦ Columns: instance and the VLANs in it. ¦ Kolone: instanca i VLAN-ovi u njoj.
@@ -71,8 +71,8 @@ const LN=String.raw`
 ^spanning-tree vlan (\d+) root primary$ ¦ Calculates a low priority once, so that this switch becomes the root for VLAN $1. ¦ Jednom izračuna mali priority, da ovaj svič postane root za VLAN $1.
 ^spanning-tree vlan (\d+) root secondary$ ¦ This switch is the spare root for VLAN $1. ¦ Ovaj svič je rezervni root za VLAN $1.
 ^spanning-tree vlan (\d+) cost (\d+)$ ¦ For VLAN $1 this port costs $2, so I would rather go this way to the root. ¦ Za VLAN $1 ovaj port košta $2, pa radije idem ovuda do root-a.
-^spanning-tree port-priority (\d+)$ ¦ The priority of the port, $1. The neighbor below looks at it when he chooses between two equal cables. ¦ Prednost porta, $1. Gleda je sused ispod kad bira između dva ista kabla.
-^show spanning-tree vlan (\d+)$ ¦ Shows the tree for VLAN $1: who is the root and what the ports do. ¦ Pokaže stablo za VLAN $1: ko je root i šta rade portovi.
+^spanning-tree port-priority (\d+)$ ¦ The priority of the port, $1. The neighbor below looks at it when he chooses between two equal cables. ¦ Prednost porta, $1. Gleda je neighbor ispod kad bira između dva ista kabla.
+^show spanning-tree vlan (\d+)$ ¦ Shows the tree for VLAN $1: who is the root and what the ports do. ¦ Pokaže tree za VLAN $1: ko je root i šta rade portovi.
 ^show spanning-tree vlan (\d+) detail \| include ¦ From the long output takes only the lines about changes and from where they came. ¦ Iz dugog ispisa uzme samo redove o promenama i odakle su došle.
 ^Number of topology changes (\d+) last change occurred (\S+) ago$ ¦ $1 changes so far, the last one $2 ago. Many and recent = some port keeps going up and down. ¦ Do sada $1 promena, poslednja pre $2. Mnogo i skoro = neki port se stalno diže i pada.
 ^from (GigabitEthernet\S+)$ ¦ The change came from the port $1. Go there. ¦ Promena je stigla sa porta $1. Idi tamo.
@@ -93,30 +93,30 @@ const LN=String.raw`
 ^spanning-tree guard root$ ¦ On this port nobody may present himself as a better root. ¦ Na ovom portu niko ne sme da se predstavi kao bolji root.
 ^errdisable recovery cause bpduguard$ ¦ Ports closed by BPDU Guard try again by themselves after 5 minutes. ¦ Portovi koje je zatvorio BPDU Guard sami probaju opet posle 5 minuta.
 ^show udld neighbors$ ¦ Shows who is on the other end of the fiber. ¦ Pokaže ko je na drugom kraju optike.
-^Port +Device Name ¦ Columns: my port, the neighbor, his port, state. ¦ Kolone: moj port, sused, njegov port, stanje.
+^Port +Device Name ¦ Columns: my port, the neighbor, his port, state. ¦ Kolone: moj port, neighbor, njegov port, stanje.
 ^Te1/1/1 .*Bidirectional$ ¦ Bidirectional = both directions work. Good. ¦ Bidirectional = rade oba smera. Dobro.
 ^%SW_MATM ¦ A message in the log: the same MAC address in VLAN 10 ... ¦ Poruka u logu: ista MAC adresa u VLAN-u 10 ...
-^is flapping between ¦ ... jumps between two ports. Almost always a loop. ¦ ... skače između dva porta. Skoro uvek petlja.
-^channel-group (\d+) mode active$ ¦ The port goes into bundle $1, LACP, and offers the agreement itself. ¦ Port ide u snop $1, LACP, i sam nudi dogovor.
+^is flapping between ¦ ... jumps between two ports. Almost always a loop. ¦ ... skače između dva porta. Skoro uvek loop.
+^channel-group (\d+) mode active$ ¦ The port goes into bundle $1, LACP, and offers the agreement itself. ¦ Port ide u bundle $1, LACP, i sam nudi dogovor.
 ^port-channel load-balance src-dst-ip$ ¦ The cable is chosen by the source and destination IP. ¦ Kabl se bira po izvornoj i odredišnoj IP adresi.
-^port-channel min-links (\d+)$ ¦ If fewer than $1 cables work, the whole bundle goes down. ¦ Ako radi manje od $1 kabla, ceo snop pada.
+^port-channel min-links (\d+)$ ¦ If fewer than $1 cables work, the whole bundle goes down. ¦ Ako radi manje od $1 kabla, ceo bundle pada.
 ^lacp max-bundle (\d+)$ ¦ At most $1 active, the others wait as a spare. ¦ Najviše $1 aktivno, ostali čekaju kao rezerva.
 ^lacp system-priority (\d+)$ ¦ The switch with the lower number decides which cables work. Mine is $1. ¦ Svič sa manjim brojem odlučuje koji kablovi rade. Moj je $1.
-^lacp port-priority (\d+)$ ¦ The port with the lower number gets into the bundle first. Here $1. ¦ Port sa manjim brojem prvi ulazi u snop. Ovde $1.
+^lacp port-priority (\d+)$ ¦ The port with the lower number gets into the bundle first. Here $1. ¦ Port sa manjim brojem prvi ulazi u bundle. Ovde $1.
 ^lacp rate fast$ ¦ Ask the other side every second, and not every 30. ¦ Pitaj drugu stranu svake sekunde, a ne na 30.
-^show lacp neighbor detail$ ¦ Shows who is on the other side of the bundle, with details. ¦ Pokaže ko je na drugoj strani snopa, detaljno.
+^show lacp neighbor detail$ ¦ Shows who is on the other side of the bundle, with details. ¦ Pokaže ko je na drugoj strani bundle-a, detaljno.
 ^show lacp counters$ ¦ Shows sent and received LACP messages. ¦ Pokaže poslate i primljene LACP poruke.
 ^show etherchannel load-balance$ ¦ Shows how traffic is divided among the cables. ¦ Pokaže po čemu se saobraćaj deli na kablove.
-^show etherchannel summary$ ¦ Shows all bundles, one row each. ¦ Pokaže sve snopove, po jedan red.
-^Group +Port-channel ¦ Columns: number, bundle, protocol, member ports. ¦ Kolone: broj, snop, protokol, portovi članovi.
-^1 +Po1\(SU\) +LACP +Gi1/0/1\(P\) +Gi1/0/2\(P\)$ ¦ S = Layer 2, U = in use, P = the port works in the bundle. Both work. ¦ S = Layer 2, U = u upotrebi, P = port radi u snopu. Oba rade.
-^1 +Po1\(SU\) +LACP +Gi1/0/1\(P\) +Gi1/0/2\(s\)$ ¦ The bundle works (SU), port 1 works (P), port 2 was left out (s): its settings are different. ¦ Snop radi (SU), port 1 radi (P), a port 2 je izbačen (s): podešavanja mu se razlikuju.
+^show etherchannel summary$ ¦ Shows all bundles, one row each. ¦ Pokaže sve bundle-ove, po jedan red.
+^Group +Port-channel ¦ Columns: number, bundle, protocol, member ports. ¦ Kolone: broj, bundle, protokol, portovi članovi.
+^1 +Po1\(SU\) +LACP +Gi1/0/1\(P\) +Gi1/0/2\(P\)$ ¦ S = Layer 2, U = in use, P = the port works in the bundle. Both work. ¦ S = Layer 2, U = u upotrebi, P = port radi u bundle-u. Oba rade.
+^1 +Po1\(SU\) +LACP +Gi1/0/1\(P\) +Gi1/0/2\(s\)$ ¦ The bundle works (SU), port 1 works (P), port 2 was left out (s): its settings are different. ¦ Bundle radi (SU), port 1 radi (P), a port 2 je izbačen (s): podešavanja mu se razlikuju.
 ^vtp domain (\w+)$ ¦ The name of the group of switches that share the list of VLANs. ¦ Ime grupe svičeva koji dele spisak VLAN-ova.
 ^vtp version 3$ ¦ Use version 3: only one switch may change the list. ¦ Koristi verziju 3: samo jedan svič sme da menja spisak.
 ^vtp primary$ ¦ This switch is the one that may change the list. ¦ Ovaj svič je taj koji sme da menja spisak.
 ^show vtp status$ ¦ Shows the domain, mode and revision number. ¦ Pokaže domen, režim i revision broj.
-^show ip cef (\S+)$ ¦ Shows by which port and neighbor the hardware sends to $1. ¦ Pokaže kojim portom i kom susedu hardver šalje za $1.
-^show adjacency detail$ ¦ Shows neighbors and their ready MAC headers. ¦ Pokaže susede i njihova gotova MAC zaglavlja.
+^show ip cef (\S+)$ ¦ Shows by which port and neighbor the hardware sends to $1. ¦ Pokaže kojim portom i kom neighbor-u hardver šalje za $1.
+^show adjacency detail$ ¦ Shows neighbors and their ready MAC headers. ¦ Pokaže neighbor-e i njihova gotove MAC header-e.
 ^show processes cpu sorted$ ¦ Shows which process uses the CPU most. ¦ Pokaže koji proces najviše troši CPU.
 ^show sdm prefer$ ¦ Shows how the fast memory is divided. ¦ Pokaže kako je podeljena brza memorija.
 ^sdm prefer vlan$ ¦ Choose the template with more room for MAC addresses. ¦ Izaberi šablon sa više mesta za MAC adrese.
@@ -127,13 +127,13 @@ const LN=String.raw`
 ^O +10\.1\.1\.0/24 ¦ O = learned from OSPF. In brackets [AD / metric]. via = the next router. Then how old it is and the exit port. ¦ O = naučeno od OSPF-a. U zagradi [AD / metrika]. via = sledeći ruter. Zatim koliko je stara i izlazni port.
 ^show ip route (\d\S+)$ ¦ Asks: which route applies to the address $1? ¦ Pita: koja ruta važi za adresu $1?
 ^Routing entry for (\S+)$ ¦ The network $1 applies. ¦ Važi mreža $1.
-^Known via "ospf 1", distance (\d+), metric (\d+)$ ¦ It came from OSPF, process 1. AD is $1, the price is $2. ¦ Došla je od OSPF-a, proces 1. AD je $1, cena je $2.
+^Known via "ospf 1", distance (\d+), metric (\d+)$ ¦ It came from OSPF, process 1. AD is $1, the price is $2. ¦ Došla je od OSPF-a, proces 1. AD je $1, cost je $2.
 ^\* 192\.0\.2\.2, via ¦ The next router and the exit port. ¦ Sledeći ruter i izlazni port.
 ^show ip route vrf (\w+)$ ¦ Shows the routing table of the VRF $1. ¦ Pokaže tabelu rutiranja VRF-a $1.
 ^ping vrf (\w+) (\S+)$ ¦ Pings $2 from the VRF $1. ¦ Pinguje $2 iz VRF-a $1.
 ^show ip route ospf$ ¦ Shows only the routes from OSPF. ¦ Pokaže samo rute od OSPF-a.
-^O\*E2 ¦ A default route from outside OSPF: * = default, E2 = external, the price stays 1. ¦ Default ruta spolja: * = default, E2 = external, cena ostaje 1.
-^OI +2001 ¦ OI = OSPF route from another area. ¦ OI = OSPF ruta iz druge oblasti.
+^O\*E2 ¦ A default route from outside OSPF: * = default, E2 = external, the price stays 1. ¦ Default ruta spolja: * = default, E2 = external, cost ostaje 1.
+^OI +2001 ¦ OI = OSPF route from another area. ¦ OI = OSPF ruta iz druge area.
 ^via FE80::2 ¦ The next router, by his link-local address, and the exit port. ¦ Sledeći ruter, po link-local adresi, i izlazni port.
 ^ip route 0\.0\.0\.0 0\.0\.0\.0 (\S+)$ ¦ Default route: everything unknown send to $1. ¦ Default ruta: sve nepoznato pošalji ka $1.
 ^ip route 0\.0\.0\.0 0\.0\.0\.0 (\S+) (\d+)$ ¦ A spare default route toward $1. AD is $2, so it waits until the main one disappears. ¦ Rezervna default ruta ka $1. AD je $2, pa čeka dok glavna ne nestane.
@@ -159,72 +159,72 @@ const LN=String.raw`
 ^address-family ipv6( unicast)?$ ¦ Opens the part for IPv6 routes. ¦ Otvori deo za IPv6 rute.
 ^router ospf (\d+)$ ¦ Starts OSPF, process $1. The number is valid only on this router. ¦ Pokrene OSPF, proces $1. Broj važi samo na ovom ruteru.
 ^router ospfv3 (\d+)$ ¦ Starts OSPFv3, process $1. ¦ Pokrene OSPFv3, proces $1.
-^router eigrp (\d+)$ ¦ Starts EIGRP. $1 is the AS number, the neighbor must have the same. ¦ Pokrene EIGRP. $1 je AS broj, sused mora imati isti.
+^router eigrp (\d+)$ ¦ Starts EIGRP. $1 is the AS number, the neighbor must have the same. ¦ Pokrene EIGRP. $1 je AS broj, neighbor mora imati isti.
 ^router bgp (\d+)$ ¦ Starts BGP. My AS number is $1. ¦ Pokrene BGP. Moj AS broj je $1.
 ^(bgp )?router-id (\S+)$ ¦ The name of this router is $2. ¦ Ime ovog rutera je $2.
-^network (\S+) (0\.\S+) area (\d+)$ ¦ Run OSPF on ports whose address is in $1 (wildcard $2), in area $3. ¦ Pokreni OSPF na portovima čija je adresa u $1 (wildcard $2), u oblasti $3.
+^network (\S+) (0\.\S+) area (\d+)$ ¦ Run OSPF on ports whose address is in $1 (wildcard $2), in area $3. ¦ Pokreni OSPF na portovima čija je adresa u $1 (wildcard $2), u area $3.
 ^network (\S+) mask (\S+)$ ¦ Announce the network $1 with the mask $2, if exactly that one is in the routing table. ¦ Oglasi mrežu $1 sa maskom $2, ako je baš takva u tabeli rutiranja.
 ^network 10\.0\.0\.0 0\.255\.255\.255$ ¦ Run EIGRP on all ports whose address starts with 10. ¦ Pokreni EIGRP na svim portovima čija adresa počinje sa 10.
 ^variance 2$ ¦ Also use the spare route, if it is not more than 2 times worse. ¦ Koristi i rezervni put, ako nije više od 2 puta lošiji.
-^show ip eigrp neighbors$ ¦ Shows the EIGRP neighbors. ¦ Pokaže EIGRP susede.
+^show ip eigrp neighbors$ ¦ Shows the EIGRP neighbors. ¦ Pokaže EIGRP neighbor-e.
 ^show ip eigrp topology all-links$ ¦ Shows all the known routes, also those that are not a safe spare. ¦ Pokaže sve poznate puteve, i one koji nisu bezbedna rezerva.
 ^P (\S+), 1 successors, FD is (\d+)$ ¦ P = calm, good. The network $1 has one best route, my best metric is $2. ¦ P = mirno, dobro. Mreža $1 ima jedan najbolji put, moja najbolja metrika je $2.
-^via (\S+) \((\d+)/(\d+)\), (\S+)( +<-.*)?$ ¦ Through $1: for me it is $2, for the neighbor $3 (RD). Exit port $4. ¦ Preko $1: za mene je $2, za suseda $3 (RD). Izlazni port $4.
-^ip ospf (\d+) area (\d+)$ ¦ This port runs OSPF, process $1, area $2. ¦ Ovaj port radi OSPF, proces $1, oblast $2.
+^via (\S+) \((\d+)/(\d+)\), (\S+)( +<-.*)?$ ¦ Through $1: for me it is $2, for the neighbor $3 (RD). Exit port $4. ¦ Preko $1: za mene je $2, za neighbor-a $3 (RD). Izlazni port $4.
+^ip ospf (\d+) area (\d+)$ ¦ This port runs OSPF, process $1, area $2. ¦ Ovaj port radi OSPF, proces $1, area $2.
 ^passive-interface default$ ¦ All ports are silent: no hello, but the networks are announced. ¦ Svi portovi ćute: nema hello, ali se mreže oglašavaju.
 ^no passive-interface (\S+)$ ¦ Except $1: there is a router there, talk to him. ¦ Osim $1: tamo je ruter, pričaj sa njim.
 ^passive-interface (\S+)$ ¦ The port $1 is silent, but its network is announced. ¦ Port $1 ćuti, ali se njegova mreža oglašava.
-^default-information originate metric (\d+)$ ¦ I tell the others: the exit is with me, the price is $1. The lower one is chosen. ¦ Kažem ostalima: izlaz je kod mene, cena je $1. Bira se manja.
+^default-information originate metric (\d+)$ ¦ I tell the others: the exit is with me, the price is $1. The lower one is chosen. ¦ Kažem ostalima: izlaz je kod mene, cost je $1. Bira se manja.
 ^default-information originate$ ¦ I tell the others: for everything unknown come to me. ¦ Kažem ostalima: za sve nepoznato dođite kod mene.
-^show ip ospf neighbor$ ¦ Shows the OSPF neighbors. ¦ Pokaže OSPF susede.
-^Neighbor ID +Pri +State ¦ Columns: name of the neighbor, his priority for DR, state, in how much time I declare him dead, his address, my port. ¦ Kolone: ime suseda, njegova prednost za DR, stanje, za koliko ga proglašavam mrtvim, njegova adresa, moj port.
+^show ip ospf neighbor$ ¦ Shows the OSPF neighbors. ¦ Pokaže OSPF neighbor-e.
+^Neighbor ID +Pri +State ¦ Columns: name of the neighbor, his priority for DR, state, in how much time I declare him dead, his address, my port. ¦ Kolone: ime neighbor-a, njegova prednost za DR, stanje, za koliko ga proglašavam mrtvim, njegova adresa, moj port.
 ^2\.2\.2\.2 +1 +FULL/DR ¦ FULL = we have the same map. He is the DR. ¦ FULL = imamo istu mapu. On je DR.
 ^show ip ospf interface brief$ ¦ Shows the OSPF ports, one row each. ¦ Pokaže OSPF portove, po jedan red.
-^Interface +PID +Area ¦ Columns: port, process, area, address, price, my role, neighbors (Full / all). ¦ Kolone: port, proces, oblast, adresa, cena, moja uloga, susedi (Full / svi).
-^Gi0/0 +1 +0 +10\.0\.12\.1 ¦ I am the BDR here, I have 1 neighbor and he is Full. ¦ Ovde sam BDR, imam 1 suseda i on je Full.
+^Interface +PID +Area ¦ Columns: port, process, area, address, price, my role, neighbors (Full / all). ¦ Kolone: port, proces, area, adresa, cost, moja uloga, neighbor-i (Full / svi).
+^Gi0/0 +1 +0 +10\.0\.12\.1 ¦ I am the BDR here, I have 1 neighbor and he is Full. ¦ Ovde sam BDR, imam 1 neighbor-a i on je Full.
 ^auto-cost reference-bandwidth (\d+)$ ¦ The new price list: a link of $1 Mbps costs 1. Type it on all routers. ¦ Nov cenovnik: link od $1 Mbps košta 1. Ukucaj na svim ruterima.
-^ip ospf cost (\d+)$ ¦ The price of this port is $1, set by hand. ¦ Cena ovog porta je $1, ručno.
+^ip ospf cost (\d+)$ ¦ The price of this port is $1, set by hand. ¦ Cost ovog porta je $1, ručno.
 ^ip ospf priority (\d+)$ ¦ For the election of the DR I have $1. The highest wins. ¦ Za izbor DR-a imam $1. Najveći pobeđuje.
 ^ip ospf network point-to-point$ ¦ There are only two of us on the cable, do not elect a DR. ¦ Na kablu smo samo nas dvojica, ne biraj DR.
-^area (\d+) range (\S+) (\S+) not-advertise$ ¦ Hide the network $2 from the other areas. ¦ Sakrij mrežu $2 od drugih oblasti.
-^area (\d+) range (\S+)( \S+)?$ ¦ All the small networks from area $1 announce as one: $2. ¦ Sve male mreže iz oblasti $1 oglasi kao jednu: $2.
-^area (\d+) filter-list prefix (\w+) in$ ¦ Into area $1 let in only what the list $2 allows. ¦ U oblast $1 pusti samo ono što dozvoljava spisak $2.
-^area (\d+) stub no-summary$ ¦ On the ABR: to area $1 send only the default route (totally stubby). ¦ Na ABR-u: u oblast $1 šalji samo default rutu (totally stubby).
-^area (\d+) stub$ ¦ Area $1 does not receive external routes, but a default. On all routers in it. ¦ Oblast $1 ne prima spoljne rute, nego default. Na svim ruterima u njoj.
-^area (\d+) virtual-link (\S+)$ ¦ An imaginary cable of area 0 through area $1, to the router $2. ¦ Zamišljeni kabl oblasti 0 kroz oblast $1, do rutera $2.
+^area (\d+) range (\S+) (\S+) not-advertise$ ¦ Hide the network $2 from the other areas. ¦ Sakrij mrežu $2 od drugih area.
+^area (\d+) range (\S+)( \S+)?$ ¦ All the small networks from area $1 announce as one: $2. ¦ Sve male mreže iz area $1 oglasi kao jednu: $2.
+^area (\d+) filter-list prefix (\w+) in$ ¦ Into area $1 let in only what the list $2 allows. ¦ U area $1 pusti samo ono što dozvoljava spisak $2.
+^area (\d+) stub no-summary$ ¦ On the ABR: to area $1 send only the default route (totally stubby). ¦ Na ABR-u: u area $1 šalji samo default rutu (totally stubby).
+^area (\d+) stub$ ¦ Area $1 does not receive external routes, but a default. On all routers in it. ¦ Area $1 ne prima spoljne rute, nego default. Na svim ruterima u njoj.
+^area (\d+) virtual-link (\S+)$ ¦ An imaginary cable of area 0 through area $1, to the router $2. ¦ Zamišljeni kabl area 0 kroz area $1, do rutera $2.
 ^show ip ospf virtual-links$ ¦ Shows whether that imaginary cable works. ¦ Pokaže da li taj zamišljeni kabl radi.
 ^ip prefix-list (\S+) deny (\S+)$ ¦ On the list $1: the network $2 no. ¦ Na spisku $1: mreža $2 ne.
 ^ip prefix-list (\S+) permit 0\.0\.0\.0/0 le 32$ ¦ On the list $1: everything else yes. ¦ Na spisku $1: sve ostalo da.
 ^ip prefix-list (\S+) permit (\S+)$ ¦ On the list $1: only the network $2 yes. ¦ Na spisku $1: samo mreža $2 da.
-^ospfv3 (\d+) (ipv\d) area (\d+)$ ¦ This port carries $2 through OSPFv3, process $1, area $3. ¦ Ovaj port nosi $2 kroz OSPFv3, proces $1, oblast $3.
+^ospfv3 (\d+) (ipv\d) area (\d+)$ ¦ This port carries $2 through OSPFv3, process $1, area $3. ¦ Ovaj port nosi $2 kroz OSPFv3, proces $1, area $3.
 ^ospfv3 network point-to-point$ ¦ Only two of us, without a DR. ¦ Samo nas dvojica, bez DR-a.
-^show ospfv3 (ipv4 |ipv6 )?neighbor$ ¦ Shows the OSPFv3 neighbors. ¦ Pokaže OSPFv3 susede.
+^show ospfv3 (ipv4 |ipv6 )?neighbor$ ¦ Shows the OSPFv3 neighbors. ¦ Pokaže OSPFv3 neighbor-e.
 ^show ospfv3 interface brief$ ¦ Shows the OSPFv3 ports, one row each. ¦ Pokaže OSPFv3 portove, po jedan red.
 ^show ipv6 route ospf$ ¦ Shows IPv6 routes from OSPF. ¦ Pokaže IPv6 rute od OSPF-a.
 ^show ip ospf interface (\S+)$ ¦ Shows everything OSPF knows about the port $1. ¦ Pokaže sve što OSPF zna o portu $1.
-^Internet Address (\S+), Area (\d+)$ ¦ The address is $1, the area $2. The mask and area must be the same on both ends. ¦ Adresa je $1, oblast $2. Maska i oblast moraju biti iste na oba kraja.
-^Network Type BROADCAST, Cost: (\d+)$ ¦ The network type is broadcast (there is a DR), the price is $1. ¦ Vrsta mreže je broadcast (ima DR), cena je $1.
-^Timer intervals: Hello (\d+), Dead (\d+)$ ¦ I say hello every $1 seconds, after $2 I declare the neighbor dead. It must be the same on both ends. ¦ Javljam se na svakih $1 sekundi, posle $2 suseda proglašavam mrtvim. Mora biti isto na oba kraja.
+^Internet Address (\S+), Area (\d+)$ ¦ The address is $1, the area $2. The mask and area must be the same on both ends. ¦ Adresa je $1, area $2. Maska i area moraju biti iste na oba kraja.
+^Network Type BROADCAST, Cost: (\d+)$ ¦ The network type is broadcast (there is a DR), the price is $1. ¦ Vrsta mreže je broadcast (ima DR), cost je $1.
+^Timer intervals: Hello (\d+), Dead (\d+)$ ¦ I say hello every $1 seconds, after $2 I declare the neighbor dead. It must be the same on both ends. ¦ Javljam se na svakih $1 sekundi, posle $2 neighbor-a proglašavam mrtvim. Mora biti isto na oba kraja.
 ^OSPF-1 HELLO.*Mismatched hello parameters from (\S+)$ ¦ The settings in the hello message from $1 are not the same as mine. ¦ Podešavanja u hello poruci od $1 nisu ista kao moja.
-^OSPF-1 HELLO.*Dead R (\d+) C (\d+), Hello R (\d+) C (\d+) ¦ R = received from the neighbor, C = configured at my place. Dead: he $1, I $2. Hello: he $3, I $4. ¦ R = primljeno od suseda, C = podešeno kod mene. Dead: on $1, ja $2. Hello: on $3, ja $4.
+^OSPF-1 HELLO.*Dead R (\d+) C (\d+), Hello R (\d+) C (\d+) ¦ R = received from the neighbor, C = configured at my place. Dead: he $1, I $2. Hello: he $3, I $4. ¦ R = primljeno od neighbor-a, C = podešeno kod mene. Dead: on $1, ja $2. Hello: on $3, ja $4.
 ^debug ip ospf hello$ ¦ Shows hello messages live. ¦ Uživo pokazuje hello poruke.
 ^show ip ospf database summary (\S+)$ ¦ Shows the LSA type 3 for the network $1. ¦ Pokaže LSA tip 3 za mrežu $1.
 ^Link State ID: (\S+) ¦ The network that is announced: $1. ¦ Mreža koja se oglašava: $1.
 ^Advertising Router: (\S+)$ ¦ Who wrote this page: the ABR $1. ¦ Ko je napisao ovaj list: ABR $1.
 ^Network Mask: (\S+)$ ¦ Its mask is $1. ¦ Njena maska je $1.
 ^MTID: 0 +Metric: (\d+)$ ¦ From the ABR to that network it costs $1. Add your road to the ABR. ¦ Od ABR-a do te mreže košta $1. Dodaj svoj put do ABR-a.
-^neighbor (\S+) remote-as (\d+)$ ¦ My neighbor is $1, and he is in AS $2. ¦ Sused mi je $1, a on je u AS $2.
+^neighbor (\S+) remote-as (\d+)$ ¦ My neighbor is $1, and he is in AS $2. ¦ Neighbor mi je $1, a on je u AS $2.
 ^neighbor (\S+) activate$ ¦ Exchange routes of this family with him. ¦ Razmenjuj sa njim rute ove familije.
 ^neighbor (\S+) route-map (\S+) in$ ¦ Everything that comes from $1 goes through the rule $2. ¦ Sve što stigne od $1 prolazi kroz pravilo $2.
 ^neighbor (\S+) route-map (\S+) out$ ¦ Everything that I send to $1 goes through the rule $2. ¦ Sve što šaljem ka $1 prolazi kroz pravilo $2.
-^neighbor (\S+) prefix-list (\S+) out$ ¦ To the neighbor $1 I send only the networks from the list $2. ¦ Susedu $1 šaljem samo mreže sa spiska $2.
-^neighbor (\S+) filter-list (\d+) out$ ¦ To the neighbor $1 I send only the routes from AS list $2. ¦ Susedu $1 šaljem samo rute sa AS spiska $2.
+^neighbor (\S+) prefix-list (\S+) out$ ¦ To the neighbor $1 I send only the networks from the list $2. ¦ Neighbor-u $1 šaljem samo mreže sa spiska $2.
+^neighbor (\S+) filter-list (\d+) out$ ¦ To the neighbor $1 I send only the routes from AS list $2. ¦ Neighbor-u $1 šaljem samo rute sa AS spiska $2.
 ^neighbor (\S+) send-community$ ¦ Send him the labels too. By default they are taken off. ¦ Šalji mu i oznake. Podrazumevano se skidaju.
 ^neighbor (\S+) update-source loopback0$ ¦ When I speak to him, I introduce myself with the address of loopback0. ¦ Kad mu se javljam, predstavljam se adresom sa loopback0.
 ^neighbor (\S+) ebgp-multihop (\d+)$ ¦ He is not right next to me: the message may pass $2 hops. ¦ On nije odmah do mene: poruka sme da pređe $2 skoka.
-^show ip bgp summary$|^show bgp ipv4 unicast summary$ ¦ Shows all BGP neighbors, one row each. ¦ Pokaže sve BGP susede, po jedan red.
-^Neighbor +V +AS +Up/Down ¦ Columns: neighbor, BGP version, his AS, how long it works, state or number of received routes. ¦ Kolone: sused, verzija BGP-a, njegov AS, koliko dugo radi, stanje ili broj primljenih ruta.
-^Neighbor +V +AS +MsgRcvd ¦ Columns: neighbor, version, his AS, received and sent messages, how long it works, state or number of routes. ¦ Kolone: sused, verzija, njegov AS, primljene i poslate poruke, koliko dugo radi, stanje ili broj ruta.
+^show ip bgp summary$|^show bgp ipv4 unicast summary$ ¦ Shows all BGP neighbors, one row each. ¦ Pokaže sve BGP neighbor-e, po jedan red.
+^Neighbor +V +AS +Up/Down ¦ Columns: neighbor, BGP version, his AS, how long it works, state or number of received routes. ¦ Kolone: neighbor, verzija BGP-a, njegov AS, koliko dugo radi, stanje ili broj primljenih ruta.
+^Neighbor +V +AS +MsgRcvd ¦ Columns: neighbor, version, his AS, received and sent messages, how long it works, state or number of routes. ¦ Kolone: neighbor, verzija, njegov AS, primljene i poslate poruke, koliko dugo radi, stanje ili broj ruta.
 ^(\S+) +4 +(\d+) .*(never) +Active$ ¦ With $1 it never worked. Active = I am calling, and nobody answers. ¦ Sa $1 nikad nije radilo. Active = zovem, a niko se ne javlja.
 ^(\S+) +4 +(\d+) .* (\d+)$ ¦ With $1 it works. A number = good: that many routes were received ($3). ¦ Sa $1 radi. Broj = dobro: toliko je ruta primljeno ($3).
 ^show ip bgp$ ¦ Shows the BGP table: all paths. ¦ Pokaže BGP tabelu: sve puteve.
@@ -238,7 +238,7 @@ const LN=String.raw`
 ^C 203\.0 ¦ Offer C: MED 0, but the path is longer, three AS. ¦ Ponuda C: MED 0, ali je put duži, tri AS-a.
 ^aggregate-address (\S+) (\S+) summary-only$ ¦ Announce only the one big network $1, do not send the small ones. ¦ Oglasi samo jednu veliku mrežu $1, male ne šalji.
 ^maximum-paths (\d+)$ ¦ Use up to $1 equal paths at the same time. ¦ Koristi do $1 jednaka puta istovremeno.
-^show ip bgp neighbors (\S+) advertised-routes$ ¦ Shows what I send to the neighbor $1. ¦ Pokaže šta šaljem susedu $1.
+^show ip bgp neighbors (\S+) advertised-routes$ ¦ Shows what I send to the neighbor $1. ¦ Pokaže šta šaljem neighbor-u $1.
 ^show ip bgp neighbors (\S+) routes$ ¦ Shows what I received from $1 and accepted. ¦ Pokaže šta sam primio od $1 i prihvatio.
 ^show ip bgp regexp _200\$$ ¦ Shows the routes that were born in AS 200 (_ = space, $ = end). ¦ Pokaže rute koje su nastale u AS 200 (_ = razmak, $ = kraj).
 ^ip as-path access-list 1 permit \^\$$ ¦ List 1: only routes with an empty path, that is, mine. ¦ Spisak 1: samo rute sa praznom putanjom, to jest moje.
@@ -249,7 +249,7 @@ const LN=String.raw`
 ^ip bgp-community new-format$ ¦ Write labels as AS:number, and not as one big number. ¦ Piši oznake kao AS:broj, a ne kao jedan veliki broj.
 ^ip community-list standard (\w+) permit (\S+)$ ¦ A list called $1: routes with the label $2. ¦ Spisak po imenu $1: rute sa oznakom $2.
 ^clear ip bgp (\S+) soft( out)?$ ¦ Apply the new rules to $1 without breaking the session. ¦ Primeni nova pravila na $1 bez prekidanja sesije.
-^%BGP-3-NOTIFICATION ¦ BGP reports an error to the neighbor. 2/2 is the code ... ¦ BGP javlja grešku susedu. 2/2 je šifra ...
+^%BGP-3-NOTIFICATION ¦ BGP reports an error to the neighbor. 2/2 is the code ... ¦ BGP javlja grešku neighbor-u. 2/2 je šifra ...
 ^\(peer in wrong AS\) ¦ ... which means: the wrong AS number was typed. ¦ ... koja znači: upisan je pogrešan AS broj.
 ^\^ +start ¦ ^ = beginning of the path, $ = end. ¦ ^ = početak putanje, $ = kraj.
 ^_ +space ¦ _ = space between two numbers, a dot = any one character. ¦ _ = razmak između dva broja, tačka = bilo koji jedan znak.
@@ -258,15 +258,15 @@ const LN=String.raw`
 ^ip pim rp-address (\S+)$ ¦ The meeting place (RP) is the router $1. The same on all routers. ¦ Mesto susreta (RP) je ruter $1. Isto na svim ruterima.
 ^ip msdp peer (\S+) connect-source loopback0$ ¦ Exchange news about sources with the RP $1, and introduce yourself with loopback0. ¦ Razmenjuj vesti o izvorima sa RP-om $1, a predstavi se sa loopback0.
 ^ip msdp originator-id loopback0$ ¦ In the messages sign with the address of loopback0, because the RP address is the same on both. ¦ U porukama se potpiši adresom sa loopback0, jer je RP adresa na oba ista.
-^show ip mroute (\S+)$ ¦ Shows the tree for the group $1. ¦ Pokaže stablo za grupu $1.
-^\(\*, (\S+)\), RP (\S+), flags: SJC$ ¦ The shared tree of the group $1, over the RP $2. C = a viewer is directly connected. ¦ Zajedničko stablo grupe $1, preko RP-a $2. C = gledalac je direktno povezan.
-^\((\d\S+), (\S+)\), flags: JT$ ¦ The tree straight from the source $1. T = the stream already goes this shorter way. ¦ Stablo pravo od izvora $1. T = strim već ide ovim kraćim putem.
+^show ip mroute (\S+)$ ¦ Shows the tree for the group $1. ¦ Pokaže tree za grupu $1.
+^\(\*, (\S+)\), RP (\S+), flags: SJC$ ¦ The shared tree of the group $1, over the RP $2. C = a viewer is directly connected. ¦ Zajednički tree grupe $1, preko RP-a $2. C = gledalac je direktno povezan.
+^\((\d\S+), (\S+)\), flags: JT$ ¦ The tree straight from the source $1. T = the stream already goes this shorter way. ¦ Tree pravo od izvora $1. T = strim već ide ovim kraćim putem.
 ^Incoming interface: Null, RPF nbr 0\.0\.0\.0$ ¦ Null = the router does not know the way back to the source. This is the fault. ¦ Null = ruter ne zna put nazad do izvora. Ovo je kvar.
-^Incoming interface: (\S+), RPF nbr (\S+)$ ¦ The stream may come in only on $1, from the neighbor $2. ¦ Strim sme da uđe samo na $1, od suseda $2.
+^Incoming interface: (\S+), RPF nbr (\S+)$ ¦ The stream may come in only on $1, from the neighbor $2. ¦ Strim sme da uđe samo na $1, od neighbor-a $2.
 ^Outgoing interface list:$ ¦ The list of ports on which it goes out: ¦ Spisak portova na kojima izlazi:
 ^(Gi\S+), Forward/Sparse$ ¦ It is sent out on $1. ¦ Šalje se na $1.
 ^show ip igmp groups$ ¦ Shows which groups viewers asked for. ¦ Pokaže koje su grupe gledaoci tražili.
-^show ip pim neighbor$ ¦ Shows the PIM neighbors. ¦ Pokaže PIM susede.
+^show ip pim neighbor$ ¦ Shows the PIM neighbors. ¦ Pokaže PIM neighbor-e.
 ^show ip rpf (\S+)$ ¦ Shows on which port I expect the source $1. ¦ Pokaže na kom portu očekujem izvor $1.
 ^class-map match-any (\S+)$ ¦ A drawer called $1. One condition is enough. ¦ Fioka po imenu $1. Dovoljan je jedan uslov.
 ^class-map match-all (\S+)$ ¦ A drawer called $1. All conditions must be met. ¦ Fioka po imenu $1. Moraju svi uslovi.
@@ -375,7 +375,7 @@ const LN=String.raw`
 ^tunnel destination (\S+)$ ¦ The other end: the public address $1. ¦ Drugi kraj: javna adresa $1.
 ^tunnel mode ipsec ipv4$ ¦ The tunnel is only IPsec, without GRE (VTI). ¦ Tunel je samo IPsec, bez GRE-a (VTI).
 ^tunnel protection ipsec profile (\w+)$ ¦ Lock everything in the tunnel as the profile $1 says. ¦ Zaključaj sve u tunelu kako kaže profil $1.
-^ip mtu (\d+)$ ¦ The biggest packet in the tunnel is $1 bytes, to leave room for headers. ¦ Najveći paket u tunelu je $1 bajtova, da ostane mesta za zaglavlja.
+^ip mtu (\d+)$ ¦ The biggest packet in the tunnel is $1 bytes, to leave room for headers. ¦ Najveći paket u tunelu je $1 bajtova, da ostane mesta za header-e.
 ^ip tcp adjust-mss (\d+)$ ¦ Tell TCP to put at most $1 bytes of data into a packet. ¦ Kaži TCP-u da u paket stavlja najviše $1 bajtova podataka.
 ^keepalive 5 3$ ¦ Ask every 5 seconds whether the other side is alive. After 3 without an answer the tunnel goes down. ¦ Na svakih 5 sekundi pitaj da li je druga strana živa. Posle 3 bez odgovora tunel pada.
 ^crypto isakmp policy (\d+)$ ¦ Phase 1, offer number $1: how we make the safe room. ¦ Faza 1, ponuda broj $1: kako pravimo sigurnu sobu.
@@ -403,7 +403,7 @@ const LN=String.raw`
 ^ping (\S+) size (\d+) df-bit$ ¦ Pings $1 with a big packet of $2 bytes that must not be split. ¦ Pinguje $1 velikim paketom od $2 bajtova koji ne sme da se deli.
 ^ping (\S+) source (\S+) size (\d+) df-bit$ ¦ Pings $1 from the address $2, with a packet of $3 bytes that must not be split. ¦ Pinguje $1 sa adrese $2, paketom od $3 bajtova koji ne sme da se deli.
 ^debug condition interface (\S+)$ ¦ Show debug only for the port $1. ¦ Debug pokazuj samo za port $1.
-^debug ip ospf adj$ ¦ Shows live how neighbors agree. ¦ Uživo pokazuje kako se susedi dogovaraju.
+^debug ip ospf adj$ ¦ Shows live how neighbors agree. ¦ Uživo pokazuje kako se neighbor-i dogovaraju.
 ^terminal monitor$ ¦ Over SSH: show me the messages too. ¦ Preko SSH-a: pokazuj poruke i meni.
 ^undebug all$ ¦ Switch off all debugs. ¦ Ugasi sve debug-ove.
 ^%LINK-3-UPDOWN: Interface (\S+), changed state to down$ ¦ LINK = who reports, 3 = how serious, UPDOWN = kind of message. The port $1 went down. ¦ LINK = ko javlja, 3 = koliko je ozbiljno, UPDOWN = vrsta poruke. Port $1 je pao.
@@ -448,7 +448,7 @@ const LN=String.raw`
 ^(\d+ )?permit tcp any (\S+) (0\S+) established$ ¦ To the network $2 let in only answers (ACK or RST). ¦ Ka mreži $2 pusti samo odgovore (ACK ili RST).
 ^permit tcp host (\S+) eq 443 (\S+) (0\S+) established$ ¦ The answer of the server $1 to the network $2. 443 stands with the source, because the server speaks from that port. ¦ Odgovor servera $1 ka mreži $2. 443 stoji uz izvor, jer server govori sa tog porta.
 ^(\d+ )?permit icmp (\S+) (0\S+) host (\S+) echo$ ¦ The network $2 may ping $4. ¦ Mreža $2 sme da pinguje $4.
-^(\d+ )?permit icmp any any nd-n([as])$ ¦ Let IPv6 neighbor discovery through. Without it nothing works. ¦ Pusti traženje IPv6 suseda. Bez toga ništa ne radi.
+^(\d+ )?permit icmp any any nd-n([as])$ ¦ Let IPv6 neighbor discovery through. Without it nothing works. ¦ Pusti traženje IPv6 neighbor-a. Bez toga ništa ne radi.
 ^permit icmp any any$ ¦ Catches all pings. ¦ Hvata sve pingove.
 ^(\d+ )?permit udp any eq bootpc any eq bootps( \(.*\))?$ ¦ Allow DHCP: from port 68 (computer) to port 67 (server). ¦ Dozvoli DHCP: sa porta 68 (računar) na port 67 (server).
 ^(\d+ )?permit udp (\S+) (0\S+) host (\S+) eq domain$ ¦ Allow DNS questions to the server $4 (domain = port 53). ¦ Dozvoli DNS pitanja serveru $4 (domain = port 53).
@@ -523,9 +523,9 @@ const LN=String.raw`
 ^debug aaa authentication$ ¦ Shows sign-ins live. ¦ Uživo pokazuje prijave.
 ^control-plane$ ¦ The place in front of the CPU. ¦ Mesto ispred CPU-a.
 ^show policy-map control-plane input$ ¦ Shows how much reaches the CPU and how much is dropped. ¦ Pokaže koliko stiže na CPU i koliko se baca.
-^no cdp enable$ ¦ Do not tell the neighbor through CDP who you are. ¦ Ne govori susedu preko CDP-a ko si.
+^no cdp enable$ ¦ Do not tell the neighbor through CDP who you are. ¦ Ne govori neighbor-u preko CDP-a ko si.
 ^no lldp transmit$ ¦ Not through LLDP either. ¦ Ni preko LLDP-a.
-^snmp-server view (\w+) iso included$ ¦ The view $1: the whole tree may be seen. ¦ View $1: sme da se vidi celo stablo.
+^snmp-server view (\w+) iso included$ ¦ The view $1: the whole tree may be seen. ¦ View $1: sme da se vidi ceo tree.
 ^snmp-server group (\w+) v3 priv read (\w+)$ ¦ The group $1: encrypted, may only read what the view $2 allows. ¦ Grupa $1: šifrovano, sme samo da čita ono što dozvoljava view $2.
 ^snmp-server user (\w+) (\w+) v3 auth sha (\S+) priv aes 128 (\S+)$ ¦ The user $1 in the group $2. The first password proves who he is, the second encrypts. ¦ Korisnik $1 u grupi $2. Prva lozinka dokazuje ko je, druga šifruje.
 ^snmp-server host (\S+) version 3 priv (\w+)$ ¦ Send alarms to $1 as the user $2. ¦ Alarme šalji na $1 kao korisnik $2.
@@ -630,7 +630,7 @@ const LN=String.raw`
 ^auth=\( ¦ With a name and password (Basic). ¦ Uz ime i lozinku (Basic).
 ^token = r\.json\(\) ¦ Turn the answer into a dictionary and take the Token out. ¦ Pretvori odgovor u rečnik i izvadi Token.
 ^d = requests\.get\( ¦ Ask for the list of devices, the answer is in d. ¦ Traži spisak uređaja, odgovor je u d.
-^headers=\{ ¦ In the header show the token. ¦ U zaglavlju pokaži token.
+^headers=\{ ¦ In the header show the token. ¦ U header-u pokaži token.
 ^for x in d\.json\(\)\["response"\]:$ ¦ For each device from the answer: ¦ Za svaki uređaj iz odgovora:
 ^print\(x\["hostname"\]\)$ ¦ write its name. ¦ ispiši njegovo ime.
 ^try:$ ¦ Try this: ¦ Probaj ovo:
@@ -722,14 +722,14 @@ const LN=String.raw`
 ^with open\( ¦ Open the file, and close it by yourself at the end. ¦ Otvori fajl, a na kraju ga sam zatvori.
 ^names = f\.read ¦ Read everything, every row becomes one item in the list. ¦ Pročitaj sve, svaki red postane jedna stavka u spisku.
 ^type uint32; config false; \}$ ¦ A whole number, and you may only read it. ¦ Ceo broj, i sme samo da se čita.
-^ip dhcp pool USERS$ ¦ Makes a pool of addresses called USERS and opens its menu. ¦ Pravi bazen adresa USERS i otvori njegov meni.
+^ip dhcp pool USERS$ ¦ Makes a pool of addresses called USERS and opens its menu. ¦ Pravi pool adresa USERS i otvori njegov meni.
 @dhcp ^network 10\.1\.10\.0 255 ¦ Addresses are given out from this network. ¦ Adrese se dele iz ove mreže.
 ^default-router (\S+)$ ¦ Computers get this address as the gateway. ¦ Računari dobiju ovu adresu kao gateway.
 ^dns-server (\S+)$ ¦ Computers get this address as the DNS server. ¦ Računari dobiju ovu adresu kao DNS server.
 ^lease (\d+)$ ¦ The address is rented for $1 days. ¦ Adresa se iznajmljuje na $1 dana.
 ^ipv6 address fe80::1 link-local$ ¦ A short link-local address, typed by hand. ¦ Kratka link-local adresa, ukucana ručno.
 ^ipv6 address (\S+)$ ¦ The IPv6 address of the port, with the mask. ¦ IPv6 adresa porta, sa maskom.
-^ipv6 nd other-config-flag$ ¦ Flag O: make the address yourself, ask the DHCPv6 server for the rest. ¦ Zastavica O: adresu napravi sam, a za ostalo pitaj DHCPv6 server.
+^ipv6 nd other-config-flag$ ¦ Flag O: make the address yourself, ask the DHCPv6 server for the rest. ¦ Flag O: adresu napravi sam, a za ostalo pitaj DHCPv6 server.
 ^show interfaces (\S+)$ ¦ Shows the whole record of the port $1. ¦ Pokaže ceo karton porta $1.
 ^GigabitEthernet1/0/7 is up, line ¦ First word up = there is a signal. Second up = the two sides understand each other. ¦ Prvo up = ima signala. Drugo up = dve strane se razumeju.
 ^MTU 1500 bytes, BW ¦ The biggest packet is 1500 bytes, and the speed of the port is 1 Gbps. ¦ Najveći paket je 1500 bajtova, a brzina porta 1 Gbps.
@@ -753,7 +753,7 @@ const LN=String.raw`
 ^permit icmp any any echo-reply$ ¦ Lets the answers to our ping through. ¦ Pusti odgovore na naš ping.
 ^permit tcp any any established$ ¦ Lets the answers through in conversations that we have started. ¦ Pusti odgovore u razgovorima koje smo mi započeli.
 ^show ip cef exact-route ¦ Asks: which way does the traffic between exactly these two addresses go? ¦ Pita: kojim putem ide saobraćaj između baš ove dve adrese?
-^10\.1\.10\.5 -> ¦ The answer: over the port Gi0/1, to the neighbor 10.0.13.3. ¦ Odgovor: preko porta Gi0/1, ka susedu 10.0.13.3.
+^10\.1\.10\.5 -> ¦ The answer: over the port Gi0/1, to the neighbor 10.0.13.3. ¦ Odgovor: preko porta Gi0/1, ka neighbor-u 10.0.13.3.
 ^router ospf 10 vrf RED$ ¦ OSPF process 10, only for the VRF RED. ¦ OSPF proces 10, samo za VRF RED.
 ^show ip route vrf RED ospf$ ¦ Shows the OSPF routes in the table of RED. ¦ Pokaže OSPF rute u tabeli od RED.
 ^O +10\.8\.0\.0/16 ¦ The network 10.8.0.0/16 is behind 10.0.1.2, learned over OSPF. ¦ Mreža 10.8.0.0/16 je iza 10.0.1.2, naučena preko OSPF-a.
@@ -767,16 +767,16 @@ const LN=String.raw`
 ^logging host (\S+) vrf Mgmt-vrf$ ¦ Sends the log over the management port. ¦ Log šalje preko porta za upravljanje.
 ^ip ospf message-digest-key (\d+) md5 ¦ Key number $1 and the password. By itself it still does not check anything. ¦ Ključ broj $1 i lozinka. Sam po sebi još ništa ne proverava.
 ^ip ospf authentication message-digest$ ¦ Turns on the check of the password on this port. ¦ Uključi proveru lozinke na ovom portu.
-^key chain (\S+)$ ¦ Makes a chain of keys called $1. ¦ Pravi lanac ključeva $1.
+^key chain (\S+)$ ¦ Makes a chain of keys called $1. ¦ Pravi key chain $1.
 ^key-string (\S+)$ ¦ The password of that key. ¦ Lozinka tog ključa.
 ^cryptographic-algorithm ¦ The way of making the fingerprint: SHA-256, stronger than MD5. ¦ Način pravljenja otiska: SHA-256, jači od MD5.
-^ip ospf authentication key-chain ¦ OSPF on this port uses that chain of keys. ¦ OSPF na ovom portu koristi taj lanac ključeva.
+^ip ospf authentication key-chain ¦ OSPF on this port uses that chain of keys. ¦ OSPF na ovom portu koristi taj key chain.
 ^bfd interval 300 ¦ A heartbeat every 300 ms in both directions, three missed = dead. ¦ Otkucaj na 300 ms u oba smera, tri propuštena = mrtav.
 ^bfd all-interfaces$ ¦ OSPF listens to BFD on all ports. ¦ OSPF sluša BFD na svim portovima.
 ^show bfd neighbors$ ¦ Shows with whom I exchange heartbeats. ¦ Pokaže sa kim razmenjujem otkucaje.
 ^NeighAddr +LD/RD ¦ LD/RD are the numbers of the two sides. Look at the column State. ¦ LD/RD su brojevi dve strane. Gledaj kolonu State.
 ^10\.0\.12\.2 +4097 ¦ With 10.0.12.2 everything is Up. ¦ Sa 10.0.12.2 je sve Up.
-^%OSPF-5-ADJCHG: Process 1, Nbr 2\.2\.2\.2 ¦ OSPF reports a change with the neighbor 2.2.2.2 on Gi0/0. ¦ OSPF javlja promenu sa susedom 2.2.2.2 na Gi0/0.
+^%OSPF-5-ADJCHG: Process 1, Nbr 2\.2\.2\.2 ¦ OSPF reports a change with the neighbor 2.2.2.2 on Gi0/0. ¦ OSPF javlja promenu sa neighbor-om 2.2.2.2 na Gi0/0.
 ^from FULL to DOWN, ¦ He was good and fell. The reason is at the end: I have not heard him for the whole dead time. ¦ Bio je dobar i pao je. Razlog je na kraju: nisam ga čuo celo dead vreme.
 ^max-metric router-lsa on-startup (\d+)$ ¦ After a restart it is the last choice for $1 seconds. ¦ Posle restarta je $1 sekundi poslednji izbor.
 ^archive$ ¦ Opens the menu for copies of the settings. ¦ Otvori meni za kopije podešavanja.

@@ -27,10 +27,10 @@ guard|udld port aggressive|Switches on the stricter UDLD on this one port. It wo
 mst|spanning-tree mst 2 root secondary|This switch becomes the spare root for instance 2.|Ovaj svič postaje rezervni root za instancu 2.
 mst|spanning-tree mst 1 priority 4096|Sets the priority for instance 1 by hand. It goes in steps of 4096, from 0 to 61440, the lowest wins.|Ručno upiše priority za instancu 1. Ide u koracima od 4096, od 0 do 61440, najmanji pobeđuje.
 ec|vtp mode client|The switch only takes the list of VLANs from others. You can not create a VLAN on it.|Svič samo preuzima spisak VLAN-ova od drugih. Na njemu ne možeš da napraviš VLAN.
-ec|channel-group 1 mode active|Puts the port into bundle 1 with LACP and offers it to the other side. This is the one to use.|Stavi port u snop 1 preko LACP-a i sam ponudi dogovor drugoj strani. Ovo koristi.
-ec|channel-group 1 mode desirable|Puts the port into bundle 1 with PAgP (only Cisco) and offers it to the other side.|Stavi port u snop 1 preko PAgP-a (samo Cisco) i sam ponudi dogovor drugoj strani.
+ec|channel-group 1 mode active|Puts the port into bundle 1 with LACP and offers it to the other side. This is the one to use.|Stavi port u bundle 1 preko LACP-a i sam ponudi dogovor drugoj strani. Ovo koristi.
+ec|channel-group 1 mode desirable|Puts the port into bundle 1 with PAgP (only Cisco) and offers it to the other side.|Stavi port u bundle 1 preko PAgP-a (samo Cisco) i sam ponudi dogovor drugoj strani.
 ec|show lacp internal|Shows the LACP state of <b>my</b> ports. For the other side there is show lacp neighbor.|Pokaže LACP stanje <b>mojih</b> portova. Za drugu stranu služi show lacp neighbor.
-ec|show pagp neighbor|Shows who is on the other side when the bundle uses PAgP.|Pokaže ko je na drugoj strani kad snop koristi PAgP.
+ec|show pagp neighbor|Shows who is on the other side when the bundle uses PAgP.|Pokaže ko je na drugoj strani kad bundle koristi PAgP.
 static|show ip route static|Shows only the static routes, the ones you typed by hand.|Pokaže samo statičke rute, one koje si ručno ukucao.
 static|show ip route 10.0.0.0 255.0.0.0 longer-prefixes|Shows all routes that are inside the network 10.0.0.0/8.|Pokaže sve rute koje su unutar mreže 10.0.0.0/8.
 static|show ipv6 route|Shows the IPv6 routing table.|Pokaže IPv6 tabelu rutiranja.
@@ -45,13 +45,13 @@ static|show vrf|Shows all VRFs and which ports are in them.|Pokaže sve VRF-ove 
 static|show ip route vrf RED|Shows the routing table of the VRF called RED. The ordinary show ip route shows only the global one.|Pokaže tabelu rutiranja VRF-a RED. Obična show ip route pokazuje samo globalnu.
 static|ip route vrf RED 0.0.0.0 0.0.0.0 10.1.1.1|Writes a static default route that is valid only in the VRF RED.|Upiše statičku default rutu koja važi samo u VRF-u RED.
 eigrp|network 10.0.0.0 0.255.255.255|Switches on EIGRP on all ports whose address starts with 10.|Uključi EIGRP na svim portovima čija adresa počinje sa 10.
-eigrp|show ip eigrp neighbors|Shows the EIGRP neighbors. The column Q Cnt must be 0: nothing is waiting to be sent.|Pokaže EIGRP susede. Kolona Q Cnt mora biti 0: ništa ne čeka na slanje.
+eigrp|show ip eigrp neighbors|Shows the EIGRP neighbors. The column Q Cnt must be 0: nothing is waiting to be sent.|Pokaže EIGRP neighbor-e. Kolona Q Cnt mora biti 0: ništa ne čeka na slanje.
 eigrp|show ip eigrp topology|Shows the best route and the spare one for each network. P = calm, good. A = Active, still searching.|Pokaže najbolji put i rezervu za svaku mrežu. P = mirno, dobro. A = Active, još traži.
 ospfcfg|ip ospf 1 area 0|On the port: this port runs OSPF, process 1, in area 0. It is stronger than the network command.|Na portu: ovaj port radi OSPF, proces 1, u arei 0. Jače je od komande network.
 ospfcfg|no passive-interface gi0/0|Allows hello messages on this port. Needed toward another router when all ports are silenced.|Dozvoli hello poruke na ovom portu. Treba ka drugom ruteru kad su svi portovi ućutkani.
-ospfcfg|ip ospf cost 50|Sets the price of this port by hand, 50. A higher price = the route is used less.|Ručno upiše cenu ovog porta, 50. Veća cena = ovaj put se ređe koristi.
+ospfcfg|ip ospf cost 50|Sets the price of this port by hand, 50. A higher price = the route is used less.|Ručno upiše cost ovog porta, 50. Veći cost = ovaj put se ređe koristi.
 ospfcfg|show ip ospf|Shows the general state of OSPF: router ID, areas, reference bandwidth, how many times it calculated SPF.|Pokaže opšte stanje OSPF-a: router ID, aree, reference bandwidth, koliko puta je računao SPF.
-ospfsum|area 1 range 10.1.0.0 255.255.0.0 cost 30|Announces the whole range as one route, always with the price 30. Without cost the price is the lowest of the small routes and may change.|Oglasi ceo opseg kao jednu rutu, uvek sa cenom 30. Bez cost je cena najniža od malih ruta i može da se menja.
+ospfsum|area 1 range 10.1.0.0 255.255.0.0 cost 30|Announces the whole range as one route, always with the price 30. Without cost the price is the lowest of the small routes and may change.|Oglasi ceo opseg kao jednu rutu, uvek sa cost-om 30. Bez cost je cost najniža od malih ruta i može da se menja.
 ospfsum|area 1 range 10.1.0.0 255.255.0.0 not-advertise|Hides the whole range: other areas do not hear about it at all.|Sakrije ceo opseg: druge aree za njega uopšte ne čuju.
 ospfsum|show ip ospf database|Shows the table of contents of the OSPF map: which pages (LSA) exist, by type and area.|Pokaže sadržaj OSPF mape: koji listovi (LSA) postoje, po tipu i arei.
 ospfsum|show ip ospf database router 2.2.2.2|Shows LSA type 1: what the router 2.2.2.2 says about itself and its links.|Pokaže LSA tip 1: šta ruter 2.2.2.2 kaže o sebi i svojim vezama.
@@ -62,17 +62,17 @@ ospfv3|ipv6 unicast-routing|Allows the router to route IPv6 at all. Type it firs
 ospfv3|router ospfv3 1|Starts OSPFv3, process number 1, and enters its menu.|Pokrene OSPFv3, proces broj 1, i uđe u njegov meni.
 ospfv3|ospfv3 1 ipv6 area 0|On the port: carry IPv6 through process 1, in area 0.|Na portu: nosi IPv6 kroz proces 1, u arei 0.
 ospfv3|ospfv3 network point-to-point|On the port: there are only two of us, do not elect a DR.|Na portu: samo smo nas dvojica, ne biraj DR.
-ospfv3|show ospfv3 neighbor|Shows OSPFv3 neighbors, both for IPv6 and for IPv4.|Pokaže OSPFv3 susede, i za IPv6 i za IPv4.
-ospfv3|show ospfv3 interface brief|Shows one row per port: area, price, state.|Pokaže po jedan red za svaki port: area, cena, stanje.
+ospfv3|show ospfv3 neighbor|Shows OSPFv3 neighbors, both for IPv6 and for IPv4.|Pokaže OSPFv3 neighbor-e, i za IPv6 i za IPv4.
+ospfv3|show ospfv3 interface brief|Shows one row per port: area, price, state.|Pokaže po jedan red za svaki port: area, cost, stanje.
 ospfv3|show ipv6 route ospf|Shows only the IPv6 routes that were learned through OSPF.|Pokaže samo IPv6 rute koje su naučene preko OSPF-a.
 bgpcfg|router bgp 65001|Starts BGP and says: my AS number is 65001.|Pokrene BGP i kaže: moj AS broj je 65001.
-bgpcfg|neighbor 203.0.113.1 remote-as 65010|Writes in a neighbor: his address is 203.0.113.1 and he is in AS 65010.|Upiše suseda: adresa mu je 203.0.113.1, a on je u AS 65010.
-bgpcfg|neighbor 203.0.113.1 password S3cret|Protects the session with that neighbor with a password (MD5). He must type the same one.|Zaštiti sesiju sa tim susedom lozinkom (MD5). I on mora da ukuca istu.
+bgpcfg|neighbor 203.0.113.1 remote-as 65010|Writes in a neighbor: his address is 203.0.113.1 and he is in AS 65010.|Upiše neighbor-a: adresa mu je 203.0.113.1, a on je u AS 65010.
+bgpcfg|neighbor 203.0.113.1 password S3cret|Protects the session with that neighbor with a password (MD5). He must type the same one.|Zaštiti sesiju sa tim neighbor-om lozinkom (MD5). I on mora da ukuca istu.
 bgpcfg|address-family ipv4|Enters the menu where you set up only IPv4 routes.|Uđe u meni gde podešavaš samo IPv4 rute.
 bgpcfg|aggregate-address 198.51.0.0 255.255.0.0 summary-only|Announces only the one big network. The small ones are held back (letter s in the table).|Oglasi samo jednu veliku mrežu. Male se zadrže (slovo s u tabeli).
 bgpcfg|aggregate-address 2001:db8::/32 summary-only|Announces only one big IPv6 network, without the small ones. You type it under address-family ipv6.|Oglasi samo jednu veliku IPv6 mrežu, bez malih. Kucaš je pod address-family ipv6.
-bgpcfg|show bgp ipv4 unicast neighbors 203.0.113.1 routes|Shows the routes that I received from this neighbor and accepted.|Pokaže rute koje sam od ovog suseda primio i prihvatio.
-bgpcfg|show bgp ipv4 unicast neighbors 203.0.113.1 advertised-routes|Shows the routes that <b>I send</b> to this neighbor. Here you see whether you are announcing too much.|Pokaže rute koje <b>ja šaljem</b> ovom susedu. Ovde vidiš da li oglašavaš previše.
+bgpcfg|show bgp ipv4 unicast neighbors 203.0.113.1 routes|Shows the routes that I received from this neighbor and accepted.|Pokaže rute koje sam od ovog neighbor-a primio i prihvatio.
+bgpcfg|show bgp ipv4 unicast neighbors 203.0.113.1 advertised-routes|Shows the routes that <b>I send</b> to this neighbor. Here you see whether you are announcing too much.|Pokaže rute koje <b>ja šaljem</b> ovom neighbor-u. Ovde vidiš da li oglašavaš previše.
 bgpcfg|show bgp ipv4 unicast 198.51.100.0/24|Shows one network and all the paths to it, with all the attributes.|Pokaže jednu mrežu i sve puteve do nje, sa svim atributima.
 best|ip prefix-list MY seq 5 permit 198.51.100.0/24|A row in the list MY: catch exactly the network 198.51.100.0/24, nothing else.|Red u spisku MY: uhvati tačno mrežu 198.51.100.0/24 i ništa drugo.
 best|ip prefix-list MY seq 10 permit 10.0.0.0/8 le 24|A row in the list MY: catch every network that starts with 10 and has a mask from /8 to /24.|Red u spisku MY: uhvati svaku mrežu koja počinje sa 10 i ima masku od /8 do /24.
@@ -84,7 +84,7 @@ best|match as-path 2|In a route map: this step applies to routes that were caugh
 best|match community VIP|In a route map: this step applies to routes that have the label from the list VIP.|U route mapi: ovaj korak važi za rute koje imaju oznaku iz spiska VIP.
 best|set weight 500|In a route map: give the route weight 500. It is the strongest, but is valid only on this router.|U route mapi: daj ruti weight 500. Najjače je, ali važi samo na ovom ruteru.
 best|show route-map IN|Shows all the steps of the route map called IN.|Pokaže sve korake route mape koja se zove IN.
-pim|ip msdp peer 10.0.0.2 connect-source loopback0|Makes an MSDP neighbor: the RP at the address 10.0.0.2. I introduce myself with the address of loopback0.|Pravi MSDP suseda: RP na adresi 10.0.0.2. Ja se predstavljam adresom sa loopback0.
+pim|ip msdp peer 10.0.0.2 connect-source loopback0|Makes an MSDP neighbor: the RP at the address 10.0.0.2. I introduce myself with the address of loopback0.|Pravi MSDP neighbor-a: RP na adresi 10.0.0.2. Ja se predstavljam adresom sa loopback0.
 queue|match access-group name SAP|In a class: catch the packets that are permitted by the ACL called SAP.|U klasi: uhvati pakete koje dozvoljava ACL po imenu SAP.
 queue|match ip precedence 5|In a class: catch the packets with the old 3-bit label, value 5.|U klasi: uhvati pakete sa starom oznakom od 3 bita, vrednost 5.
 queue|show ip nbar protocol-discovery|Shows which applications use the port, sorted by amount of traffic.|Pokaže koje aplikacije troše port, poređane po količini saobraćaja.
@@ -114,7 +114,7 @@ ipsec|interface tunnel 100|Makes a tunnel with number 100 and enters its menu.|P
 ipsec|ip address 172.16.0.1 255.255.255.252|Gives an address to the tunnel itself. The other side gets the second one, 172.16.0.2.|Da adresu samom tunelu. Druga strana dobije drugu, 172.16.0.2.
 ipsec|tunnel source gi0/0|My end of the tunnel is the port gi0/0, its public address.|Moj kraj tunela je port gi0/0, to jest njegova javna adresa.
 ipsec|tunnel destination 198.51.100.2|The other end of the tunnel is the router with the public address 198.51.100.2.|Drugi kraj tunela je ruter sa javnom adresom 198.51.100.2.
-ipsec|ip mtu 1400|Packets in the tunnel may have at most 1400 bytes, so there is room for the additional headers.|Paketi u tunelu smeju da imaju najviše 1400 bajtova, da ostane mesta za dodatna zaglavlja.
+ipsec|ip mtu 1400|Packets in the tunnel may have at most 1400 bytes, so there is room for the additional headers.|Paketi u tunelu smeju da imaju najviše 1400 bajtova, da ostane mesta za dodatne header-e.
 ipsec|show interfaces tunnel 100|Shows whether the tunnel is up, from where to where it goes and the MTU.|Pokaže da li je tunel podignut, odakle dokle ide i koliki je MTU.
 ipsec|crypto isakmp key S3cret address 198.51.100.2|The common password for the VPN with the router 198.51.100.2. It must be the same on the other side.|Zajednička lozinka za VPN sa ruterom 198.51.100.2. Na drugoj strani mora biti ista.
 ipsec|set transform-set TS|In the profile: lock the traffic in the way described in TS.|U profilu: zaključaj saobraćaj na način koji je opisan u TS.
@@ -123,7 +123,7 @@ ipsec|crypto map VPN 10 ipsec-isakmp|Makes item 10 in the crypto map called VPN.
 ipsec|set peer 198.51.100.2|In the crypto map: the other side of the VPN is the router 198.51.100.2.|U crypto mapi: druga strana VPN-a je ruter 198.51.100.2.
 ipsec|crypto map VPN|Hangs the crypto map VPN on the port toward the internet.|Okači crypto mapu VPN na port ka internetu.
 sda|show sdwan control connections|Shows the links toward the Manager, Controller and Validator. All must be up.|Pokaže veze ka Manager-u, Controller-u i Validator-u. Sve treba da budu up.
-trouble|debug ip ospf adj|Shows live how neighbors agree. You use it to see why they do not become FULL.|Uživo pokazuje kako se susedi dogovaraju. Koristiš je da vidiš zašto ne postanu FULL.
+trouble|debug ip ospf adj|Shows live how neighbors agree. You use it to see why they do not become FULL.|Uživo pokazuje kako se neighbor-i dogovaraju. Koristiš je da vidiš zašto ne postanu FULL.
 trouble|debug ip ospf hello|Shows live the hello messages. Here you see if the timers or the mask are different.|Uživo pokazuje hello poruke. Ovde vidiš ako se tajmeri ili maska ne slažu.
 trouble|debug ip packet 100|Shows live only the packets that ACL 100 catches. Never without an ACL on a real router.|Uživo pokazuje samo pakete koje hvata ACL 100. Nikad bez ACL-a na pravom ruteru.
 trouble|show debugging|Shows which debugs are switched on now, so that you do not forget one.|Pokaže koji su debug-ovi sada uključeni, da ne zaboraviš neki.
@@ -131,7 +131,7 @@ trouble|logging trap warnings|Sends to the log server only messages of levels 0 
 trouble|service timestamps log datetime msec|Writes the exact date and time next to every message in the log.|Uz svaku poruku u logu upiše tačan datum i vreme.
 trouble|show logging|Shows the diary of the device. With every fault look here first.|Pokaže dnevnik uređaja. Kod svakog kvara prvo pogledaj ovde.
 trouble|show archive log config all|Shows a list: who typed which command and when.|Pokaže spisak: ko je kucao koju komandu.
-trouble|show lldp neighbors detail|Shows the neighbor on the other end of the cable, also from other manufacturers. CDP sees only Cisco.|Pokaže suseda na drugom kraju kabla, i od drugih proizvođača. CDP vidi samo Cisco.
+trouble|show lldp neighbors detail|Shows the neighbor on the other end of the cable, also from other manufacturers. CDP sees only Cisco.|Pokaže neighbor-a na drugom kraju kabla, i od drugih proizvođača. CDP vidi samo Cisco.
 trouble|show processes cpu sorted|Shows which process uses the CPU most, sorted from the biggest.|Pokaže koji proces najviše troši CPU, poređano od najvećeg.
 nflow|snmp-server host 10.0.0.50 version 3 priv nms|Sends SNMP alarms to the server 10.0.0.50, encrypted, as the user nms.|Šalje SNMP alarme na server 10.0.0.50, šifrovano, kao korisnik nms.
 nflow|snmp-server contact noc@acme.rs|Writes down who to call when something is wrong with this device.|Upiše koga da zovu kad nešto nije u redu sa ovim uređajem.
@@ -182,7 +182,7 @@ acl|show zone-pair security|Shows between which zones there is a rule.|Pokaže i
 acl|control-plane|Enters the menu for traffic that goes to the CPU itself. Here you hang CoPP.|Uđe u meni za saobraćaj koji ide na sam CPU. Ovde kačiš CoPP.
 acl|show policy-map control-plane input|Shows how much of what reaches the CPU and how much is dropped.|Pokaže koliko čega stiže na CPU i koliko se baca.
 acl|no ip unreachables|The router no longer answers: destination unreachable. The one who scans the network gets no help.|Ruter više ne odgovara: odredište nedostupno. Ko skenira mrežu ne dobija pomoć.
-acl|no cdp enable|On the port: do not tell the neighbor the model and version of the device.|Na portu: ne govori susedu model i verziju uređaja.
+acl|no cdp enable|On the port: do not tell the neighbor the model and version of the device.|Na portu: ne govori neighbor-u model i verziju uređaja.
 acl|no lldp transmit|On the port: do not send your data through LLDP. With no lldp receive you do not listen either.|Na portu: ne šalji svoje podatke preko LLDP-a. Sa no lldp receive ih ni ne slušaš.
 acl|no mop enabled|Switches off MOP, an old service that nobody needs any more.|Isključi MOP, stari servis koji više nikom ne treba.
 acl|no service pad|Switches off PAD, a service from the time of old X.25 networks.|Isključi PAD, servis iz vremena starih X.25 mreža.

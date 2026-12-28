@@ -13,7 +13,7 @@ unicast~|-|A message to exactly one.|Poruka tačno jednome.
 multicast~|-|A message only to those who signed up for the group.|Poruka samo onima koji su se prijavili za grupu.
 flooding|-|The switch does not know where the address is, so it sends to all ports.|Svič ne zna gde je adresa, pa šalje na sve portove.
 uplink~|-|The cable toward the bigger switch or the provider.|Kabl ka većem sviču ili provajderu.
-native VLAN|-|The one VLAN that passes a trunk without a tag.|Jedini VLAN koji kroz trunk ide bez oznake.
+native VLAN|-|The one VLAN that passes a trunk without a tag.|Jedini VLAN koji kroz trunk ide bez taga.
 SVI|Switched Virtual Interface|A virtual port of the switch in a VLAN, the gateway for that VLAN.|Virtuelni port sviča u VLAN-u, gateway za taj VLAN.
 default gateway/gateway~|-|The router to which you give everything that is not for your own network.|Ruter kome daš sve što nije za tvoju mrežu.
 TTL|Time To Live|How many routers a packet may still pass. At 0 it is thrown away, so it does not circle forever.|Kroz koliko rutera paket još sme. Na 0 se baca, da ne bi kružio zauvek.
@@ -30,35 +30,35 @@ NPU|Network Processing Unit|A chip for networking that can learn new things thro
 UADP|Unified Access Data Plane|The name of the Cisco ASIC in Catalyst 9000 switches.|Ime Cisco ASIC-a u Catalyst 9000 svičevima.
 SDM|Switching Database Manager|The template that divides the fast memory: more for MAC or more for routes.|Šablon koji deli brzu memoriju: više za MAC ili više za rute.
 punted|-|The hardware could not solve the packet and handed it to the CPU.|Hardver nije umeo da reši paket i predao ga je CPU-u.
-control plane|-|The brain: calculates routes and talks to neighbors.|Mozak: računa rute i priča sa susedima.
+control plane|-|The brain: calculates routes and talks to neighbors.|Mozak: računa rute i priča sa neighbor-ima.
 data plane|-|The hands: only pass packets on.|Ruke: samo prosleđuju pakete.
 CRC|Cyclic Redundancy Check|A check number at the end of the frame. If it is wrong, the frame was damaged: cable or duplex.|Kontrolni broj na kraju frejma. Ako ne valja, frejm je oštećen: kabl ili duplex.
 full duplex|-|Both sides talk at the same time, like on the phone.|Obe strane pričaju istovremeno, kao telefonom.
 half duplex|-|One talks, the other waits, like on a walkie-talkie.|Jedan priča, drugi čeka, kao na toki-vokiju.
 OUI|Organizationally Unique Identifier|The first half of the MAC: who made the card.|Prva polovina MAC adrese: ko je napravio karticu.
-TPID|Tag Protocol Identifier|The first 16 bits of the tag: attention, here comes a VLAN tag.|Prvih 16 bita taga: pazi, ovde ide VLAN oznaka.
-PCP|Priority Code Point|3 bits of priority in the VLAN tag, the same as CoS.|3 bita prioriteta u VLAN tagu, isto što i CoS.
+TPID|Tag Protocol Identifier|The first 16 bits of the tag: attention, here comes a VLAN tag.|Prvih 16 bita taga: pazi, ovde ide VLAN tag.
+PCP|Priority Code Point|3 bits of priority in the VLAN tag, the same as CoS.|3 bita priority-ja u VLAN tagu, isto što i CoS.
 DEI|Drop Eligible Indicator|One bit: me you may drop first.|Jedan bit: mene smeš prvog da baciš.
 SLAAC|Stateless Address Autoconfiguration|An IPv6 computer makes its own address, without DHCP.|IPv6 računar sam napravi svoju adresu, bez DHCP-a.
 EUI-64|Extended Unique Identifier|The second half of an IPv6 address made from the MAC.|Druga polovina IPv6 adrese napravljena od MAC adrese.
 ND|Neighbor Discovery|IPv6 instead of ARP.|IPv6 umesto ARP-a.
 DHCP|Dynamic Host Configuration Protocol|The server that gives computers addresses.|Server koji računarima deli adrese.
 DNS|Domain Name System|Turns a name into an IP address. A phone book.|Pretvara ime u IP adresu. Telefonski imenik.
-STP|Spanning Tree Protocol|Closes one link so that there is no loop between switches.|Zatvori jedan link da ne bude petlje među svičevima.
+STP|Spanning Tree Protocol|Closes one link so that there is no loop between switches.|Zatvori jedan link da ne bude loop-a među svičevima.
 RSTP|Rapid STP|The same, but it agrees in a second.|Isto to, ali se dogovori za sekund.
-PVST/PVST+|Per-VLAN Spanning Tree|Cisco: a separate tree for each VLAN.|Cisco: posebno stablo za svaki VLAN.
+PVST/PVST+|Per-VLAN Spanning Tree|Cisco: a separate tree for each VLAN.|Cisco: poseban tree za svaki VLAN.
 BPDU|Bridge Protocol Data Unit|The message with which switches talk about STP.|Poruka kojom svičevi pričaju o STP-u.
 TCN|Topology Change Notification|A message: something changed, forget the old MAC addresses.|Poruka: nešto se promenilo, zaboravite stare MAC adrese.
-root bridge/root|-|The switch from which the whole tree is measured.|Svič od kog se meri celo stablo.
+root bridge/root|-|The switch from which the whole tree is measured.|Svič od kog se meri ceo tree.
 PortFast|-|The port to a computer works at once, without waiting for STP.|Port ka računaru radi odmah, ne čeka STP.
 UDLD|Unidirectional Link Detection|Finds a fiber that works in only one direction.|Nalazi optiku koja radi samo u jednom smeru.
 err-disabled|-|The switch closed the port itself to protect the network.|Svič je sam zatvorio port da zaštiti mrežu.
-MACFLAP|-|The same MAC jumps between two ports. Usually a loop.|Ista MAC skače između dva porta. Obično petlja.
+MACFLAP|-|The same MAC jumps between two ports. Usually a loop.|Ista MAC skače između dva porta. Obično loop.
 PVID|Port VLAN ID|The native VLAN of the port.|Native VLAN na tom portu.
-MST|Multiple Spanning Tree|One tree for a whole group of VLANs.|Jedno stablo za celu grupu VLAN-ova.
-MSTI|MST Instance|One group of VLANs with its own tree.|Jedna grupa VLAN-ova sa svojim stablom.
+MST|Multiple Spanning Tree|One tree for a whole group of VLANs.|Jedan tree za celu grupu VLAN-ova.
+MSTI|MST Instance|One group of VLANs with its own tree.|Jedna grupa VLAN-ova sa svojim tree-om.
 IST|Internal Spanning Tree|Instance 0. It speaks for the region.|Instanca 0. Govori u ime regiona.
-CST|Common Spanning Tree|One tree between regions and old switches.|Jedno stablo između regiona i starih svičeva.
+CST|Common Spanning Tree|One tree between regions and old switches.|Jedan tree između regiona i starih svičeva.
 CIST|Common and Internal Spanning Tree|IST and CST together.|IST i CST zajedno.
 DTP|Dynamic Trunking Protocol|Cisco switches agree by themselves whether the link is a trunk.|Cisco svičevi se sami dogovore da li je link trunk.
 VTP|VLAN Trunking Protocol|Copies the list of VLANs to other switches.|Kopira spisak VLAN-ova na druge svičeve.
@@ -86,14 +86,14 @@ MPLS|Multiprotocol Label Switching|The private network of a provider that connec
 Null0|-|A trash can: what goes there is thrown away.|Korpa za smeće: što tu ode, baca se.
 VLSM|Variable Length Subnet Mask|Networks of different sizes in the same company.|Mreže različitih veličina u istoj firmi.
 EIGRP|Enhanced Interior Gateway Routing Protocol|The Cisco protocol that always keeps a plan B.|Cisco protokol koji uvek ima plan B.
-DUAL|Diffusing Update Algorithm|The calculation in EIGRP that finds a route without a loop.|Računica u EIGRP-u koja nalazi put bez petlje.
+DUAL|Diffusing Update Algorithm|The calculation in EIGRP that finds a route without a loop.|Računica u EIGRP-u koja nalazi put bez loop-a.
 FD|Feasible Distance|My best metric to the network.|Moja najbolja metrika do mreže.
-RD|Reported Distance|How far the network is from the neighbor. (With a VRF: route distinguisher, a prefix that makes an address unique.)|Koliko je mreža daleko od suseda. (Kod VRF-a: route distinguisher, predbroj koji adresu čini jedinstvenom.)
+RD|Reported Distance|How far the network is from the neighbor. (With a VRF: route distinguisher, a prefix that makes an address unique.)|Koliko je mreža daleko od neighbor-a. (Kod VRF-a: route distinguisher, predbroj koji adresu čini jedinstvenom.)
 OSPF|Open Shortest Path First|Every router has the whole map and calculates the route alone.|Svaki ruter ima celu mapu i sam računa put.
 SPF|Shortest Path First|The calculation (Dijkstra) that finds the shortest route on the map.|Računica (Dijkstra) koja na mapi nađe najkraći put.
 LSA|Link State Advertisement|One page of the OSPF map.|Jedan list OSPF mape.
 LSDB|Link State Database|All the pages together: the whole map.|Svi listovi zajedno: cela mapa.
-ABR|Area Border Router|A router on the border of two areas.|Ruter na granici dve oblasti.
+ABR|Area Border Router|A router on the border of two areas.|Ruter na granici dve area.
 ASBR|Autonomous System Boundary Router|The router that brings foreign routes into OSPF.|Ruter koji u OSPF unosi tuđe rute.
 DR|Designated Router|The class president: everybody exchanges the map with him.|Predsednik razreda: svi sa njim razmenjuju mapu.
 BDR|Backup Designated Router|His deputy.|Njegov zamenik.
@@ -101,8 +101,8 @@ DROTHER|-|A router that is neither DR nor BDR.|Ruter koji nije ni DR ni BDR.
 RID|Router ID|The name of the router, written like an IP address.|Ime rutera, napisano kao IP adresa.
 MTU|Maximum Transmission Unit|The biggest packet that fits through the port, usually 1500 bytes.|Najveći paket koji staje kroz port, obično 1500 bajtova.
 NBMA|Non-Broadcast Multi-Access|A network with many routers, but without broadcast (old Frame Relay).|Mreža sa mnogo rutera, ali bez broadcast-a (stari Frame Relay).
-NSSA|Not-So-Stubby Area|A stub area that may still bring in its own external routes.|Stub oblast koja ipak sme da unese svoje spoljne rute.
-stub|-|An area at the end of the road: instead of all routes it gets only a default.|Oblast na kraju puta: umesto svih ruta dobije samo default.
+NSSA|Not-So-Stubby Area|A stub area that may still bring in its own external routes.|Stub area koja ipak sme da unese svoje spoljne rute.
+stub|-|An area at the end of the road: instead of all routes it gets only a default.|Area na kraju puta: umesto svih ruta dobije samo default.
 DBD|Database Description|A list of what is in my map.|Spisak onoga što je u mojoj mapi.
 LSR|Link State Request|Send me this page.|Pošalji mi ovaj list.
 LSU|Link State Update|Here is the page.|Izvoli list.
@@ -114,7 +114,7 @@ eBGP|External BGP|BGP between two companies.|BGP između dve firme.
 iBGP|Internal BGP|BGP between routers of the same company.|BGP između rutera iste firme.
 TCP|Transmission Control Protocol|Delivery with a receipt: what is lost is sent again.|Dostava sa potvrdom: što se izgubi, šalje se ponovo.
 UDP|User Datagram Protocol|Sent without a receipt. Faster, good for voice.|Šalje se bez potvrde. Brže, dobro za glas.
-MED|Multi-Exit Discriminator|A hint to the neighbor through which door to come to me. Lower is better.|Predlog susedu na koja vrata da mi dođe. Manje je bolje.
+MED|Multi-Exit Discriminator|A hint to the neighbor through which door to come to me. Lower is better.|Predlog neighbor-u na koja vrata da mi dođe. Manje je bolje.
 AIGP|Accumulated IGP|A BGP attribute that carries the IGP metric along. Rare.|BGP atribut koji sa sobom nosi IGP metriku. Redak.
 ISP/ISP1/ISP2|Internet Service Provider|The provider, the company that sells you internet.|Provajder, firma koja ti prodaje internet.
 community|-|A label on a BGP route. Somebody further reads it and does what was agreed.|Nalepnica na BGP ruti. Neko dalje je pročita i uradi dogovoreno.
@@ -126,8 +126,8 @@ IGMP|Internet Group Management Protocol|The computer tells the router: I want th
 PIM|Protocol Independent Multicast|Routers build the path for the stream among themselves.|Ruteri među sobom prave put za strim.
 RP|Rendezvous Point|The square where the sender and the viewers meet.|Trg na kom se sretnu pošiljalac i gledaoci.
 RPF|Reverse Path Forwarding|A check: did the stream come from the side where the source is?|Provera: da li je strim stigao sa strane gde je izvor?
-SPT|Shortest Path Tree|The tree straight from the source, (S,G).|Stablo pravo od izvora, (S,G).
-RPT|Rendezvous Point Tree|The shared tree over the RP, (*,G).|Zajedničko stablo preko RP-a, (*,G).
+SPT|Shortest Path Tree|The tree straight from the source, (S,G).|Tree pravo od izvora, (S,G).
+RPT|Rendezvous Point Tree|The shared tree over the RP, (*,G).|Zajednički tree preko RP-a, (*,G).
 SSM|Source-Specific Multicast|I know exactly whom I want to listen to, so I do not need an RP.|Tačno znam koga hoću da slušam, pa mi RP ne treba.
 BSR|Bootstrap Router|The standard way for all routers to learn the RP.|Standardan način da svi ruteri saznaju RP.
 MSDP|Multicast Source Discovery Protocol|A phone between two RPs.|Telefon između dva RP-a.
@@ -145,9 +145,9 @@ MQC|Modular QoS CLI|The three QoS steps: class-map, policy-map, service-policy.|
 IntServ|Integrated Services|Each conversation reserves its place on the whole way.|Svaki razgovor rezerviše mesto na celom putu.
 DiffServ|Differentiated Services|Packets carry a label, and each device looks at it.|Paketi nose oznaku, i svaki uređaj je gleda.
 RSVP|Resource Reservation Protocol|The protocol for that reservation.|Protokol za tu rezervaciju.
-CoS|Class of Service|A priority from 0 to 7 in the VLAN tag.|Prioritet od 0 do 7 u VLAN tagu.
+CoS|Class of Service|A priority from 0 to 7 in the VLAN tag.|Priority od 0 do 7 u VLAN tagu.
 DSCP|Differentiated Services Code Point|A label from 0 to 63 in the IP packet.|Oznaka od 0 do 63 u IP paketu.
-ToS|Type of Service|The byte in the IP header where DSCP is written.|Bajt u IP zaglavlju gde stoji DSCP.
+ToS|Type of Service|The byte in the IP header where DSCP is written.|Bajt u IP header-u gde stoji DSCP.
 ECN|Explicit Congestion Notification|The network says I am full, without dropping a packet.|Mreža kaže puna sam, a paket ne baci.
 EF|Expedited Forwarding|The label for voice, 46.|Oznaka za glas, 46.
 AF|Assured Forwarding|A family of labels: class and the chance of being dropped.|Porodica oznaka: klasa i šansa da bude odbačen.
@@ -237,8 +237,8 @@ VSS|Virtual Switching System|The old way for two switches to act as one.|Stari n
 StackWise|-|Several switches connected into one.|Više svičeva spojenih u jedan.
 SSO|Stateful Switchover|The second brain takes over and already knows everything.|Drugi mozak preuzme i već sve zna.
 NSF|Non-Stop Forwarding|Packets keep flowing while the brains change.|Paketi idu dalje dok se mozgovi menjaju.
-GR|Graceful Restart|Neighbors know and wait patiently.|Susedi znaju i strpljivo čekaju.
-NSR|Non-Stop Routing|Neighbors notice nothing.|Susedi ništa ne primete.
+GR|Graceful Restart|Neighbors know and wait patiently.|Neighbor-i znaju i strpljivo čekaju.
+NSR|Non-Stop Routing|Neighbors notice nothing.|Neighbor-i ništa ne primete.
 SD-Access|Software-Defined Access|A campus run from one place, with rules by user.|Kampus kojim se upravlja sa jednog mesta, sa pravilima po korisniku.
 SD-WAN|Software-Defined WAN|All branches run from one place.|Sve filijale vođene sa jednog mesta.
 fabric|-|A network of devices that act together as one whole.|Mreža uređaja koji zajedno rade kao celina.
@@ -394,7 +394,7 @@ OS|Operating System|Windows, Linux and so on.|Windows, Linux i slično.
 vNIC|Virtual NIC|The network card of a virtual machine.|Mrežna kartica virtuelne mašine.
 EtherType|-|A number in the frame that says what is inside: IP, ARP...|Broj u frejmu koji kaže šta je unutra: IP, ARP...
 UTC|Coordinated Universal Time|World time. Belgrade is 1 hour ahead, in summer 2.|Svetsko vreme. Beograd je 1 sat ispred, leti 2.
-ExStart|-|The OSPF state in which two neighbors agree who starts.|OSPF stanje u kom se dva suseda dogovore ko počinje.
+ExStart|-|The OSPF state in which two neighbors agree who starts.|OSPF stanje u kom se dva neighbor-a dogovore ko počinje.
 IPTV|IP Television|Television over the network.|Televizija preko mreže.
 RO|Read-Only|May only look.|Sme samo da gleda.
 RW|Read-Write|May also change.|Sme i da menja.
@@ -405,7 +405,7 @@ NAT-T|NAT Traversal|IPsec packed into UDP 4500 so that it passes through NAT.|IP
 encaps|-|How many packets I packed and sent into the tunnel.|Koliko sam paketa upakovao i poslao u tunel.
 decaps|-|How many I received and unpacked.|Koliko sam ih primio i raspakovao.
 SVL|StackWise Virtual Link|The cable over which two switches act as one.|Kabl preko kog dva sviča glume jedan.
-MEC|Multichassis EtherChannel|A bundle that ends on two different switches.|Snop koji završava na dva različita sviča.
+MEC|Multichassis EtherChannel|A bundle that ends on two different switches.|Bundle koji završava na dva različita sviča.
 ISSU|In-Service Software Upgrade|New software without stopping the traffic.|Nov softver bez zaustavljanja saobraćaja.
 SWIM|Software Image Management|The part of Catalyst Center that upgrades software on switches.|Deo Catalyst Center-a koji ažurira softver na svičevima.
 RAG|Retrieval-Augmented Generation|AI that first looks into your documents and then answers.|AI koji prvo pogleda u tvoje dokumente, pa odgovori.
@@ -418,7 +418,7 @@ OVA/OVF|Open Virtualization Format|A VM packed into a file.|VM spakovan u fajl.
 DDoS|Distributed Denial of Service|Thousands of computers choke one service at once.|Hiljade računara odjednom uguše jedan servis.
 SFP|Small Form-factor Pluggable|A small module that you push into a switch, and the fiber goes into it.|Mali modul koji gurneš u svič, a u njega ide optika.
 PuTTY|-|A free program for Windows, over it you go into a device.|Besplatan program za Windows, preko njega ulaziš u uređaj.
-payload|-|The useful content of a packet, without the headers.|Koristan sadržaj paketa, bez zaglavlja.
+payload|-|The useful content of a packet, without the headers.|Koristan sadržaj paketa, bez header-a.
 GPO|Group Policy Option|An extra field in VXLAN for the SGT.|Dodatno polje u VXLAN-u za SGT.
 lease~|-|For how long an address is rented.|Na koliko vremena se adresa iznajmljuje.
 giaddr|Gateway IP address|The field in which the relay writes from which network the question came.|Polje u koje relay upiše iz koje mreže je stiglo pitanje.
@@ -434,6 +434,18 @@ SMR|Solicit Map-Request|LISP message: he moved, ask again.|LISP poruka: preselio
 TAC|Technical Assistance Center|Cisco support.|Cisco podrška.
 checksum|-|A fingerprint of a file. If it is the same, the file is whole.|Otisak fajla. Ako je isti, fajl je ceo.
 rommon|ROM Monitor|A small system that starts before IOS.|Mali sistem koji se pokrene pre IOS-a.
+pool~|-|A supply of addresses from which the router gives out one by one.|Zaliha adresa iz koje ruter deli jednu po jednu.
+area|-|A part of an OSPF network. Inside it everyone has the same map.|Deo OSPF mreže. Unutar njega svi imaju istu mapu.
+bundle~|-|Several cables that work as one (EtherChannel).|Više kablova koji rade kao jedan (EtherChannel).
+neighbor~|-|A device at the other end of the link with which I exchange messages.|Uređaj na drugom kraju veze sa kojim razmenjujem poruke. Sused.
+loop~|-|Traffic that goes around in a circle and never arrives.|Saobraćaj koji se vrti u krug i nikad ne stigne. Petlja.
+header~|-|The front part of a message: from whom, to whom.|Prednji deo poruke: od koga i kome. Zaglavlje.
+cost~|-|The price of a road. The lower one wins.|Cena puta. Manja pobeđuje.
+priority~|-|A number that says who has the advantage.|Broj koji kaže ko ima prednost.
+policy|-|A set of rules that is applied to traffic.|Skup pravila koji se primenjuje na saobraćaj.
+tree~|-|Roads that branch from one point, without a circle.|Putevi koji se granaju iz jedne tačke, bez kruga.
+flag~|-|A small mark, on or off.|Mala oznaka: uključena ili isključena.
+handshake|-|The agreement of two sides before they start talking.|Dogovor dve strane pre nego što počnu da pričaju.
 `.trim().split('\n').forEach(r=>{let[k,f,e,s]=r.split('|');const b=k[0]=='*';if(b)k=k.slice(1);const a=k.split('/').filter(x=>x.length>1||/\D/.test(x));
 const w=a.map(x=>x.replace(/~$/,'').replace(/[.+*]/g,'\\$&')+(x.endsWith('~')?'\\p{L}*':'')).join('|');
 WORDS.push({n:a[0].replace('~',''),f:f=='-'?'':f,t:[e,s],b,re:new RegExp('(?<![\\p{L}\\d.])(?:'+w+')(?:s|v\\d)?(?![\\p{L}\\d])','u')})});

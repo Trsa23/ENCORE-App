@@ -41,3 +41,5 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `y.js`: red po red, značenje svakog reda u primerima na karticama
 - `u1.js` do `u3.js`: kako stvarno radi
 - `g1.js`, `g2.js`: još iz poglavlja (dopune posle provere knjige)
+
+Pravilo za srpski: stručni nazivi ostaju na engleskom (pool, area, neighbor, loop, header, cost, priority, policy, tree, bundle, tag), a objašnjenje je na srpskom.

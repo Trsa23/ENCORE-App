@@ -48,7 +48,7 @@ PIC.eem_k={0:()=>flow([['event','red','Lo0 down'],['1.0 enable','gold',''],['2.0
 12|best|ip bgp-community new-format|Show communities as 65001:100, and not as one long number.|Prikaži community kao 65001:100, a ne kao jedan dug broj.
 12|best|show bgp ipv4 unicast community 65001:100|All routes with this label.|Sve rute sa ovom oznakom.
 15|nat|ip nat outside source static 198.51.100.9 10.1.9.9|The opposite direction: your people see an outer device under your address. Needed when two companies have the same range.|Obrnut smer: tvoji ljudi spoljni uređaj vide pod tvojom adresom. Treba kad dve firme imaju isti opseg.
-24|snmp|snmp-server view V iso included|Which part of the MIB tree may be seen.|Koji deo MIB stabla sme da se vidi.
+24|snmp|snmp-server view V iso included|Which part of the MIB tree may be seen.|Koji deo MIB tree-a sme da se vidi.
 24|snmp|logging monitor informational|Which messages come into SSH, with terminal monitor.|Koje poruke stižu u SSH, uz terminal monitor.
 26|lines|service password-encryption|Hides plain passwords with the weak type 7. Better than nothing, it is not protection.|Sakrije čitljive lozinke slabim tipom 7. Bolje išta nego ništa, nije zaštita.
 26|acl|ip access-list standard ADMINS|A named list that looks only at the source.|Imenovan spisak koji gleda samo izvor.

@@ -1,13 +1,13 @@
 // Questions that did not say which table, protocol or command they mean. qf(question, EN, SR, [EN why, SR why])
 const qf=(k,e,s,w)=>{const m=k.match(/^(.*?)(\d)$/),l=L.find(l=>l.id==m[1]),a=l.q[m[2]],b=SR[m[1]].q[m[2]];a[0]=e;b[0]=s;if(w){a[2]=w[0];b[2]=w[1]}};
 qf('mac2','How long does a switch keep a silent device in its MAC address table by default?','Koliko svič podrazumevano pamti u MAC tabeli uređaj koji ćuti?',['300 seconds = 5 minutes. The 4 hours belong to another table: ARP (IP to MAC) on a Cisco router. They are often mixed up.','300 sekundi = 5 minuta. Ta 4 sata pripadaju drugoj tabeli: ARP (IP u MAC) na Cisco ruteru. Često se pomešaju.']);
-qf('stp2','STP counts cost with the short method. Which path is cheaper: one 1 Gbps link, or two 10 Gbps links in a row?','STP računa cenu po starom (short). Šta je jeftinije: jedan link od 1 Gbps, ili dva linka od 10 Gbps zaredom?');
+qf('stp2','STP counts cost with the short method. Which path is cheaper: one 1 Gbps link, or two 10 Gbps links in a row?','STP računa cost po starom (short). Šta je jeftinije: jedan link od 1 Gbps, ili dva linka od 10 Gbps zaredom?');
 qf('dtp0','Both ends of a link between two switches are dynamic auto. What do you get?','Oba kraja veze između dva sviča su dynamic auto. Šta dobijaš?');
 qf('ec2','In show etherchannel summary a port has the letter (s). What does it mean?','U show etherchannel summary pored porta stoji slovo (s). Šta to znači?');
 qf('path2','In show ip route you see [110/20]. What is 20?','U show ip route piše [110/20]. Šta je 20?');
-qf('eigrp0','EIGRP: my FD is 3000, and a neighbor reports RD 2500. What is that neighbor?','EIGRP: moj FD je 3000, a sused javlja RD 2500. Šta je taj sused?');
-qf('ospf0','Two OSPF neighbors are stuck in ExStart. What is the most likely cause?','Dva OSPF suseda su zaglavljena u ExStart. Koji je najverovatniji uzrok?');
-qf('ospf1','Which value does NOT have to be the same on two OSPF neighbors?','Šta NE mora da bude isto kod dva OSPF suseda?');
+qf('eigrp0','EIGRP: my FD is 3000, and a neighbor reports RD 2500. What is that neighbor?','EIGRP: moj FD je 3000, a neighbor javlja RD 2500. Šta je taj neighbor?');
+qf('ospf0','Two OSPF neighbors are stuck in ExStart. What is the most likely cause?','Dva OSPF neighbor-a su zaglavljena u ExStart. Koji je najverovatniji uzrok?');
+qf('ospf1','Which value does NOT have to be the same on two OSPF neighbors?','Šta NE mora da bude isto kod dva OSPF neighbor-a?');
 qf('ospf3','How does OSPF choose the router ID if you do not set it?','Kako OSPF izabere router ID ako ga ti ne zadaš?');
 qf('ospfcfg2','On R1 you typed default-information originate, but the other OSPF routers get no default route. Why?','Na R1 si ukucao default-information originate, ali ostali OSPF ruteri ne dobijaju default rutu. Zašto?');
 qf('ospfnet1','An OSPF router with priority 255 joins a network that already has a DR. What happens?','OSPF ruter sa priority 255 dolazi u mrežu koja već ima DR. Šta se dešava?');
@@ -26,7 +26,7 @@ qf('fhrp0','HSRP: R1 (priority 110) returns after a failure, but stays standby. 
 qf('fhrp3','HSRP: R1 is active with priority 110 and tracking decrement 5, R2 has 100 and preempt. The uplink of R1 fails. What happens?','HSRP: R1 je active, ima priority 110 i tracking decrement 5. R2 ima 100 i preempt. Uplink na R1 padne. Šta se dešava?');
 qf('ipsec0','Which part of IPsec encrypts the data?','Koji deo IPsec-a šifruje podatke?');
 qf('ipsec2','In show crypto ipsec sa the number of encaps grows, and decaps stays at 0. Where is the problem?','U show crypto ipsec sa broj encaps raste, a decaps stoji na 0. Gde je problem?');
-qf('ha1','Your chassis must survive a supervisor switchover without losing OSPF. The neighbor is an old router that does not know Graceful Restart. What do you use?','Tvoj uređaj treba da pređe na drugi supervizor, a da OSPF ne padne. Sused je stari ruter koji ne zna Graceful Restart. Šta koristiš?');
+qf('ha1','Your chassis must survive a supervisor switchover without losing OSPF. The neighbor is an old router that does not know Graceful Restart. What do you use?','Tvoj uređaj treba da pređe na drugi supervizor, a da OSPF ne padne. Neighbor je stari ruter koji ne zna Graceful Restart. Šta koristiš?');
 qf('snmp3','To which port of the server does a device send SNMP traps?','Na koji port servera uređaj šalje SNMP trap poruke?');
 qf('sla1','A static route should disappear when an IP SLA test fails. What connects the two?','Statička ruta treba da nestane kad IP SLA test ne prođe. Šta spaja to dvoje?');
 qf('copp2','You turn on CoPP on a router that is already working in the company. What is the safest first step?','Uključuješ CoPP na ruteru koji već radi u firmi. Koji je najbezbedniji prvi korak?');

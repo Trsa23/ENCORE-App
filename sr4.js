@@ -1,5 +1,5 @@
 sr('tiers',{n:'Dizajn kampusa',c:[
-['Tri sloja, tri posla',t('Sloj|Posao\nAccess|Povezuje korisnike, telefone, kamere. Port security, PoE, označavanje\nDistribution|Spaja access svičeve. Gateway, politike, sumiranje\nCore|Brzo prenosi između blokova. Neka bude jednostavan')],
+['Tri sloja, tri posla',t('Sloj|Posao\nAccess|Povezuje korisnike, telefone, kamere. Port security, PoE, označavanje\nDistribution|Spaja access svičeve. Gateway, policy, sumiranje\nCore|Brzo prenosi između blokova. Neka bude jednostavan')],
 ['Dva sloja ili tri','<b>Two-tier</b> (collapsed core): distribution i core su isti svičevi. Dobro za jednu zgradu. <b>Three-tier</b>: poseban core, kad imaš više zgrada.'],
 ['Gde počinje Layer 3?',t('Dizajn|Dobro|Loše\nLayer 2 access|VLAN može na više svičeva|STP blokira linkove, treba FHRP\nRouted access|Nema STP problema, brzo, ECMP|VLAN ostaje na jednom sviču\nStackWise Virtual ili stack|Dva sviča rade kao jedan. Nema blokiranih linkova ni FHRP-a|Jedan control plane')],
 ['Fabric','<b>SD-Access</b> pravi overlay iznad rutiranog underlay-a. Mreža može biti bilo gde, bez STP-a kroz ceo kampus. Upravlja kontroler.'],
@@ -10,13 +10,13 @@ q:[['Firma ima jednu zgradu i 300 korisnika. Koji dizajn odgovara?',['Two-tier, 
 ['Glavna prednost routed access dizajna?',['Nema STP-a između access i distribution','VLAN može kroz ceo kampus','Ne treba plan adresa'],'Svi uplinkovi su rutirani, pa se svi koriste.']]});
 sr('ha',{n:'Visoka dostupnost',c:[
 ['Sve po dva, ali jednostavno','Rezervni linkovi, svičevi, napajanje i supervisori. Ali po tri ili četiri od svega otežava da shvatiš kvar.'],
-['SSO: drugi mozak','Šasija ima dva supervisora, active i standby. <b>SSO</b> drži standby usklađenim: konfiguracija i Layer 2 stanje. Linkovi ne padaju pri prelasku. Ali <b>susedstva u rutiranju se ne čuvaju</b>.'],
+['SSO: drugi mozak','Šasija ima dva supervisora, active i standby. <b>SSO</b> drži standby usklađenim: konfiguracija i Layer 2 stanje. Linkovi ne padaju pri prelasku. Ali <b>adjacency u rutiranju se ne čuvaju</b>.'],
 ['NSF: nastavi da prosleđuješ','Sa <b>NSF</b> hardver nastavlja da prosleđuje po poslednjoj poznatoj tabeli dok se rutiranje oporavlja.'],
-['GR ili NSR',t('|Graceful Restart|NSR\nIdeja|Susedi sačekaju i pomognu|Standby već ima stanje rutiranja\nSused mora da podržava|Da|Ne\nCena|Mala|Više CPU-a i memorije')],
+['GR ili NSR',t('|Graceful Restart|NSR\nIdeja|Neighbor-i sačekaju i pomognu|Standby već ima stanje rutiranja\nNeighbor mora da podržava|Da|Ne\nCena|Mala|Više CPU-a i memorije')],
 ['FHRP to dopunjuje','SSO štiti jedan uređaj. HSRP ili VRRP štite od gubitka celog uređaja.']],
 w:'Rezerva koju niko nije isprobao je samo nada. U dogovorenom terminu izvuci kabl ili pokreni prelazak, i gledaj šta se dešava.',
-q:[['Šta sam SSO NE čuva?',['Susedstva u rutiranju','Layer 2 stanje','Konfiguraciju'],'Zato dodaješ NSF sa GR ili NSR.'],
-['Sused je stari ruter bez Graceful Restart. Šta koristiš?',['NSR','GR','HSRP'],'NSR-u ne treba pomoć suseda.'],
+q:[['Šta sam SSO NE čuva?',['Adjacency u rutiranju','Layer 2 stanje','Konfiguraciju'],'Zato dodaješ NSF sa GR ili NSR.'],
+['Neighbor je stari ruter bez Graceful Restart. Šta koristiš?',['NSR','GR','HSRP'],'NSR-u ne treba pomoć neighbor-a.'],
 ['Šta radi NSF?',['Prosleđuje pakete dok se rutiranje oporavlja','Bira active ruter','Kopira IOS'],'Non-stop forwarding.']]});
 sr('sda',{n:'SD-Access',c:[
 ['Pravila idu za korisnikom','U klasičnoj mreži pravila zavise od VLAN-a i IP adrese. U <b>SD-Access</b> zavise od toga <b>ko</b> si. Pređeš na drugi sprat i pravila idu sa tobom.'],
@@ -33,12 +33,12 @@ q:[['Koja tehnologija je control plane u SD-Access?',['LISP','VXLAN','OSPF'],'VX
 sr('sdwan',{n:'Catalyst SD-WAN',c:[
 ['Problem','50 filijala, svaki ruter podešen ručno. <b>SD-WAN</b> upravlja svima sa jednog mesta i koristi internet, MPLS i 5G u isto vreme.'],
 ['Ravni i nova imena','Knjiga koristi stara imena, ispit nova.',t('Plane|Novo ime|Staro ime\nManagement|SD-WAN Manager|vManage\nControl|SD-WAN Controller|vSmart\nOrchestration|SD-WAN Validator|vBond\nData|WAN Edge|cEdge, vEdge')],
-['Ko šta radi','<b>Manager</b>: web interfejs, šabloni, API. <b>Controller</b>: šalje rute i politike preko <b>OMP</b>. <b>Validator</b>: prvi kontakt, proverava uređaje i pomaže oko NAT-a. <b>WAN Edge</b>: nosi saobraćaj kroz IPsec.'],
+['Ko šta radi','<b>Manager</b>: web interfejs, šabloni, API. <b>Controller</b>: šalje rute i policy preko <b>OMP</b>. <b>Validator</b>: prvi kontakt, proverava uređaje i pomaže oko NAT-a. <b>WAN Edge</b>: nosi saobraćaj kroz IPsec.'],
 ['Reči koje ti trebaju',t('Izraz|Značenje\nOMP|Protokol između kontrolera i edge rutera\nTLOC|Jedan izlaz jednog rutera: system IP, color, encapsulation\nBFD|Meri gubitak, kašnjenje i jitter u svakom tunelu\nVPN 0|Transport, ka WAN-u\nVPN 512|Upravljanje')],
 ['Application-aware routing','Kažeš: glasu treba gubitak ispod 1% i kašnjenje ispod 150 ms. BFD stalno meri tunele. Ako MPLS postane loš, glas prelazi na drugi link.'],
-['Prednosti i ograničenja','<b>Dobro</b>: jeftiniji linkovi, jedna politika, brze nove filijale, pregled. <b>Ograničenja</b>: licence, zavisnost od kontrolera, nova znanja za tim i internet linkovi bez garantovanog kvaliteta.']],
+['Prednosti i ograničenja','<b>Dobro</b>: jeftiniji linkovi, jedna policy, brze nove filijale, pregled. <b>Ograničenja</b>: licence, zavisnost od kontrolera, nova znanja za tim i internet linkovi bez garantovanog kvaliteta.']],
 w:'Ako se kontroleri izgube, filijale neko vreme nastavljaju po poslednjim poznatim podacima (OMP graceful restart, podrazumevano 12 sati). Zato crvena ikonica u Manageru ne znači uvek da korisnici ne rade.',
-q:[['Ko šalje rute i politike edge ruterima?',['Controller (vSmart)','Validator (vBond)','Manager (vManage)'],'Koristi OMP.'],
+q:[['Ko šalje rute i policy edge ruterima?',['Controller (vSmart)','Validator (vBond)','Manager (vManage)'],'Koristi OMP.'],
 ['Kome se novi ruter prvo javlja?',['Validator (vBond)','Controller (vSmart)','Drugi WAN Edge'],'Proveri uređaj i kaže mu gde su ostali.'],
 ['Šta meri gubitak i kašnjenje u tunelima?',['BFD','OMP','SNMP'],'Application-aware routing koristi te rezultate.'],
 ['Čemu služi VPN 0?',['Transport ka WAN-u','Gosti','Samo upravljanje'],'Upravljanje je VPN 512.']]});
@@ -49,10 +49,10 @@ sr('trouble',{n:'ping, traceroute, debug',c:[
 ['Traceroute','Šalje pakete sa TTL 1, 2, 3 i tako dalje. Svaki ruter kod kog TTL istekne se javi. <code>* * *</code> ne znači uvek kvar, neki ruteri prosto ne odgovaraju.'],
 ['Debug, pažljivo','Debug pokazuje događaje uživo i može da preoptereti CPU. Ograniči ga i znaj kako da ga zaustaviš. Preko SSH-a ti treba <code>terminal monitor</code> da bi ga video.']],
 w:'Pre svakog debug-a u produkciji: <code>show processes cpu sorted</code>. Ako je CPU već visok, ne kreći. Unapred ukucaj <code>undebug all</code>, da bude na jednu strelicu od tebe.',
-q:[['Ping pokazuje .!!!! ka uređaju u istoj mreži. Da li nešto nije u redu?',['Verovatno ne, ARP je uzeo prvi','Da, gubitak od 20%','Da, petlja u rutiranju'],'Ponovi, i treba da vidiš pet !'],
+q:[['Ping pokazuje .!!!! ka uređaju u istoj mreži. Da li nešto nije u redu?',['Verovatno ne, ARP je uzeo prvi','Da, gubitak od 20%','Da, loop u rutiranju'],'Ponovi, i treba da vidiš pet !'],
 ['Mali ping prolazi, veliki sa df-bit ne. Na šta sumnjaš?',['MTU','DNS','STP'],'Tipično za GRE i IPsec tunele.'],
 ['Kako traceroute nalazi svaki ruter?',['Povećava TTL korak po korak','Čita tabelu rutiranja svakog rutera','Koristi SNMP'],'Svaki ruter odgovori kad TTL istekne.']],
-k:['Bezbedno testiraj i debaguj na R1','Pinguj 10.2.0.1 sa Loopback0','Pinguj 10.2.0.1 sa 1500 bajtova, bez deljenja','Prati put do 10.2.0.1','Ograniči debug na Gi0/0','Debug za OSPF susedstva','Zaustavi sve debug-ove']});
+k:['Bezbedno testiraj i debaguj na R1','Pinguj 10.2.0.1 sa Loopback0','Pinguj 10.2.0.1 sa 1500 bajtova, bez deljenja','Prati put do 10.2.0.1','Ograniči debug na Gi0/0','Debug za OSPF adjacency','Zaustavi sve debug-ove']});
 sr('snmp',{n:'SNMP i syslog',c:[
 ['SNMP: pitaj ili budi obavešten','Server <b>pita</b> uređaj (UDP 161), ili uređaj <b>javi</b> događaj (UDP 162). Spisak onoga što možeš da pitaš je <b>MIB</b>, a svaka stavka ima <b>OID</b>.'],
 ['Trap ili inform','<b>Trap</b>: pošalje se jednom, bez potvrde. <b>Inform</b>: server potvrđuje, inače se šalje ponovo.'],
@@ -167,16 +167,16 @@ q:[['Lista metoda je group tacacs+ local. Server odgovori: pogrešna lozinka. Š
 ['Šta šifruje RADIUS?',['Samo lozinku','Celu poruku','Ništa'],'TACACS+ šifruje celo telo.']],
 k:['Prijava preko TACACS+, lokalno kao rezerva','Uključi AAA','Napravi TACACS+ server ISE','Njegova adresa je 10.0.0.70','Ključ je S3cret','Podrazumevana prijava: prvo TACACS+, pa lokalno','Podrazumevana exec autorizacija na isti način']});
 sr('copp',{n:'CoPP',c:[
-['Zaštiti mozak','Saobraćaj korisnika ide kroz hardver. Saobraćaj <b>ka</b> samom ruteru (SSH, OSPF, BGP, ping) ide na CPU. Zatrpaš CPU i susedi padaju. <b>CoPP</b> ograničava šta stiže do njega.'],
+['Zaštiti mozak','Saobraćaj korisnika ide kroz hardver. Saobraćaj <b>ka</b> samom ruteru (SSH, OSPF, BGP, ping) ide na CPU. Zatrpaš CPU i neighbor-i padaju. <b>CoPP</b> ograničava šta stiže do njega.'],
 ['To je običan QoS','Ista tri koraka: class map, policy map, service policy. Ali se primenjuje na <b>control plane</b>, ne na interfejs.'],
-['permit ne znači dozvoli','U ovom ACL-u <b>permit</b> znači: pripada klasi. <b>deny</b> znači: nije u ovoj klasi. Šta se odbacuje odlučuje politika.'],
+['permit ne znači dozvoli','U ovom ACL-u <b>permit</b> znači: pripada klasi. <b>deny</b> znači: nije u ovoj klasi. Šta se odbacuje odlučuje policy.'],
 ['Kreni blago','Prvo stavi <code>exceed-action transmit</code> i samo gledaj brojače. Kad znaš normalne vrednosti, prebaci na drop. Ako nagađaš, možeš sam sebi da odsečeš OSPF.'],
 ['Provera','@<p>Gledaj conformed i exceeded u svakoj klasi.</p>']],
 w:'Još brze zaštite: <code>no ip http server</code>, ugasi CDP ka provajderima i <code>no service pad</code>.',
-q:[['Gde se primenjuje CoPP politika?',['Pod control-plane','Na svaki interfejs','Na vty linije'],'service-policy input pod control-plane.'],
+q:[['Gde se primenjuje CoPP policy?',['Pod control-plane','Na svaki interfejs','Na vty linije'],'service-policy input pod control-plane.'],
 ['CoPP ACL ima deny tcp any any eq 22. Šta to radi?',['Ostavlja SSH van ove klase','Blokira SSH','Ograničava SSH na nulu'],'ACL ovde samo razvrstava saobraćaj.'],
 ['Najbezbedniji prvi korak u produkciji?',['Exceed action transmit, pa gledaj','Odbaci sve nepoznato','Ograniči OSPF na 8 kbps'],'Prvo izmeri, pa ograniči.']],
-k:['Ograniči ping ka CPU-u rutera','Extended ACL COPP-ICMP','Izaberi sav ICMP','Class map ICMP, svi uslovi','Veži imenovani ACL','Policy map COPP','Dodaj klasu ICMP','Police 32000, conform transmit, exceed drop','Otvori control plane','Primeni politiku na dolazni saobraćaj','Proveri brojače']});
+k:['Ograniči ping ka CPU-u rutera','Extended ACL COPP-ICMP','Izaberi sav ICMP','Class map ICMP, svi uslovi','Veži imenovani ACL','Policy map COPP','Dodaj klasu ICMP','Police 32000, conform transmit, exceed drop','Otvori control plane','Primeni policy na dolazni saobraćaj','Proveri brojače']});
 sr('virt',{n:'VM i virtuelni svičevi',c:[
 ['Mnogo servera u jednoj kutiji','<b>Hypervisor</b> deli jedan fizički server na više <b>virtuelnih mašina</b>. Svaka VM ima svoj operativni sistem i misli da je sama.'],
 ['Type 1 ili type 2',t('|Type 1|Type 2\nRadi na|Direktno na hardveru|Običnom operativnom sistemu\nBrzina|Bolja|Manja\nUpotreba|Data centri|Tvoj laptop, lab\nPrimer|ESXi, Hyper-V, KVM|VirtualBox, VMware Workstation')],
@@ -196,7 +196,7 @@ sr('rest',{n:'REST API',c:[
 ['Čuvaj API','Samo HTTPS. Tokeni koji ističu. Što manja prava. Ograničen broj zahteva. Nikad lozinke u skripti. Proveri svaki ulaz.']],
 w:'Kreni samo sa GET. Ne možeš ništa da pokvariš, a skripta koja izlista sve uređaje i verzije već ti štedi sate.',
 q:[['Zahtev vraća 401. Šta proveravaš?',['Token ili prijavu','Putanju u URL-u','Da li server radi'],'403 bi značilo: prijavljen, ali bez prava.'],
-['Koje zaglavlje nosi token za Catalyst Center?',['X-Auth-Token','X-XSRF-TOKEN','JSESSIONID'],'Druga dva pripadaju SD-WAN Manageru.'],
+['Koji header nosi token za Catalyst Center?',['X-Auth-Token','X-XSRF-TOKEN','JSESSIONID'],'Druga dva pripadaju SD-WAN Manageru.'],
 ['Koja metoda menja samo deo objekta?',['PATCH','PUT','GET'],'PUT menja ceo objekat.'],
 ['Napravio si objekat. Koji kod očekuješ?',['201','204','404'],'201 Created.']]});
 sr('json',{n:'JSON',c:[
@@ -225,7 +225,7 @@ k:['Uključi NETCONF i RESTCONF','Uključi NETCONF','Uključi HTTPS server','Kor
 sr('python',{n:'Čitanje Pythona',c:[
 ['Moraš da ga čitaš, ne da ga pišeš','Ispit pokaže kratku skriptu i pita šta radi. Kreni od promenljivih i tipova.'],
 ['Uzmi vrednost','@'],
-['Petlje i uslovi','<b>Uvlačenje</b> (razmaci na početku) pokazuje šta ide zajedno. <code>=</code> upisuje, <code>==</code> poredi.','@<p>Ispiše 10, found, 30.</p>'],
+['Loop i uslovi','<b>Uvlačenje</b> (razmaci na početku) pokazuje šta ide zajedno. <code>=</code> upisuje, <code>==</code> poredi.','@<p>Ispiše 10, found, 30.</p>'],
 ['Funkcije','<code>return</code> vraća rezultat.'],
 ['Prava skripta','Prijavi se, uzmi token, izlistaj uređaje.'],
 ['Hvatanje grešaka','@']],
@@ -233,7 +233,7 @@ w:'Tvoja prva korisna skripta: pročitaj spisak IP adresa, prijavi se biblioteko
 q:[['x = [5, 6, 7]. Šta ispisuje print(x[1])?',['6','5','7'],'Brojanje kreće od 0.'],
 ['Šta radi r.json()?',['Pretvara JSON odgovor u Python podatke','Šalje JSON serveru','Snima odgovor u fajl'],'Posle toga možeš r.json()["Token"].'],
 ['for i in range(3): print(i). Šta se ispisuje?',['0, 1, 2','1, 2, 3','0, 1, 2, 3'],'range(3) kreće od 0 i staje pre 3.'],
-['Šta pokazuje da red pripada petlji?',['Uvlačenje','Vitičaste zagrade','Tačka i zarez'],'Python koristi razmake na početku reda.']]});
+['Šta pokazuje da red pripada loop-u?',['Uvlačenje','Vitičaste zagrade','Tačka i zarez'],'Python koristi razmake na početku reda.']]});
 sr('eem',{n:'EEM applet',c:[
 ['Ruter sam reaguje','<b>EEM</b> radi na samom uređaju: kad se desi <b>ovo</b>, uradi <b>ono</b>. Ne treba server.'],
 ['Događaj i akcije',t('Event|Kreće kad\nsyslog|Se pojavi poruka u logu\ncli|Neko ukuca komandu\ntimer|Dođe vreme ili prođe interval\nnone|Ga pokreneš ručno')],
@@ -241,7 +241,7 @@ sr('eem',{n:'EEM applet',c:[
 ['Redosled akcija','Oznake se ređaju kao <b>tekst</b>, ne kao brojevi. Zato 10 ide pre 2. Koristi 1.0, 2.0 ili 010, 020.'],
 ['cli event: sync',t('Podešavanje|Značenje\nsync yes|Prvo ide applet. Komanda se izvrši samo ako je _exit_status 1\nsync no skip no|Komanda se izvrši, applet radi uporedo\nsync no skip yes|Komanda se ne izvrši')],
 ['Ručni test','@']],
-w:'Odlično za kvarove u 3 ujutru: kad CPU skoči ili sused padne, neka EEM snimi nekoliko show ispisa na flash. Ujutru imaš dokaze.',
+w:'Odlično za kvarove u 3 ujutru: kad CPU skoči ili neighbor padne, neka EEM snimi nekoliko show ispisa na flash. Ujutru imaš dokaze.',
 q:[['Zašto je prva akcija često "enable"?',['Applet kreće bez privilegija','To uključuje EEM','To čuva konfiguraciju'],'Bez nje configure terminal ne prolazi.'],
 ['Akcije su označene 1, 2 i 10. Kojim redom idu?',['1, 10, 2','1, 2, 10','10, 2, 1'],'Ređaju se kao tekst.'],
 ['Koji event ti dozvoljava da applet pokreneš ručno?',['event none','event timer','event manual'],'Onda koristiš event manager run IME.']],

@@ -9,17 +9,17 @@ q:[['Koja IGMP verzija treba za SSM?',['IGMPv3','IGMPv2','IGMPv1'],'Samo v3 dozv
 ['Šta radi IGMP snooping?',['Šalje prenos samo na portove koji su tražili','Šifruje multicast','Bira RP'],'To je Layer 2 funkcija sviča.'],
 ['Koji opseg je za privatnu upotrebu u firmi?',['239.0.0.0/8','224.0.0.0/24','232.0.0.0/8'],'Zove se administratively scoped.']]});
 sr('pim',{n:'PIM i RPF',c:[
-['PIM gradi stablo','IGMP radi između uređaja i njegovog rutera. <b>PIM</b> radi između rutera i pravi put za prenos. Koristi običnu tabelu rutiranja, bez obzira koji protokol ju je popunio.'],
-['Dve vrste stabla',t('Stablo|Piše se|Ide preko\nSource tree (SPT)|(S,G)|Najkraćeg puta od izvora\nShared tree (RPT)|(*,G)|RP-a')],
+['PIM gradi tree','IGMP radi između uređaja i njegovog rutera. <b>PIM</b> radi između rutera i pravi put za prenos. Koristi običnu tabelu rutiranja, bez obzira koji protokol ju je popunio.'],
+['Dve vrste tree-a',t('Tree|Piše se|Ide preko\nSource tree (SPT)|(S,G)|Najkraćeg puta od izvora\nShared tree (RPT)|(*,G)|RP-a')],
 ['Dense ili sparse','<b>Dense</b> prvo šalje svuda, pa seče grane koje neće. <b>Sparse</b> šalje samo tamo gde je neko tražio. Koristiš sparse.'],
 ['Sparse mode, korak po korak','<b>1.</b> Uređaj šalje IGMP. <b>2.</b> Njegov ruter šalje PIM join ka RP-u: (*,G). <b>3.</b> Ruter kod izvora se prijavi RP-u. <b>4.</b> Prenos ide preko RP-a. <b>5.</b> Poslednji ruter prelazi na kraći put, (S,G). To je <b>SPT switchover</b>.'],
-['RPF provera: bez petlji','Ruter prihvata multicast samo ako stigne na interfejs preko kog bi on sam išao <b>do izvora</b>. Inače odbacuje paket.'],
-['Dve varijante','<b>Bidir PIM</b>: samo zajedničko stablo, saobraćaj u oba smera. Dobro kad mnogi šalju. <b>SSM</b>: samo stabla od izvora, bez RP-a. Dobro kad je izvor poznat.']],
+['RPF provera: bez loop-a','Ruter prihvata multicast samo ako stigne na interfejs preko kog bi on sam išao <b>do izvora</b>. Inače odbacuje paket.'],
+['Dve varijante','<b>Bidir PIM</b>: samo zajednički tree, saobraćaj u oba smera. Dobro kad mnogi šalju. <b>SSM</b>: samo tree-ovi od izvora, bez RP-a. Dobro kad je izvor poznat.']],
 w:'Multicast radi u jednoj zgradi, a u drugoj ne? Često unicast ruta nazad ka izvoru ide drugim interfejsom, pa RPF odbacuje prenos. <code>show ip rpf</code> pokazuje očekivani interfejs.',
 q:[['Šta poredi RPF provera?',['Interfejs dolaska sa putem nazad do izvora','TTL sa brojem skokova','Grupu sa RP-om'],'Pogrešan interfejs znači odbacivanje.'],
-['Šta znači (*,G)?',['Zajedničko stablo preko RP-a','Stablo od izvora','Dense mode flood'],'Zvezdica znači bilo koji izvor.'],
+['Šta znači (*,G)?',['Zajednički tree preko RP-a','Tree od izvora','Dense mode flood'],'Zvezdica znači bilo koji izvor.'],
 ['Koja varijanta nema RP?',['SSM','Bidir PIM','PIM sparse mode sa BSR'],'U SSM-u primalac već zna izvor.']],
-k:['Uključi multicast na R1','Uključi multicast rutiranje','Otvori Gi0/0','Uključi PIM sparse mode','Prikaži PIM susede','Prikaži multicast tabelu rutiranja']});
+k:['Uključi multicast na R1','Uključi multicast rutiranje','Otvori Gi0/0','Uključi PIM sparse mode','Prikaži PIM neighbor-e','Prikaži multicast tabelu rutiranja']});
 sr('rp',{n:'Rendezvous point',c:[
 ['Mesto susreta','U sparse mode oni koji šalju i oni koji primaju ne znaju jedni za druge. Oboje nalaze <b>RP</b>. Zato svaki ruter mora da zna njegovu adresu.'],
 ['Tri načina da to saznaju',t('Način|Napomena\nStatic|Upišeš na svaki ruter. Jednostavno\nAuto-RP|Cisco. Koristi 224.0.1.39 i 224.0.1.40\nBSR|Standard. Deo PIMv2')],
@@ -36,11 +36,11 @@ sr('msdp',{n:'MSDP',c:[
 ['Šta onda','Drugi RP ima primaoca za tu grupu, pa se prijavi pravo ka izvoru. MSDP nosi samo informaciju. Sam prenos ne ide kroz MSDP.'],
 ['Anycast RP','Unutar jedne firme dva rutera mogu da dele <b>istu</b> RP adresu. Svako koristi najbliži. MSDP ih drži usklađene. Ako jedan padne, rutiranje vodi do drugog.'],
 ['SSM-u ne treba','U SSM-u primalac već zna izvor. Nema RP-a, pa nema ni MSDP-a.']],
-w:'MSDP ćeš najčešće sresti kao Anycast RP u kampusu. Susede povezuj preko jedinstvenog loopback-a svakog rutera, ne preko zajedničke RP adrese.',
+w:'MSDP ćeš najčešće sresti kao Anycast RP u kampusu. Neighbor-e povezuj preko jedinstvenog loopback-a svakog rutera, ne preko zajedničke RP adrese.',
 q:[['Ko razmenjuje MSDP poruke?',['RP-ovi','Krajnji uređaji','Svi Layer 2 svičevi'],'Javljaju jedni drugima aktivne izvore.'],
 ['Šta je u SA poruci?',['Izvor, grupa i adresa RP-a','Spisak primalaca','MAC address table'],'Source-Active: ovaj izvor šalje ovoj grupi.'],
 ['Zašto SSM-u ne treba MSDP?',['Primalac već zna izvor','SSM koristi broadcast','SSM radi samo na jednom sviču'],'Nema šta da se otkriva.']],
-k:['Poveži se sa drugim RP-om','Sused 10.0.0.2, izvor je Loopback0','Proveri u kratkom obliku']});
+k:['Poveži se sa drugim RP-om','Neighbor 10.0.0.2, izvor je Loopback0','Proveri u kratkom obliku']});
 sr('qos',{n:'QoS: zašto i kako',c:[
 ['Četiri neprijatelja',t('Problem|Značenje\nBandwidth|Nema dovoljno mesta\nLatency|Dugo putuje\nJitter|Kašnjenje se stalno menja\nLoss|Paketi se gube')],
 ['Šta treba glasu','Uobičajen cilj za glas: kašnjenje u jednom smeru do 150 ms, jitter do 30 ms, gubitak do 1%. Kopiranju fajla je svejedno, glasu nije.'],
@@ -50,11 +50,11 @@ sr('qos',{n:'QoS: zašto i kako',c:[
 w:'QoS ne pravi bandwidth. Samo odlučuje ko trpi kad je link pun. Na linku koji nikad nije pun, redovi čekanja ne menjaju skoro ništa.',
 q:[['Koji model koristi RSVP rezervacije?',['IntServ','DiffServ','Best effort'],'Pamti svaki tok posebno, pa ne može da raste.'],
 ['Šta je podrazumevano u class map?',['match-all','match-any','class-default'],'Kod match-all svaki uslov mora biti ispunjen.'],
-['Koja komanda stavlja politiku na interfejs?',['service-policy','policy-map','class-map'],'Dodaj smer: input ili output.']],
-k:['Daj prednost glasu na Gi0/0','Klasa VOICE, dovoljan je jedan uslov','Obuhvati DSCP EF','Napravi politiku WAN','Dodaj klasu VOICE','Prioritetni red sa 10 procenata','Otvori Gi0/0','Primeni politiku na odlazni saobraćaj','Vidi brojače na Gi0/0']});
+['Koja komanda stavlja policy na interfejs?',['service-policy','policy-map','class-map'],'Dodaj smer: input ili output.']],
+k:['Daj prednost glasu na Gi0/0','Klasa VOICE, dovoljan je jedan uslov','Obuhvati DSCP EF','Napravi policy WAN','Dodaj klasu VOICE','Priority red sa 10 procenata','Otvori Gi0/0','Primeni policy na odlazni saobraćaj','Vidi brojače na Gi0/0']});
 sr('mark',{n:'QoS: označavanje',c:[
 ['Razvrstaj jednom, obeleži, pa veruj','Pažljivo pogledaj paket jednom, blizu izvora, i upiši oznaku. Ostali uređaji samo čitaju oznaku.'],
-['Gde stoji oznaka',t('Layer|Polje|Veličina\n2|CoS (PCP) u 802.1Q tagu|3 bita, 0-7\n3|DSCP u IP zaglavlju|6 bita, 0-63')+'<p>CoS postoji samo na frejmovima sa tagom. DSCP preživi ceo put.</p>'],
+['Gde stoji oznaka',t('Layer|Polje|Veličina\n2|CoS (PCP) u 802.1Q tagu|3 bita, 0-7\n3|DSCP u IP header-u|6 bita, 0-63')+'<p>CoS postoji samo na frejmovima sa tagom. DSCP preživi ceo put.</p>'],
 ['Imena koja moraš da znaš',t('Ime|DSCP|Za\nEF|46|Glas\nAF41|34|Video pozive\nCS3|24|Signalizaciju poziva\nCS1|8|Scavenger, najmanje važno\nDF|0|Sve ostalo')],
 ['Čitanje AF vrednosti','<b>AFxy</b>: x je klasa, y je verovatnoća odbacivanja. Veći y se odbacuje <b>ranije</b>. DSCP = 8x + 2y. Znači AF31 = 24 + 2 = <b>26</b>.'],
 ['Trust boundary','Mesto od kog veruješ oznakama. Obično access svič ili IP telefon. PC može svoju igricu da obeleži kao EF, zato PC-ju ne veruj.']],
@@ -62,7 +62,7 @@ w:'Internet provajderi tvoje oznake obično ignorišu ili brišu. QoS pomaže na
 q:[['Koja DSCP vrednost je EF?',['46','34','26'],'EF je za glas.'],
 ['Koliki je DSCP za AF21?',['18','21','16'],'8 x 2 + 2 x 1 = 18.'],
 ['AF11 i AF13 su u istom punom redu. Šta se prvo odbacuje?',['AF13','AF11','Oba u isto vreme'],'Druga cifra je verovatnoća odbacivanja.'],
-['Zašto CoS ne stiže na drugi kraj mreže?',['Živi u 802.1Q tagu, a rutiranje ga skida','Šifrovan je','Ima samo 6 bita'],'DSCP je u IP zaglavlju i preživi.']]});
+['Zašto CoS ne stiže na drugi kraj mreže?',['Živi u 802.1Q tagu, a rutiranje ga skida','Šifrovan je','Ima samo 6 bita'],'DSCP je u IP header-u i preživi.']]});
 sr('police',{n:'QoS: police i shape',c:[
 ['Previše saobraćaja: seci ili sačekaj?',t('|Policing|Shaping\nPreko granice|Odbacuje ili menja oznaku|Čuva u baferu, šalje kasnije\nDodaje kašnjenje|Ne|Da\nSmer|Ulaz i izlaz|Samo izlaz\nTCP|Više ponovnih slanja|Mirnije')],
 ['Gde se koriste','Platio si 100 Mbps na portu od 1 Gbps. Provajder radi <b>policing</b>. Zato ti radiš <b>shaping</b> na 100 Mbps, pa ti odlučuješ šta čeka, a ne provajder.'],
@@ -73,16 +73,16 @@ w:'„Plaćamo 100, a dobijamo 60." Čest uzrok: šalješ na 1 Gbps, provajder o
 q:[['Šta čuva višak paketa u baferu?',['Shaping','Policing','Označavanje'],'Zato i dodaje kašnjenje.'],
 ['U kom smeru može shaping?',['Samo izlaz','Samo ulaz','Oba'],'Možeš da odložiš samo ono što ti šalješ.'],
 ['Šta je CIR?',['Dogovorena prosečna brzina','Veličina kante','Najveći nalet u bajtovima'],'Committed information rate.']],
-k:['Ograniči odlazni saobraćaj na Gi0/0 na 100 Mbps, shaping','Napravi politiku SHAPE','Koristi podrazumevanu klasu','Prosečna brzina 100000000 bita u sekundi','Otvori Gi0/0','Primeni na odlazni saobraćaj','Proveri brojače']});
+k:['Ograniči odlazni saobraćaj na Gi0/0 na 100 Mbps, shaping','Napravi policy SHAPE','Koristi podrazumevanu klasu','Prosečna brzina 100000000 bita u sekundi','Otvori Gi0/0','Primeni na odlazni saobraćaj','Proveri brojače']});
 sr('queue',{n:'QoS: redovi čekanja',c:[
 ['Redovi rade tek kad je link pun','Paketi čekaju u softverskim redovima. Scheduler odlučuje ko je sledeći.'],
 ['Dva tipa reda koja ti trebaju',t('Red|Komanda|Daje\nCBWFQ|bandwidth|Najmanje toliko kad je link pun\nLLQ|priority|Ide prvi, malo kašnjenje, za glas')],
-['Zašto prioritet ima granicu','Red koji uvek ide prvi mogao bi da uguši ostale. Zato je LLQ pri zagušenju <b>ograničen</b> na svoju vrednost. Čest savet: do oko 33% linka.'],
+['Zašto priority ima granicu','Red koji uvek ide prvi mogao bi da uguši ostale. Zato je LLQ pri zagušenju <b>ograničen</b> na svoju vrednost. Čest savet: do oko 33% linka.'],
 ['Ne čekaj da se red napuni','Pun red odbacuje sve (<b>tail drop</b>). Mnogo TCP tokova uspori zajedno, pa zajedno ubrza: <b>TCP global synchronization</b>. <b>WRED</b> ranije i nasumično odbaci po koji paket. Pomaže TCP-u, zato ga ne koristi za glas.'],
 ['Čitanje konfiguracije','Kad je link pun, glas dobija do 10%, i to prvi. DATA dobija najmanje 40%. Ostali pravedno dele ostatak.']],
 w:'U <code>show policy-map interface</code> gledaj drops u klasi za glas. Ako ih ima, imaš više poziva nego što si planirao.',
 q:[['Koja komanda pravi red sa malim kašnjenjem?',['priority','bandwidth','fair-queue'],'bandwidth daje garanciju, ali ne i prvo mesto.'],
-['Šta sprečava WRED?',['TCP global synchronization','Jitter kod glasa','Petlje u rutiranju'],'Odbacuje po koji paket pre nego što se red napuni.'],
+['Šta sprečava WRED?',['TCP global synchronization','Jitter kod glasa','Loop u rutiranju'],'Odbacuje po koji paket pre nego što se red napuni.'],
 ['bandwidth percent 40, a link je skoro prazan. Koliko klasa može da koristi?',['Više od 40%','Tačno 40%','Manje od 40%'],'To je najmanja garancija, nije ograničenje.']]});
 sr('ntp',{n:'NTP i PTP',c:[
 ['Zašto je vreme važno','Logovi sa deset uređaja imaju smisla samo ako svi imaju isti sat. I sertifikati ne rade kad je sat pogrešan.'],
@@ -105,7 +105,7 @@ w:'Neka HSRP active ruter i STP root za neki VLAN budu <b>isti</b> svič. Inače
 q:[['R1 (priority 110) se vrati posle kvara, ali ostaje standby. Šta fali na R1?',['standby preempt','veći priority','VRRP'],'Preempt je u HSRP-u podrazumevano isključen.'],
 ['Koju IP adresu PC koristi kao gateway?',['Virtuelnu IP','IP od R1','IP standby rutera'],'Zato se na PC-ju ništa ne menja kad ruter padne.'],
 ['Šta je tačno za VRRP?',['Preempt je podrazumevano uključen','Samo za Cisco','Uloge su active i standby'],'To je standard, sa ulogama master i backup.'],
-['Priority 110, decrement 5, sused ima 100. Uplink padne. Šta se dešava?',['R1 ostaje active sa 105','R2 preuzima','Oba postaju standby'],'Decrement mora da spusti R1 ispod 100.']],
+['Priority 110, decrement 5, neighbor ima 100. Uplink padne. Šta se dešava?',['R1 ostaje active sa 105','R2 preuzima','Oba postaju standby'],'Decrement mora da spusti R1 ispod 100.']],
 k:['Neka R1 bude active HSRP ruter za VLAN 10','Otvori interfejs VLAN 10','Koristi HSRP verziju 2','Grupa 10, virtuelna IP 10.1.10.1','Priority 110','Vrati ulogu posle povratka','Proveri u kratkom obliku']});
 sr('nat',{n:'NAT i PAT',c:[
 ['Unutra privatno, spolja javno','10.0.0.0/8, 172.16.0.0/12 i 192.168.0.0/16 ne rade na internetu. Ruter ih menja javnom adresom: <b>NAT</b>.'],
@@ -121,7 +121,7 @@ q:[['200 korisnika deli jednu javnu IP. Šta se koristi?',['PAT (overload)','Sta
 k:['PAT za 10.1.1.0/24 kroz Gi0/0','Napravi standard ACL LAN','Obuhvati 10.1.1.0/24','Otvori Gi0/0','Ova strana je internet','Otvori Gi0/1','Ova strana je LAN','Prevedi ACL LAN u IP od Gi0/0, mnogi u jednu','Prikaži aktivne prevode']});
 sr('gre',{n:'GRE tuneli',c:[
 ['Virtuelni kabl','Dve kancelarije su povezane preko interneta. <b>GRE</b> stavlja tvoj paket u novi paket. OSPF-u to izgleda kao direktan kabl.'],
-['Underlay i overlay','<b>Underlay</b>: stvarna mreža sa javnim adresama. <b>Overlay</b>: mreža u tunelu, iznad nje. GRE je IP protokol <b>47</b> i dodaje 24 bajta: 20 za novo IP zaglavlje i 4 za GRE.'],
+['Underlay i overlay','<b>Underlay</b>: stvarna mreža sa javnim adresama. <b>Overlay</b>: mreža u tunelu, iznad nje. GRE je IP protokol <b>47</b> i dodaje 24 bajta: 20 za novi IP header i 4 za GRE.'],
 ['Podešavanje','Source i destination su <b>underlay</b> adrese. IP tunela je <b>overlay</b>.'],
 ['GRE ne šifruje','Nosi multicast i protokole za rutiranje, ali svako na putu može da ga pročita. Za privatnost dodaj IPsec.'],
 ['Recursive routing','Ruter nauči put do <b>odredišta</b> tunela kroz sam tunel. Tunel se stalno diže i pada. Nikad ne oglašavaj underlay adrese kroz tunel.']],
@@ -129,15 +129,15 @@ w:'Ping prolazi kroz tunel, a web stranice stoje? To je MTU. Stavi <code>ip mtu 
 q:[['Tunnel destination na R1 mora biti:',['Javna IP od R2','IP tunela na R2','LAN gateway iza R2'],'Mora biti dostupna u underlay mreži.'],
 ['Tunel se diže i pada uz poruku o recursive routing. Zašto?',['Odredište je naučeno kroz tunel','MTU je prevelik','GRE nije šifrovan'],'Stavi statičku rutu do odredišta ili ga filtriraj.'],
 ['Koliko bajtova dodaje osnovni GRE preko IPv4?',['24','8','50'],'20 za IP i 4 za GRE.']],
-k:['Napravi GRE tunel ka 198.51.100.2','Napravi Tunnel 1','Overlay IP 172.16.0.1/30','Underlay izvor je Gi0/0','Underlay odredište','Ostavi mesta za dodatno zaglavlje: IP MTU 1400','Proveri Tunnel 1']});
+k:['Napravi GRE tunel ka 198.51.100.2','Napravi Tunnel 1','Overlay IP 172.16.0.1/30','Underlay izvor je Gi0/0','Underlay odredište','Ostavi mesta za dodatni header: IP MTU 1400','Proveri Tunnel 1']});
 sr('ipsec',{n:'IPsec',c:[
 ['Šta daje IPsec','Poverljivost (niko ne čita), integritet (niko ne menja), autentifikaciju (to si zaista ti) i zaštitu od ponovnog slanja (replay).'],
 ['AH ili ESP',t('|AH|ESP\nProtokol|51|50\nŠifruje|Ne|Da\nRadi sa NAT-om|Ne|Da, preko UDP 4500\nU upotrebi|Skoro nikad|Skoro uvek')],
-['Transport ili tunnel mode','<b>Tunnel</b> štiti ceo paket i dodaje novo IP zaglavlje. <b>Transport</b> zadržava prvobitno zaglavlje. GRE već dodaje zaglavlje, pa GRE over IPsec često koristi transport.'],
+['Transport ili tunnel mode','<b>Tunnel</b> štiti ceo paket i dodaje novi IP header. <b>Transport</b> zadržava prvobitni header. GRE već dodaje header, pa GRE over IPsec često koristi transport.'],
 ['IKE pravi ključeve',t('|IKEv1|IKEv2\nPhase 1 / IKE SA|Main mode 6 poruka, aggressive 3|IKE_SA_INIT\nPhase 2 / child SA|Quick mode, 3 poruke|IKE_AUTH\nNajmanje ukupno|6 do 9|4')+'<p>IKE koristi UDP 500. Kad je NAT na putu, UDP 4500.</p>'],
-['Dva rešenja','<b>GRE over IPsec</b>: nosi sve, veće zaglavlje. <b>VTI</b>: tunel interfejs samo sa IPsec-om, manji dodatak, i on nosi protokole za rutiranje.'],
+['Dva rešenja','<b>GRE over IPsec</b>: nosi sve, veći header. <b>VTI</b>: tunel interfejs samo sa IPsec-om, manji dodatak, i on nosi protokole za rutiranje.'],
 ['Proveravaš u dva koraka','Prvo phase 1, pa phase 2.','@<p><b>QM_IDLE</b> je dobro. Encaps raste, a decaps je 0: ti šalješ, ništa se ne vraća.</p>']],
-w:'VPN ne radi? Pada phase 1: uporedi policy, ključ i IP suseda, i proveri UDP 500 i 4500. Pada phase 2: uporedi transform set i mreže.',
+w:'VPN ne radi? Pada phase 1: uporedi policy, ključ i IP neighbor-a, i proveri UDP 500 i 4500. Pada phase 2: uporedi transform set i mreže.',
 q:[['Koji protokol šifruje podatke?',['ESP','AH','IKE policy'],'AH samo potvrđuje poreklo.'],
 ['show crypto isakmp sa pokazuje QM_IDLE. Šta to znači?',['Phase 1 radi','Phase 1 nije uspeo','Ključ je pogrešan'],'QM_IDLE je normalno stanje.'],
 ['Encaps raste, decaps stoji na 0. Gde je problem?',['Saobraćaj se ne vraća sa druge strane','Tvoja strana ne šifruje','Phase 1 ne radi'],'Pogledaj rutiranje, NAT i ACL na drugom kraju.'],
@@ -146,7 +146,7 @@ k:['Zaštiti Tunnel 1 sa IPsec (IKE policy već postoji)','Transform set TS: esp
 sr('lisp',{n:'LISP',c:[
 ['Jedna adresa, dva posla','IP kaže i <b>ko</b> si i <b>gde</b> si. Preseliš se i IP mora da se promeni. <b>LISP</b> to deli na dva.',t('Ime|Kaže\nEID|Ko: adresa uređaja\nRLOC|Gde: adresa rutera iza kog je uređaj')],
 ['Kao DNS za lokacije','Ruter ne čuva sve rute. Pita: gde je ovaj EID? Odgovor je RLOC. Odgovor pamti u <b>map cache</b>. To je <b>pull</b> model: pitaš samo kad ti treba.'],
-['Ko šta radi',t('Uloga|Posao\nITR|Ulaz: pita, pa pakuje\nETR|Izlaz: skida zaglavlje, prijavljuje svoje EID-ove\nMap server (MS)|Čuva ko je gde\nMap resolver (MR)|Prima pitanja\nPITR, PETR|Pričaju sa mrežama bez LISP-a')+'<p>Ruter koji je i ITR i ETR je <b>xTR</b>.</p>'],
+['Ko šta radi',t('Uloga|Posao\nITR|Ulaz: pita, pa pakuje\nETR|Izlaz: skida header, prijavljuje svoje EID-ove\nMap server (MS)|Čuva ko je gde\nMap resolver (MR)|Prima pitanja\nPITR, PETR|Pričaju sa mrežama bez LISP-a')+'<p>Ruter koji je i ITR i ETR je <b>xTR</b>.</p>'],
 ['Jedan paket, korak po korak','<b>1.</b> ETR prijavi svoje EID-ove MS-u. <b>2.</b> Uređaj šalje paket. ITR ne zna taj EID. <b>3.</b> Pita MR. <b>4.</b> Odgovor je RLOC. <b>5.</b> ITR upakuje paket i pošalje ga na RLOC.'],
 ['Portovi','UDP <b>4341</b> za podatke, UDP <b>4342</b> za kontrolu. LISP nosi IP u IP-u: samo Layer 3.']],
 w:'LISP ćeš retko podešavati ručno. On je control plane u SD-Access, pa ćeš ga sresti kad Catalyst Center pravi fabric.',
@@ -158,9 +158,9 @@ sr('vxlan',{n:'VXLAN',c:[
 ['Brojevi',t('|VLAN|VXLAN\nVeličina ID-a|12 bita|24 bita (VNI)\nMreža|Oko 4000|Oko 16 miliona\nPort|-|UDP 4789\nDodatnih bajtova|4|50')],
 ['VTEP','<b>VTEP</b> je uređaj koji stavlja frejmove u VXLAN i vadi ih. Ima dve strane: lokalni LAN i IP adresu u underlay mreži.'],
 ['Samo data plane','VXLAN kaže kako se frejm pakuje. Ne kaže kako da nađeš gde je neka MAC. To je posao za control plane.',t('Koristi se u|Control plane\nData centar|BGP EVPN\nSD-Access|LISP\nJednostavna mreža|Multicast flood and learn')],
-['LISP ili VXLAN zaglavlje?','LISP nosi samo Layer 3. VXLAN nosi Layer 2, a time i Layer 3. Zato SD-Access koristi LISP za kontrolu, a VXLAN za podatke.']],
+['LISP ili VXLAN header?','LISP nosi samo Layer 3. VXLAN nosi Layer 2, a time i Layer 3. Zato SD-Access koristi LISP za kontrolu, a VXLAN za podatke.']],
 w:'Zbog dodatnih 50 bajtova underlay treba veći MTU, obično 9000 ili više. Ako ostane 1500, veliki paketi ne prolaze, a mali ping radi.',
 q:[['Koliki je VNI?',['24 bita','12 bita','32 bita'],'Oko 16 miliona mreža.'],
 ['Koji port koristi VXLAN?',['UDP 4789','TCP 4789','UDP 4341'],'4341 su LISP podaci.'],
 ['Šta je VTEP?',['Uređaj koji dodaje i skida VXLAN','Kontroler za fabric','Vrsta VLAN-a'],'VXLAN tunnel endpoint.'],
-['Zašto SD-Access za podatke koristi VXLAN, a ne LISP?',['VXLAN može da nosi Layer 2 frejmove','VXLAN je šifrovan','LISP traži TCP'],'LISP zaglavlje nosi samo Layer 3.']]});
+['Zašto SD-Access za podatke koristi VXLAN, a ne LISP?',['VXLAN može da nosi Layer 2 frejmove','VXLAN je šifrovan','LISP traži TCP'],'LISP header nosi samo Layer 3.']]});

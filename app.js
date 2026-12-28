@@ -87,7 +87,7 @@ const set=(name,s)=>{R={id:null,name,p:0,s:[...s,{t:'end'}]};draw()};
 const test=()=>{const d=Object.values(QS).filter(x=>S.done[x.l.id]!=null);set('Test',mix(d.length>=20?d:Object.values(QS)).slice(0,20).map(x=>quiz(x.k)))};
 function labs(){show('list');$('lablist').innerHTML=L.filter(l=>l.k).map(l=>`<li><button data-id="${l.id}">${esc(V(l).k[0])}<span>${S.q[l.id+'k']?.box>=0?(S.q[l.id+'k'].box?tr('done','urađeno'):tr('try again','probaj opet')):V(l).n}</span></button></li>`).join('');scrollTo(0,0)}
 
-// command dictionary: search works without accents, so "sused" and "zastita" find what they should
+// command dictionary: search works without accents, so "neighbor" and "zastita" find what they should
 const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/<[^>]*>|&#?\w+;/g,'');
 function dictList(){const w=flat($('dcq').value).split(/\s+/).filter(Boolean),i=lang=='sr'?3:2,a=DICT.filter(r=>{const h=flat(r[1]+' '+r[i]);return w.every(x=>h.includes(x))}),ch=[...new Set(a.map(r=>r[0]))].sort((x,y)=>x-y);
  $('dcn').textContent=a.length?tr(`Commands: ${a.length}`,`Komandi: ${a.length}`):tr('Nothing found. Try one shorter word.','Nema ničega. Probaj jednu kraću reč.');
