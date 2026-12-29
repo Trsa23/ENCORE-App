@@ -79,7 +79,7 @@ sr('mst',{n:'MST',c:[
 w:'Kad promeniš raspored VLAN-ova na jednom sviču, on je u drugom regionu dok ne promeniš i ostale. Isplaniraj ceo raspored na početku, i za VLAN-ove koje ćeš dodati kasnije.',
 q:[['Šta mora da se poklopi da svičevi budu u istom MST regionu?',['Ime, revision i raspored VLAN-ova po instancama','Ime, root priority i native VLAN','Revision, VTP domen i hello tajmer'],'Sve troje, potpuno isto.'],
 ['Koja instanca je IST?',['0','1','4094'],'Svaki VLAN je u njoj dok ga ne premestiš.'],
-['Glavna prednost MST-a nad PVST+?',['Manje stabala za mnogo VLAN-ova','Nema blokiranih portova','Rutira između VLAN-ova'],'Manje opterećuje CPU, a različite instance i dalje koriste različite linkove.']],
+['Glavna prednost MST-a nad PVST+?',['Manje tree-ova za mnogo VLAN-ova','Nema blokiranih portova','Rutira između VLAN-ova'],'Manje opterećuje CPU, a različite instance i dalje koriste različite linkove.']],
 k:['Napravi MST region ENCOR, SW1 je root za instancu 1','Prebaci režim na MST','Uđi u podešavanja MST regiona','Ime regiona ENCOR','Revision 1','Stavi VLAN 10 i 20 u instancu 1','SW1 je root za instancu 1: priority 4096','Proveri podešavanja regiona']});
 sr('dtp',{n:'DTP: dinamički trunk',c:[
 ['Svičevi mogu da se dogovore','Cisco svičevi preko <b>DTP</b> protokola pitaju neighbor-a: hoćemo li trunk? Ako je VTP domen podešen, mora biti isti na oba kraja.'],
