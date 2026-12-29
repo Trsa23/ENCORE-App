@@ -66,7 +66,7 @@ ip ospf 1 area 0 secondaries none|From the port, but without the secondary addre
 passive-interface default|No hello on any port. The networks are still announced.|Nema hello ni na jednom portu. Mreže se i dalje oglašavaju.
 no passive-interface gi0/0|Hello only here, toward a router.|Hello samo ovde, ka ruteru.
 clear ip ospf process|Restarts OSPF. All neighbors drop for a moment, so not in the middle of the day.|Restartuje OSPF. Svi neighbor-i na trenutak padnu, pa ne usred dana.`),
-kc('Neighbor settings on the port','Podešavanja neighbor-a na portu','What must match: area, hello and dead, mask, network type, authentication, MTU. Here you change them.','Šta mora da se poklopi: area, hello i dead, maska, network type, autentikacija, MTU. Ovde ih menjaš.',`
+kc('Neighbor settings on the port','Podešavanja neighbor-a na portu','What must match: area, hello and dead, mask, network type, authentication, MTU. Careful with the network type: if only that is different, the neighbors may still become FULL, but no routes appear. Here you change them.','Šta mora da se poklopi: area, hello i dead, maska, network type, autentikacija, MTU. Pazi na network type: ako je samo on različit, neighbor-i ipak mogu da postanu FULL, ali ruta nema. Ovde ih menjaš.',`
 ip ospf hello-interval 5|Hello every 5 s. Dead becomes 4 times bigger (20 s) alone.|Hello na 5 s. Dead sam postane 4 puta veći (20 s).
 ip ospf dead-interval 20|After how much silence is the neighbor dead.|Posle koliko tišine je neighbor mrtav.
 ip ospf network point-to-point|For a cable with two routers: no DR election, faster.|Za kabl sa dva rutera: nema izbora DR-a, brže je.

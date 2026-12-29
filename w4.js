@@ -77,7 +77,7 @@ kc('SNMP: a server that asks','SNMP: server koji pita','The server asks (UDP 161
 snmp-server community READ ro 99|v2c: a password for reading, only for addresses in ACL 99. It travels as plain text.|v2c: lozinka za čitanje, samo za adrese iz ACL-a 99. Putuje kao običan tekst.
 snmp-server community WRITE rw 99|This one may also <b>change</b> settings. Avoid it.|Ova sme i da <b>menja</b> podešavanja. Izbegavaj.
 snmp-server group MON v3 priv|v3: a group with encryption. noauth = only a name, auth = a password, priv = password and encryption.|v3: grupa sa šifrovanjem. noauth = samo ime, auth = lozinka, priv = lozinka i šifrovanje.
-snmp-server user nms MON v3 auth sha S3cret1 priv aes 128 S3cret2|A user in it. <b>It is not seen</b> in show run, only in show snmp user.|Korisnik u njoj. <b>Ne vidi se</b> u show run, samo u show snmp user.
+snmp-server user nms MON v3 auth sha Auth12345 priv aes 128 Priv12345|A user in it, with two passwords of at least 8 characters. <b>It is not seen</b> in show run, only in show snmp user.|Korisnik u njoj, sa dve lozinke od bar 8 znakova. <b>Ne vidi se</b> u show run, samo u show snmp user.
 snmp-server host 10.0.0.50 version 3 priv nms|Where to send the alarms.|Kuda da šalje alarme.
 snmp-server enable traps config|Report when somebody changes settings. Without the word config: all alarms, and that is a lot.|Javi kad neko menja podešavanja. Bez reči config: svi alarmi, a to je mnogo.
 snmp-server location Belgrade, 2nd floor|Where the device stands. It saves you at three in the morning.|Gde stoji uređaj. Spase te u tri ujutru.

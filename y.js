@@ -370,6 +370,7 @@ const LN=String.raw`
 ^debug ip nat$ ¦ Shows translation live. ¦ Uživo pokazuje prevođenje.
 ^show ip nat translations$ ¦ Shows who is hidden behind which address. ¦ Pokaže ko se krije iza koje adrese.
 ^Pro +Inside global ¦ Columns: protocol, our public address, our private address, the foreign server. ¦ Kolone: protokol, naša javna adresa, naša privatna adresa, tuđi server.
+^--- +203\.0\.113\.20 ¦ The permanent row: the server 10.1.1.20 always has this public address. --- = nobody is talking with it yet. ¦ Stalni red: server 10.1.1.20 uvek ima ovu javnu adresu. --- = još niko ne priča sa njim.
 ^tcp +(\S+) +(\S+) .*(198\S+)$ ¦ The computer $2 is seen on the internet as $1, and talks with $3. ¦ Računar $2 se na internetu vidi kao $1, a priča sa $3.
 ^tunnel source (\S+)$ ¦ My end of the tunnel: the port $1. ¦ Moj kraj tunela: port $1.
 ^tunnel destination (\S+)$ ¦ The other end: the public address $1. ¦ Drugi kraj: javna adresa $1.
