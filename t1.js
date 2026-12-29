@@ -17,7 +17,7 @@ Q('not','guard','Which statement about BPDU guard is NOT true?','Koja tvrdnja o 
 ['It can be enabled globally for all PortFast ports.','True: spanning-tree portfast bpduguard default.','Tačno: spanning-tree portfast bpduguard default.'],
 ['It places the port in the err-disabled state when a BPDU arrives.','True, that is exactly its job.','Tačno, baš to mu je posao.'],
 ['It is typically used on ports toward end users.','True, no BPDU should ever come from a user.','Tačno, od korisnika nikad ne treba da stigne BPDU.']],1,'Two answers say almost the same thing, only the state is different. When two answers exclude each other, one of them is usually the one you are looking for.','Dva odgovora kažu skoro isto, samo je stanje drugačije. Kad se dva odgovora isključuju, jedan od njih je obično onaj koji tražiš.');
-Q('not','ospf','Two routers share an Ethernet link. Which value does NOT have to match for the adjacency to become FULL?','Dva rutera dele Ethernet vezu. Koja vrednost NE mora da bude ista da bi adjacency postalo FULL?','',[
+Q('not','ospf','Two routers share an Ethernet link. Which value does NOT have to match for the adjacency to become FULL?','Dva rutera dele Ethernet vezu. Koja vrednost NE mora da bude ista da bi neighbor-i postali FULL?','',[
 ['The OSPF process ID','It is only a name on that router, it does not even travel in the hello.','To je samo ime na tom ruteru, ne putuje čak ni u hello poruci.'],
 ['The area ID','It must be the same, otherwise there is no neighbor at all.','Mora da bude ista, inače neighbor-a uopšte nema.'],
 ['The hello interval','It must be the same. OSPF does not negotiate.','Mora da bude isti. OSPF ne pregovara.'],
@@ -93,7 +93,7 @@ Q('half','fhrp','Which statement about HSRP version 2 is correct?','Koja tvrdnja
 ['It uses 224.0.0.18 and is Cisco proprietary.','It is Cisco, but 224.0.0.18 is <b>VRRP</b>.','Jeste Cisco, ali 224.0.0.18 je <b>VRRP</b>.']],1,'All the addresses are real, only they belong to somebody else.','Sve adrese su prave, samo pripadaju nekom drugom.');
 Q('half','yang','Which statement about NETCONF is correct?','Koja tvrdnja o NETCONF-u je tačna?','',[
 ['It runs over SSH on port 830 and carries data in XML.','Both halves are right.','Obe polovine su tačne.'],
-['It runs over SSH on port 830 and carries data in JSON.','The transport is right, but the format is XML. JSON is an option of <b>RESTCONF</b>.','Prenos je tačan, ali je format XML. JSON može <b>RESTCONF</b>.'],
+['It runs over SSH on port 830 and carries data in JSON.','The transport is right, but the format is XML. JSON is an option of <b>RESTCONF</b>.','Prenos je tačan, ali je format XML. JSON koristi <b>RESTCONF</b>.'],
 ['It runs over HTTPS and carries data in XML.','XML is right, but HTTPS is <b>RESTCONF</b>.','XML je tačan, ali HTTPS je <b>RESTCONF</b>.'],
 ['It runs over SSH and uses GET, PUT and PATCH.','SSH is right, but those methods belong to <b>RESTCONF</b>. NETCONF has get-config and edit-config.','SSH je tačan, ali te metode ima <b>RESTCONF</b>. NETCONF ima get-config i edit-config.']],1,'NETCONF and RESTCONF are asked together almost always. Learn them as a pair of columns: SSH + XML, and HTTPS + JSON or XML.','NETCONF i RESTCONF se skoro uvek pitaju zajedno. Uči ih kao par kolona: SSH + XML, i HTTPS + JSON ili XML.');
 Q('half','sgt','Which statement about MACsec is correct?','Koja tvrdnja o MACsec-u je tačna?','',[

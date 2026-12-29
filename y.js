@@ -116,11 +116,11 @@ const LN=String.raw`
 ^vtp primary$ ¦ This switch is the one that may change the list. ¦ Ovaj svič je taj koji sme da menja spisak.
 ^show vtp status$ ¦ Shows the domain, mode and revision number. ¦ Pokaže domen, režim i revision broj.
 ^show ip cef (\S+)$ ¦ Shows by which port and neighbor the hardware sends to $1. ¦ Pokaže kojim portom i kom neighbor-u hardver šalje za $1.
-^show adjacency detail$ ¦ Shows neighbors and their ready MAC headers. ¦ Pokaže neighbor-e i njihova gotove MAC header-e.
+^show adjacency detail$ ¦ Shows neighbors and their ready MAC headers. ¦ Pokaže neighbor-e i njihove gotove MAC header-e.
 ^show processes cpu sorted$ ¦ Shows which process uses the CPU most. ¦ Pokaže koji proces najviše troši CPU.
 ^show sdm prefer$ ¦ Shows how the fast memory is divided. ¦ Pokaže kako je podeljena brza memorija.
 ^sdm prefer vlan$ ¦ Choose the template with more room for MAC addresses. ¦ Izaberi template sa više mesta za MAC adrese.
-^reload$ ¦ Restart. Only after it does the new template apply. ¦ Restart. Tek posle njega važi novi šablon.
+^reload$ ¦ Restart. Only after it does the new template apply. ¦ Restart. Tek posle njega važi novi template.
 ^%CDP-4-NATIVE ¦ CDP warns: the native VLAN is not the same ... ¦ CDP upozorava: native VLAN nije isti ...
 ^on GigabitEthernet1/0/1 \(1\) ¦ ... on my end it is 1, on the other 99. ¦ ... na mom kraju je 1, na drugom 99.
 ^show ip route$ ¦ Shows the routing table. ¦ Pokaže tabelu rutiranja.
@@ -144,8 +144,8 @@ const LN=String.raw`
 ^ipv6 unicast-routing$ ¦ Allow routing of IPv6. Without it nothing works. ¦ Dozvoli rutiranje IPv6. Bez nje ništa ne radi.
 ^ipv6 route (\S+) (\S+)$ ¦ For the IPv6 network $1 go to $2. ¦ Za IPv6 mrežu $1 idi ka $2.
 ^ipv6 enable$ ¦ Switch on IPv6 on the port, it gets a link-local address. ¦ Uključi IPv6 na portu, dobije link-local adresu.
-^ip access-list extended ([\w-]+)$ ¦ Makes an extended list called $1. ¦ Pravi prošireni spisak po imenu $1.
-^ip access-list standard ([\w-]+)$ ¦ Makes a standard list called $1: it looks only at the source. ¦ Pravi običan spisak po imenu $1: gleda samo izvor.
+^ip access-list extended ([\w-]+)$ ¦ Makes an extended list called $1. ¦ Pravi extended ACL po imenu $1.
+^ip access-list standard ([\w-]+)$ ¦ Makes a standard list called $1: it looks only at the source. ¦ Pravi standard ACL po imenu $1: gleda samo izvor.
 ^ip access-list resequence (\w+) 10 10$ ¦ Gives the rows of the list $1 new numbers: 10, 20, 30... ¦ Da redovima spiska $1 nove brojeve: 10, 20, 30...
 ^route-map ([\w-]+) permit (\d+)$ ¦ Rule $1, step $2. The next lines say: if this (match), then that (set). ¦ Pravilo $1, korak $2. Sledeći redovi kažu: ako ovo (match), onda ono (set).
 ^match ip address prefix-list (\S+)$ ¦ If the network is on the list $1. ¦ Ako je mreža na spisku $1.
@@ -174,7 +174,7 @@ const LN=String.raw`
 ^passive-interface default$ ¦ All ports are silent: no hello, but the networks are announced. ¦ Svi portovi ćute: nema hello, ali se mreže oglašavaju.
 ^no passive-interface (\S+)$ ¦ Except $1: there is a router there, talk to him. ¦ Osim $1: tamo je ruter, pričaj sa njim.
 ^passive-interface (\S+)$ ¦ The port $1 is silent, but its network is announced. ¦ Port $1 ćuti, ali se njegova mreža oglašava.
-^default-information originate metric (\d+)$ ¦ I tell the others: the exit is with me, the price is $1. The lower one is chosen. ¦ Kažem ostalima: izlaz je kod mene, cost je $1. Bira se manja.
+^default-information originate metric (\d+)$ ¦ I tell the others: the exit is with me, the price is $1. The lower one is chosen. ¦ Kažem ostalima: izlaz je kod mene, cost je $1. Bira se manji.
 ^default-information originate$ ¦ I tell the others: for everything unknown come to me. ¦ Kažem ostalima: za sve nepoznato dođite kod mene.
 ^show ip ospf neighbor$ ¦ Shows the OSPF neighbors. ¦ Pokaže OSPF neighbor-e.
 ^Neighbor ID +Pri +State ¦ Columns: name of the neighbor, his priority for DR, state, in how much time I declare him dead, his address, my port. ¦ Kolone: ime neighbor-a, njegova prednost za DR, stanje, za koliko ga proglašavam mrtvim, njegova adresa, moj port.

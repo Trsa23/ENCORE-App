@@ -21,14 +21,14 @@ CAM|Content Addressable Memory|Fast memory for exact values: the MAC table.|Brza
 TCAM|Ternary CAM|Fast memory that also knows "does not matter": routes, ACL, QoS.|Brza memorija koja zna i za "svejedno": rute, ACL, QoS.
 VMR|Value, Mask, Result|How one row in TCAM looks: what I compare, what matters, what I do.|Kako izgleda red u TCAM-u: šta poredim, šta je važno, šta radim.
 CEF|Cisco Express Forwarding|Answers prepared in advance, so packets go out quickly.|Unapred pripremljeni odgovori, da paketi idu brzo.
-dCEF|Distributed CEF|Each line card has its own copy and decides alone.|Svaka linijska kartica ima svoju kopiju i sama odlučuje.
+dCEF|Distributed CEF|Each line card has its own copy and decides alone.|Svaka line card (kartica sa portovima) ima svoju kopiju i sama odlučuje.
 FIB|Forwarding Information Base|A short copy of the routing table, ready for forwarding.|Kratka kopija tabele rutiranja, spremna za slanje.
 RIB|Routing Information Base|The routing table, what you see with show ip route.|Tabela rutiranja, ono što vidiš sa show ip route.
-adjacency|-|A neighbor and his ready MAC header. (In OSPF: neighbors with the same map.)|Sused i njegovo gotovo MAC zaglavlje. (U OSPF-u: susedi sa istom mapom.)
+adjacency|-|A neighbor and his ready MAC header. (In OSPF: neighbors with the same map.)|Neighbor i njegov gotov MAC header. (U OSPF-u: neighbor-i sa istom mapom.)
 ASIC|Application-Specific Integrated Circuit|A chip that does one job, extremely fast.|Čip koji radi samo jedan posao, strašno brzo.
 NPU|Network Processing Unit|A chip for networking that can learn new things through software. Slower than an ASIC.|Čip za mrežu koji kroz softver može da nauči novo. Sporiji od ASIC-a.
 UADP|Unified Access Data Plane|The name of the Cisco ASIC in Catalyst 9000 switches.|Ime Cisco ASIC-a u Catalyst 9000 svičevima.
-SDM|Switching Database Manager|The template that divides the fast memory: more for MAC or more for routes.|Šablon koji deli brzu memoriju: više za MAC ili više za rute.
+SDM|Switching Database Manager|The template that divides the fast memory: more for MAC or more for routes.|Template koji deli brzu memoriju: više za MAC ili više za rute.
 punted|-|The hardware could not solve the packet and handed it to the CPU.|Hardver nije umeo da reši paket i predao ga je CPU-u.
 control plane|-|The brain: calculates routes and talks to neighbors.|Mozak: računa rute i priča sa neighbor-ima.
 data plane|-|The hands: only pass packets on.|Ruke: samo prosleđuju pakete.
@@ -329,9 +329,9 @@ PBKDF2|Password-Based Key Derivation Function 2|A slow calculation for storing p
 VM|Virtual Machine|A computer inside a computer.|Računar u računaru.
 kernel~|-|The core of the operating system.|Jezgro operativnog sistema.
 hypervisor~/hipervizor~|-|The program that divides one server into many VMs.|Program koji jedan server deli na mnogo VM-ova.
-ESXi|-|VMware hypervisor, type 1.|VMware hipervizor, tip 1.
-KVM|Kernel-based Virtual Machine|The hypervisor in Linux.|Hipervizor u Linux-u.
-LXD|Linux Container Daemon|A program that runs containers in Linux.|Program koji pokreće kontejnere u Linux-u.
+ESXi|-|VMware hypervisor, type 1.|VMware hypervisor, tip 1.
+KVM|Kernel-based Virtual Machine|The hypervisor in Linux.|Hypervisor u Linux-u.
+LXD|Linux Container Daemon|A program that runs containers in Linux.|Program koji pokreće container-e u Linux-u.
 pNIC|Physical NIC|The real network card in the server.|Prava mrežna kartica u serveru.
 VDS|vSphere Distributed Switch|One virtual switch across many servers.|Jedan virtuelni svič preko više servera.
 NFV|Network Functions Virtualization|A router or firewall as a program, not as a box.|Ruter ili fajervol kao program, a ne kao kutija.

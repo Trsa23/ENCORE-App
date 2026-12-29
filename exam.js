@@ -29,7 +29,7 @@ function paint(){
   scrollTo(0,0);b.querySelector('h2').focus({preventScroll:true});return}
  $('equit').textContent=tr('\u2190 All lessons','\u2190 Sve lekcije');
  if(E?.done&&E.view){const bad=E.q.filter(x=>!good(x)),r=m=>E.d[m][0]/E.d[m][1],weak=Object.keys(E.d).sort((m,n)=>r(m)-r(n))[0];
-  b.innerHTML=`<h2 tabindex="-1">${tr('Your result','Tvoj rezultat')}: ${E.p}%</h2><p>${E.p>=85?tr('Good. If you repeat this on new questions several times, you are close.','Dobro. Ako ovo ponoviš više puta na novim pitanjima, blizu si.'):tr('Not there yet. Aim for 85% or more.','Još nije dovoljno. Cilj je 85% ili više.')}${bad.length?` ${tr('Weakest area','Najslabija oblast')}: <b>${D(weak)}</b>.`:''}</p>
+  b.innerHTML=`<h2 tabindex="-1">${tr('Your result','Tvoj rezultat')}: ${E.p}%</h2><p>${E.p>=85?tr('Good. If you repeat this on new questions several times, you are close.','Dobro. Ako ovo ponoviš više puta na novim pitanjima, blizu si.'):tr('Not there yet. Aim for 85% or more.','Još nije dovoljno. Cilj je 85% ili više.')}${bad.length?` ${tr('Weakest area','Najslabija tema')}: <b>${D(weak)}</b>.`:''}</p>
   <div class="dom">${Object.keys(DOM).filter(m=>E.d[m]).map(m=>bar(D(m),E.d[m].join('/'),Math.round(100*r(m)))).join('')}</div>
   <p class="note">${tr('Cisco does not publish the passing score. 85% is the goal I suggest.','Cisco ne objavljuje prag za prolaz. 85% je cilj koji ti predlažem.')}</p>
   <button class="main" id="enew">${tr('New exam','Novi ispit')}</button><h2>${bad.length?`${tr('Mistakes','Greške')} (${bad.length})`:tr('No mistakes','Bez grešaka')}</h2>${bad.map(x=>{const z=QE[x.k]();return`<article><h3>${esc(z.q)}</h3>${z.x}<div class="opts">${opts(x,z,true)}</div><p>${esc(sr()?z.s:z.e)}</p><button class="ghost" data-go="${z.l}">${tr('Open lesson','Otvori lekciju')}: ${V(L[byId(z.l)]).n}</button></article>`}).join('')}`;
@@ -39,7 +39,7 @@ function paint(){
  ${open?`<button class="main" id="eres">${tr('Continue exam','Nastavi ispit')}: ${E.i+1}/${E.q.length}, ${clock(E.left)}</button>`:''}
  <button class="${open?'ghost':'main'}" id="e100">${tr('Full exam: 100 questions, 120 minutes','Ceo ispit: 100 pitanja, 120 minuta')}</button><button class="ghost" id="e25">${tr('Short exam: 25 questions, 30 minutes','Kratak ispit: 25 pitanja, 30 minuta')}</button>
  ${E?.done?`<button class="ghost" id="elast">${tr('Last result and mistakes','Poslednji rezultat i greške')}</button>`:''}
- <p class="note">${tr('Each area has the same share as in the Cisco exam topics for v1.2. The questions are original, not taken from the real exam.','Udeo oblasti je isti kao u Ciscovim temama za v1.2. Pitanja su originalna, nisu sa pravog ispita.')}</p>
+ <p class="note">${tr('Each area has the same share as in the Cisco exam topics for v1.2. The questions are original, not taken from the real exam.','Udeo tema je isti kao u Ciscovim temama za v1.2. Pitanja su originalna, nisu sa pravog ispita.')}</p>
  ${S.ex.length?`<h2>${tr('History','Istorija')}</h2><div class="dom">${S.ex.slice(0,12).map(h=>bar(`${new Date(h.t).toLocaleDateString(sr()?'sr-Latn-RS':'en-GB')}, ${h.n} ${tr('questions','pitanja')}`,h.p+'%',h.p)).join('')}</div>`:''}`;
  if(open)$('eres').onclick=()=>{E.run=true;paint()};if($('elast'))$('elast').onclick=()=>{E.view=true;paint()};
  const go=(n,m)=>e=>{const c=e.currentTarget;if(open&&!c.dataset.s){c.dataset.s=1;c.textContent=tr('This ends the exam in progress. Tap again','Ovo prekida započet ispit. Klikni opet');return}start(n,m)};
