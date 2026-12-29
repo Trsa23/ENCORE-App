@@ -34,6 +34,7 @@ Ova kopija čuva napredak samo u pregledaču na tom računaru. Napredak koji te 
 - `w9.js`, `w10.js`, `w11.js`: znanje sprat dublje: DHCP, IPv6 na kablu, show interfaces, redosled u ruteru i MTU, VRF, OSPF za posao, VXLAN i LISP, briga o uređaju
 - `t1.js`, `tricks.js`: Trik pitanja, sa objašnjenjem svakog odgovora
 - `qp.js`: crteži mreže uz pitanja, i rešenje na crtežu posle odgovora
+- Plan na početnoj strani: dnevni ciljevi, ispred ili iza plana (`app.js`, funkcija `plan`)
 - `q2.js`: jasnije napisana pitanja i objašnjenja
 - `ports.js`: imena portova na crtežima
 - `q.js`: pitanja napisana jasnije, da se uvek vidi na koju tabelu ili protokol misle

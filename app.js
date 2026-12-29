@@ -28,7 +28,7 @@ const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
 // done values: a day number in old saves, a timestamp in new ones. rs[lesson] = when it was reset, so a reset also wins on other devices
 const at=v=>v<1e6?v*864e5:v;
 const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];if(S.st[id]<=S.rs[id])delete S.st[id];for(const k of [0,1,2,3,4,5,6,7,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
-const merge=o=>{if(!o)return;for(const k in o.gm||{})S.gm[k]=Math.max(S.gm[k]||0,o.gm[k]);for(const k in o.tk||{})if(!S.tk[k]||o.tk[k].t>S.tk[k].t)S.tk[k]={...o.tk[k]};for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.st||{})S.st[k]=Math.max(S.st[k]||0,o.st[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean();for(const x of o.ex||[])if(!S.ex.some(y=>y.t==x.t))S.ex.push({...x});S.ex.sort((a,b)=>b.t-a.t).splice(30)};
+const merge=o=>{if(!o)return;if(o.rv&&(!S.rv||o.rv.d>S.rv.d||o.rv.d==S.rv.d&&o.rv.n>S.rv.n))S.rv={...o.rv};for(const k in o.gm||{})S.gm[k]=Math.max(S.gm[k]||0,o.gm[k]);for(const k in o.tk||{})if(!S.tk[k]||o.tk[k].t>S.tk[k].t)S.tk[k]={...o.tk[k]};for(const k in o.rs||{})S.rs[k]=Math.max(S.rs[k]||0,o.rs[k]);for(const k in o.st||{})S.st[k]=Math.max(S.st[k]||0,o.st[k]);for(const k in o.done||{})if(S.done[k]==null||at(o.done[k])>at(S.done[k]))S.done[k]=o.done[k];for(const k in o.q||{})if(!S.q[k]||o.q[k].t>S.q[k].t)S.q[k]={...o.q[k]};clean();for(const x of o.ex||[])if(!S.ex.some(y=>y.t==x.t))S.ex.push({...x});S.ex.sort((a,b)=>b.t-a.t).splice(30)};
 let syn=0;const synced=()=>$('sync').textContent=syn?tr('Progress is saved to your account, so it follows you between phone and laptop.','Napredak je sačuvan na tvom nalogu, pa te prati i na telefonu i na laptopu.'):tr('Progress is saved only in this browser for now.','Napredak je za sada sačuvan samo u ovom pregledaču.');
 async function sync(){
   if(!remote)return;if(busy){again=true;return}busy=true;
@@ -60,18 +60,41 @@ const setOpen=c=>{if(openCh=='all')return;openCh=c;try{localStorage.setItem(OK,c
 let armed=null,tm;
 // first tap asks, second tap within 5 seconds resets
 function ask(b,a){if(armed==b)return armed=null,clearTimeout(tm),reset(a);if(armed)armed.textContent=armed.dataset.t;armed=b;b.dataset.t=b.textContent;b.textContent=tr('Tap again to reset','Klikni opet za reset');clearTimeout(tm);tm=setTimeout(()=>{if(armed){armed.textContent=armed.dataset.t;armed=null}},5000)}
-// exam on 8 March 2027: lessons until 7 February (6 days a week), then practice, last week review only
-const dn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5),XD=dn(2027,3,8),LD=dn(2027,2,8),RD0=dn(2027,3,1);
+// the plan: every lesson once by 25 January (20 were done when it was made, on 29 December 2026), until 22 February the second pass, then practice exams, last week review only
+const dn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5),XD=dn(2027,3,8),P0=dn(2026,12,29),P1=dn(2027,1,25),P2=dn(2027,2,22),RD0=dn(2027,3,1),B0=20;
 const doneDay=v=>{if(v<1e6)return v;const d=new Date(v);return dn(d.getFullYear(),d.getMonth()+1,d.getDate())};
+// how many lessons should be finished at the end of day t
+const should=t=>t<P0?B0:t>=P1?L.length:Math.round(B0+(L.length-B0)*(t-P0+1)/(P1-P0+1));
+const les=n=>{const a=n%10,b=n%100;return tr(n==1?'lesson':'lessons',a==1&&b!=11?'lekcija':a>1&&a<5&&(b<11||b>14)?'lekcije':'lekcija')},lesA=n=>tr(n==1?'lesson':'lessons',n%10==1&&n%100!=11?'lekciju':les(n));
+const today=o=>Object.values(o).some(x=>doneDay(x.t)==day());
+let planOpen=false;
 function plan(n){const t=day(),left=XD-t,el=$('plan');el.hidden=left<0;if(left<0)return;
- const td=L.filter(l=>S.done[l.id]!=null&&doneDay(S.done[l.id])==t).length,rest=L.length-n;let m;
+ const td=L.filter(l=>S.done[l.id]!=null&&doneDay(S.done[l.id])==t).length,rest=L.length-n,rv=S.rv?.d==t?S.rv.n:0,rg=Math.min(24,rv+due().length),rows=[];
+ let m='',c='',ph=t>=RD0?3:t>P2?2:!rest||t>P1?1:0;
+ const row=(id,ok,text,sub)=>rows.push(`<button data-go="${id}" class="${ok?'ok':''}"><i aria-hidden="true">${ok?'✓':''}</i><span>${text}</span><b>${sub}</b></button>`),of=(x,y)=>tr(`${x} of ${y}`,`${x} od ${y}`);
  if(!left)m=tr('Today is the exam. Read slowly, one question at a time. Good luck!','Danas je ispit. Čitaj polako, pitanje po pitanje. Srećno!');
  else if(left==1)m=tr('Tomorrow is the exam. Rest today and go to bed early.','Sutra je ispit. Danas se odmori i lezi ranije.');
- else if(rest&&t<RD0){const g=Math.max(1,Math.ceil((rest+td)/Math.max(1,Math.floor(Math.max(LD-t,Math.min(14,RD0-t))*6/7))));
-  m=td>=g?tr(`Lessons today: ${td} of ${g}. Goal reached, well done!`,`Lekcije danas: ${td} od ${g}. Cilj ispunjen, bravo!`):tr(`Lessons today: ${td} of ${g}.`,`Lekcije danas: ${td} od ${g}.`);if(td<g&&t<LD)m+=' '+tr('One day a week is free.','Jedan dan u nedelji je slobodan.')}
- else if(t<RD0)m=tr('Lessons done. Now a practice exam every other day, and in between the topics where you were weak.','Lekcije su gotove. Sada svaki drugi dan probni ispit, a između teme na kojima si bio slab.');
- else m=tr('Last week: only Review and On duty, nothing new.','Poslednja nedelja: samo Ponovi i Dežurstvo, ništa novo.');
- el.innerHTML=`<b>${tr(left==1?'1 day':left+' days',left%10==1&&left%100!=11?left+' dan':left+' dana')}</b> ${tr('to the exam on 8 March','do ispita 8. marta')}<br>${m}`}
+ else{
+  row('rev',rv>=rg,tr('Review questions','Ponovi pitanja'),rg?of(rv,rg):tr('nothing due','nema za danas'));
+  if(rest&&t<RD0){const base=n-td,e0=should(t-1),e1=should(t),late=t>P1;
+   // behind: at most 2 more a day, so that it stays bearable
+   const g=Math.max(1,Math.min(rest+td,late?Math.max(5,Math.ceil((rest+td)/Math.max(1,P2-t))):Math.max(5,Math.min(7,e1-base))));
+   row('start',td>=g,tr('New lessons','Nove lekcije'),of(td,g));
+   if(late){c='bad';m=tr(`The first pass should have ended on 25 January. ${rest} ${les(rest)} left.`,`Prvi prolaz je trebalo da se završi 25. januara. Ostalo: ${rest} ${les(rest)}.`)}
+   else if(n>e1){c='good';m=tr(`You are ${n-e1} ${les(n-e1)} ahead of the plan. Well done!`,`Ispred plana si za ${n-e1} ${lesA(n-e1)}. Bravo!`)}
+   else if(n>=e0){c='good';m=td>=g||n==e1?tr('Done for today. You are on the plan, well done!','Za danas je gotovo. U planu si, bravo!'):tr('You are on the plan.','U planu si.')}
+   else{c='bad';const x=e0-n,k=Math.ceil(x/2);m=tr(`You are ${x} ${les(x)} behind the plan. With 7 a day you catch up in ${k} ${k==1?'day':'days'}.`,`Kasniš za planom ${x} ${lesA(x)}. Sa 7 dnevno stižeš za ${k} ${k%10==1&&k%100!=11?'dan':'dana'}.`)}
+  }else if(t<RD0){const w=(t-P1+300)%3; // a different task every day
+   if(ph==2?t%2:!w)row('examb',S.ex.some(x=>doneDay(x.t)==t),tr('Practice exam','Probni ispit'),'');
+   else if(w==1)row('trickb',today(S.tk),tr('Trick questions','Trik pitanja'),'');
+   else row('labs',Object.keys(S.q).some(k=>!QS[k]&&doneDay(S.q[k].t)==t),tr('Type commands','Kucaj komande'),'');
+   m=tr('All lessons are done. After the task, open the lessons in which you missed something.','Sve lekcije su gotove. Posle zadatka otvori lekcije u kojima si nešto promašio.')}
+  else{row('dutyb',false,tr('On duty: find the fault','Dežurstvo: nađi kvar'),'');m=tr('Last week: only this, nothing new.','Poslednja nedelja: samo ovo, ništa novo.')}
+ }
+ const PH=[[tr('until 25 January','do 25. januara'),tr('First pass: all lessons, 5 a day','Prvi prolaz: sve lekcije, 5 dnevno')],[tr('until 22 February','do 22. februara'),tr('Second pass: what you miss, commands, trick questions','Drugi prolaz: ono što promašuješ, komande, trik pitanja')],[tr('until 28 February','do 28. februara'),tr('A practice exam every other day','Probni ispit svaki drugi dan')],[tr('until 7 March','do 7. marta'),tr('Only review, nothing new','Samo ponavljanje, ništa novo')]];
+ el.innerHTML=`<p><b>${tr(left==1?'1 day':left+' days',left%10==1&&left%100!=11?left+' dan':left+' dana')}</b> ${tr('to the exam on 8 March','do ispita 8. marta')}</p>${rows.length?`<div class="tdo" role="group" aria-label="${tr('Today','Danas')}">${rows.join('')}</div>`:''}<p class="pst ${c}">${m}</p>${left>1?`<details${planOpen?' open':''}><summary>${tr('Whole plan','Ceo plan')}</summary><ol>${PH.map((p,i)=>`<li${i==ph?' class="now" aria-current="step"':''}><b>${p[0]}</b><span>${p[1]}</span></li>`).join('')}</ol></details>`:''}`}
+$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!$(b.dataset.go).disabled)$(b.dataset.go).click()});
+$('plan').addEventListener('toggle',e=>{planOpen=e.target.open},true);
 function home(){armed=null;synced();
  show('home');const n=L.filter(l=>S.done[l.id]!=null).length,nx=L.find(l=>S.done[l.id]==null),d=due().length;
  if(openCh==null)openCh=(saved?.id?L[byId(saved.id)]:nx)?.ch??-1;
@@ -164,7 +187,7 @@ function draw(){
  if(s.t=='k')term();else $('card').querySelector('h2').focus({preventScroll:true});
 }
 function answer(o){const s=R.s[R.p];if(s.a!=null)return;s.a=o;
- if(!s.r){grade(s.k,o==0);if(o&&R.name!='Test')R.s.splice(R.s.length-1,0,{...quiz(s.k),r:1})}
+ if(!s.r){if(R.name=='Review'){const d=day();S.rv={d,n:(S.rv?.d==d?S.rv.n:0)+1}}grade(s.k,o==0);if(o&&R.name!='Test')R.s.splice(R.s.length-1,0,{...quiz(s.k),r:1})}
  draw();$('next').focus({preventScroll:true})}
 // the lesson to offer at the end: the next unfinished one after this, else the first unfinished one
 function after(){if(!R?.id)return null;const i=byId(R.id),u=l=>S.done[l.id]==null;return L.slice(i+1).find(u)||L.find(u)||null}

@@ -39,12 +39,14 @@ code{font:.92em "IBM Plex Mono",monospace;overflow-wrap:anywhere}[hidden]{displa
 .ports button{padding:0 0 4px;min-height:0;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:4px}.ports small{font-size:13px;font-weight:500;color:#40504f}
 .ports svg{width:100%;max-width:92px;display:block}
 .plan{padding-block:36px 56px;display:grid;gap:12px}#sync{font-size:14px;color:var(--soft)}
-#home #plan{margin:18px 0 16px;color:#fff;border-left:4px solid var(--hot);padding-left:14px}#plan b{font-size:26px;color:#ffb27a}
+#plan{margin:18px 0 16px;color:#fff;border-left:4px solid var(--hot);padding-left:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:560px}#home #plan p{margin:0;color:#fff}#plan p b{font-size:26px;color:#ffb27a}
+.tdo{display:grid;gap:8px}.tdo button{display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff14;min-height:52px;padding:8px 14px}.tdo i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #cfe5e1;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1}.tdo .ok i{background:#3dff86;border-color:#3dff86;color:#0d3b3f}.tdo span{flex:1}.tdo b{color:#ffb27a;white-space:nowrap}.tdo .ok b{color:#8dffb8}
+#home #plan .good{color:#8dffb8}#home #plan .bad{color:#ffb27a}#plan summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}#plan ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}#plan li{display:grid;color:#cfe5e1;font-size:16px}#plan li.now{color:#fff;border-left:4px solid var(--hot);padding-left:10px}
 </style>
 <section class="top"><div class="wrap">
 <div class="head"><h1 id="title"></h1><button class="lang"></button></div>
 <p id="lead">Exam 350-401, version 1.2. Learn, answer, type the commands. You can stop at any card and continue later.</p>
-<p id="plan"></p>
+<div id="plan"></div>
 <div class="meter"><i id="fill"></i></div><span id="count"></span>
 <div class="go"><button class="main" id="start"></button><button class="ghost" id="dutyb"></button><button class="ghost" id="rev"></button><button class="ghost" id="labs">Type commands</button><button class="ghost" id="dictb"></button><button class="ghost" id="test"></button><button class="ghost" id="trickb"></button><button class="ghost" id="examb"></button></div>
 <div id="rack"></div>
