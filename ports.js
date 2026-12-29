@@ -1,0 +1,136 @@
+// Port names on the drawings of cards and questions, so that "Gi1/0/2" in the text can be found on the picture.
+// The name stands in a small frame next to the device that owns the port.
+(()=>{
+const with_=(f,m)=>()=>{PRT=m;try{return f()}finally{PRT=null}};
+// names on a drawing that exists: C('lesson card', {link number:[first end, second end, changed link options]}), Q for questions
+const C=(k,m)=>k.split(',').forEach(k=>{const[l,c]=k.split(' ');PIC[l][c]=with_(PIC[l][c],m)});
+const Q=(k,m,m2)=>k.split(' ').forEach(k=>{const p=QP[k];QP[k]=[with_(p[0],m),p[1]&&with_(p[1],m2||m),p[2]]});
+// new drawing for a card (N) or a question (X)
+const N=(k,f)=>k.split(',').forEach(k=>{const[l,c]=k.split(' ');(PIC[l]??={})[c]=f});
+const X=(k,f)=>k.split(' ').forEach(k=>{QP[k]=[f,null,0]});
+const g=n=>'Gi1/0/'+n,G0='Gi0/0',G1='Gi0/1',G2='Gi0/2';
+// frequent shapes
+const one=(t,n,p,t2,n2,s='',l='',p2)=>()=>net(125,[[t,85,45,n],[t2,315,45,n2]],[[0,1,s,l,{pa:p,pb:p2}]]);
+const two=(t,a,b,p1,p2,s='hot',l='')=>one(t,a,p1,t,b,s,l,p2);
+const edge=(lan,wan='',r='R1',a=G1,b=G0,s='',s2='')=>()=>net(125,[['pc',45,45,lan],['rt',200,45,r],['cloud',350,45,wan,{in:'internet'}]],[[0,1,s,'',{pb:a}],[1,2,s2,'',{pa:b}]]);
+const pair=(t,n,a,b,na,nb,s1='hot',s2='hot',w='')=>()=>net(125,[[t,80,45,n[0]],[t,320,45,n[1]]],[[0,1,s1,'',{ay:-9,by:-9,pa:a,pb:na}],[0,1,s2,'',{ay:9,by:9,pa:b,pb:nb}]],[],w);
+const ring=x=>`<ellipse cx="200" cy="45" rx="10" ry="22" fill="none" stroke="${AU}" stroke-width="4"/>`+(x?tt(200,92,x,{z:14}):'');
+const fork=(r,pa,a,pb,b,sa='',sb='',la='',lb='')=>()=>net(190,[['rt',70,85,r],['rt',310,35,a],['rt',310,130,b]],[[0,1,sa,la,{pa,dx:24,dy:-12}],[0,2,sb,lb,{pa:pb,dx:24,dy:20}]]);
+// ---- how to read a port name
+const fc=L.find(l=>l.id=='firstcli');
+fc.c.push(['Which port is which?','The name of a port says the speed and the place. Read <b>Gi1/0/2</b> from left to right:'+t('Part|Meaning\nGi|Speed: GigabitEthernet, 1 Gbps. Te = 10 Gbps, Fa = 100 Mbps\n1|Which switch in the stack. If it stands alone: 1\n0|The built-in ports. 1 = the added module with uplinks\n2|Number of the port, written on the case above it')+'<p>A router usually has only two numbers: Gi0/0, Gi0/1.</p><p><b>In a picture</b> the name in the small frame belongs to the device that it stands next to. One cable has two ends, so it has two names. On this cable: Gi1/0/2 of SW1 goes to Gi1/0/7 of SW2.</p><p><b>At work</b> nobody draws it for you, so you ask the switch. <b>Local Intrfce</b> is my port, <b>Port ID</b> is the port of the neighbor.</p>',cli('SW1# show cdp neighbors\nDevice ID   Local Intrfce   Holdtme   Capability   Platform   Port ID\nSW2         Gig 1/0/2       140       S I          C9300      Gig 1/0/7')]);
+SR.firstcli.c.push(['Koji mi je koji port?','Ime porta kaže brzinu i mesto. Čitaj <b>Gi1/0/2</b> sleva nadesno:'+t('Deo|Šta znači\nGi|Brzina: GigabitEthernet, 1 Gbps. Te = 10 Gbps, Fa = 100 Mbps\n1|Koji svič u stack-u. Ako je sam: 1\n0|Ugrađeni portovi. 1 = dodatni modul sa uplink-ovima\n2|Broj porta, piše na kućištu iznad njega')+'<p>Ruter obično ima samo dva broja: Gi0/0, Gi0/1.</p><p><b>Na slici</b> ime u malom okviru pripada uređaju pored kog stoji. Jedan kabl ima dva kraja, pa ima dva imena. Na ovom kablu: Gi1/0/2 na SW1 ide u Gi1/0/7 na SW2.</p><p><b>Na poslu</b> ti to niko ne crta, pa pitaš svič. <b>Local Intrfce</b> je moj port, <b>Port ID</b> je port neighbor-a.</p>']);
+fc.q.push(['SW1 shows this. Which port of SW2 does the cable go into?',['Gi1/0/7','Gi1/0/2','Gi1/0/140'],'Local Intrfce is my port (SW1), Gi1/0/2. Port ID is the port of the neighbor (SW2), Gi1/0/7.','<pre>SW1# show cdp neighbors\nDevice ID   Local Intrfce   Holdtme   Capability   Platform   Port ID\nSW2         Gig 1/0/2       140       S I          C9300      Gig 1/0/7</pre>']);
+SR.firstcli.q.push(['SW1 pokazuje ovo. U koji port na SW2 ulazi kabl?',['Gi1/0/7','Gi1/0/2','Gi1/0/140'],'Local Intrfce je moj port (SW1), Gi1/0/2. Port ID je port neighbor-a (SW2), Gi1/0/7.']);
+// ---- switches
+N('firstcli 6',two('sw','SW1','SW2',g(2),g(7)));
+N('firstcli 4',one('sw','SW1',g(5),'pc','Ana, 2nd floor|Ana, 2. sprat'));
+N('vlan_k 0',one('sw','SW1',g(5),'pc','0011.2233.4455','hot'));
+N('vlan_k 1',one('sw','SW1',g(5),'pc','VLAN 10 (USERS)','hot'));
+C('gw_g 4',{0:['',g(5)]});C('vlan 1',{0:['',g(5)]});
+C('mac 0',{0:['',g(1),{l:''}],1:[g(2),'',{l:''}]});C('mac 2',{0:[g(2),'',{l:'VLAN 10'}]});
+C('vlan_k 2',{0:[g(48),g(48)]});
+C('vlan_k 4',{0:[G0,'',{dx:52}]});
+N('vlan_k 5',one('pc','PC','','rt','R1: 10.1.10.1','hot','',G0));
+C('trunk_d 3',{0:[g(1),g(1)]});N('dtp 3',two('sw','SW1','SW2',g(1),g(1),'hot','trunk'));
+C('stp_g 2',{0:['',g(23),{l:''}]});
+N('stp_k 1',()=>net(125,[['sw',75,45,'SW1'],['sw',215,45,'SW2'],['pc',355,45,'on, off, on|pali se, gasi']],[[0,1,'hot','',{pb:g(1)}],[1,2,'slow','',{pa:g(7)}]]));
+N('stp_d 1',()=>net(125,[['sw',60,45,'SW1'],['sw',210,45,'SW2'],['sw',345,45,'old = root|stari = root',{off:1}]],[[0,1,'hot','cost 4',{pa:g(1),dx:28,dy:-13}],[1,2,'slow','cost 19',{dy:-13}]]));
+C('guard_g 0',{0:[g(1),g(1),{ax:-30,bx:-30}],1:[g(2),g(2),{ax:30,bx:30}]});
+C('guard_g 2',{0:[g(1),g(1),{l:'cost 4',dx:-46,dy:0}],1:[g(2),g(1)],2:[g(2),g(2)]});
+C('guard_g 3',{0:[g(1),g(1),{ax:-30,bx:-30}],1:[g(2),g(2),{ax:30,bx:30}]});
+N('guard_k 1',()=>net(125,[['sw',85,45,'SW1'],['sw',315,45,'someone plugged it in|neko ga uključio',{off:1}]],[[0,1,'red','',{pa:g(7)}]]));
+C('guard_k 5',{0:[g(1),''],2:['',g(2)]});
+N('mst_g 3',()=>net(200,[['sw',200,38,'SW1 = root',{up:1}],['sw',200,152,'SW3']],[[0,1,'dim','20000',{ax:-30,bx:-30,dx:-46,dy:4,pb:g(1)}],[0,1,'hot','1000',{ax:30,bx:30,dx:44,dy:4,pb:g(2)}]]));
+N('mst_k 0',two('sw','SW1','SW2',g(1),g(1),'hot','MST'));
+// ---- EtherChannel
+N('ec 2,ec 3',pair('sw',['SW1','SW2'],g(1),g(2),g(1),g(2),'hot','hot',ring('Po1')));
+N('ec_k 3,ec_d 0',pair('sw',['SW1','SW2'],g(1)+' P',g(2)+' s','','','hot','red',ring('Po1')));
+N('ec_d 1',pair('sw',['SW1','SW2'],g(1),g(2),'','','hot','red',tt(200,24,'VLAN 10, 20',{z:14})+tt(200,76,'VLAN 10',{z:14})));
+C('ec_g 0',{0:[g(1),g(1)],1:[g(2),g(2)]});C('ec_d 2',{0:[g(1),g(1)],1:[g(2),g(2)]});C('ec_u 3',{0:[g(1),g(1)],1:[g(2),g(2)]});
+C('ec_k 5',{0:[g(1),g(1),{ay:-9,by:-9,dy:-13}],1:[g(2),g(2),{ay:9,by:9}]});
+// ---- roads and VRF
+N('vrf 2',edge('GUEST','','R1',G1,''));
+N('path_g 6',()=>net(190,[['pc',35,45,'Ana'],['pc',35,135,'Marko'],['rt',135,90,'R1'],['rt',335,40,'10.0.13.3'],['rt',335,140,'10.0.12.2']],[[0,2,'hot'],[1,2,'green'],[2,3,'hot','',{pa:G1}],[2,4,'green','',{pa:G0}]]));
+C('vrf_g 0',{0:['Gi0/0.10','',{ay:-9,by:-9,dx:34,dy:-9}],1:['Gi0/0.20','',{ay:9,by:9,dx:34,dy:22}]});
+N('vrf_g 1',two('rt','R1','10.0.1.2','Gi0/0.10','','hot','VRF RED'));
+C('vrf_g 2',{0:['','Gi0/0.10'],1:[G0,'']});
+N('vrf_g 4',()=>net(125,[['cloud',50,45,'',{in:'LAN'}],['sw',200,45,'SW1'],['pc',350,45,'10.0.0.50']],[[0,1,'','',{pb:g(1)}],[1,2,'gold','',{pa:G0}]],[],tt(278,28,'Mgmt-vrf',{z:14})));
+N('static_k 1',two('rt','R1','192.0.2.2',G0,''));
+C('static_k 0',{0:[G0,'',{l:''}]});C('static 1',{0:[G0,'',{l:'→ 10.0.0.2',dx:22}]});
+N('eigrp_g 3',fork('R1',G1,'R2: RD 2500',G2,'R3: RD 2800','hot','gold','3000','5000'));
+N('eigrp_k 0',fork('R1',G0,'10.0.12.2',G1,'10.0.13.3','hot','gold','3072','5376'));
+const r12=two('rt','R1: 10.0.12.1','R2: 10.0.12.2',G0,G0);
+N('ospfcfg 1,ospfcfg 4,ospfcfg_g 1,ospfcfg_k 0,ospf_d 1,ospfv3_k 0,ospfv3 3',r12);
+N('ospfcfg_g 3',two('rt','R1','R2: 2.2.2.2',G0,G0,'red'));
+N('ospfcfg_k 3',two('rt','R4: hello 30','192.168.14.1: hello 10',G1,'','red'));
+C('ospfcfg 2',{0:[G0,''],1:[G1,'',{dx:72,dy:8}]});C('ospfcfg_g 0',{0:[G0,G0]});C('ospfcfg_k 2',{1:['',G0]});
+N('ospfv3_j 5',one('pc','PC','','rt','R1: fe80::1','hot','',G1));
+N('ospfv3_g 2',()=>net(125,[['pc',45,45,'users|korisnici'],['rt',200,45,'R1'],['rt',350,45,'R2']],[[0,1,'dim','passive',{pb:G2,dx:-28}],[1,2,'hot','',{pa:G0}]]));
+N('pim_g 1',()=>net(250,[['rt',65,45,'RP 10.0.0.1',{up:1}],['rt',335,45,'10.1.23.3',{up:1}],['rt',200,115,'R2'],['pc',200,200,'viewer|gledalac']],[[0,2,'gold','(*, G)',{pb:G0,dx:-34,dy:16}],[1,2,'hot','(S, G)',{pb:G2,dx:34,dy:16}],[2,3,'hot','',{pa:G1}]]));
+N('pim_k 3',()=>net(125,[['rt',55,45,'10.0.12.2'],['rt',200,45,'R1'],['pc',345,45,'viewer|gledalac']],[[0,1,'hot','',{pb:G0}],[1,2,'gold','',{pa:G1}]]));
+// ---- WAN edge: QoS, NAT, tunnels
+C('qos_u 5',{0:[G0,'',{dx:22,dy:-13}]});
+N('qos_u 6',edge('','WAN','R1','',G0,'','hot'));N('queue_k 2,queue_d 0',edge('','WAN','R1','',G0,'','hot'));
+N('queue_d 3',()=>net(125,[['rt',70,45,'R1: 100 Mbps'],['cloud',330,45,'100 Mbps',{in:'ISP'}]],[[0,1,'hot','1 Gbps',{pa:G0,dx:22,dy:-13}]]));
+C('fhrp 3',{0:[G0,'']});C('fhrp_k 2',{0:['',G0]});C('fhrp_u 4',{0:['',g(48)]});
+N('nat 3',edge('inside / 10.1.1.0','outside'));C('nat_d 3',{0:['',G0]});C('fhrp_k 5',{2:[G0,'',{dx:0,dy:-18}]});
+const lans=()=>net(190,[['pc',45,40,'10.1.1.0'],['pc',45,130,'10.1.2.0'],['rt',200,85,'R1'],['cloud',350,85,'',{in:'internet'}]],[[0,2,'green','',{pb:G1}],[1,2,'red','',{pb:G2}],[2,3,'green','',{pa:G0}]]);
+N('nat_d 0,nat_d 1',lans);
+const tun=(n,a,b,o={})=>()=>net(170,[['rt',70,95,a],['cloud',200,95,'',{in:'internet'}],['rt',330,95,b]],[[0,1,'','',{pa:G0}],[1,2,'','',{pb:o.g2}]],[],`<path d="M70 70V38H330V70" stroke="${O}" stroke-width="4" stroke-dasharray="7 6" fill="none"/>`+tag(200,38,n,'hot'));
+N('gre 2',tun('Tunnel1: 172.16.0.0/30','R1','R2: 198.51.100.2'));
+C('ipsec_g 0',{0:[G0,'']});
+N('trouble 4',r12);
+N('snmp 4',one('rt','R1',G1,'rt','R2','red'));
+N('nflow 3',()=>net(200,[['cloud',50,45,'',{in:'LAN'}],['rt',200,45,'R1'],['cloud',350,45,'',{in:'internet'}],['srv',200,150,'10.0.0.60']],[[0,1,'hot','',{pb:G0}],[1,2],[1,3,'gold','UDP 2055',{dx:44,dy:14}]]));
+N('sla 1',one('rt','R1',G0,'rt','198.51.100.1','hot','ping'));C('nflow_k 4',{0:[G0,'']});C('sla_d 2',{0:[G0,'']});
+C('span 2,nflow_k 3',{0:['',g(1)],2:[g(9),'',{dx:56,dy:14}]});
+const rsp=()=>net(205,[['sw',95,40,'SW1',{up:1}],['sw',305,40,'SW2',{up:1}],['pc',95,150,'?'],['pc',305,150,'Wireshark']],[[0,2,'hot','',{pa:g(1)}],[0,1,'gold','VLAN 99'],[1,3,'gold','',{pa:g(9)}]],[[[0,1,3],'gold',{d:3}]]);
+const ers=()=>net(205,[['sw',75,40,'SW1',{up:1}],['cloud',210,40,'',{in:'IP'}],['pc',345,40,'10.9.9.9'],['pc',75,150,'?']],[[0,3,'','',{pa:g(1)}],[0,1,'hot','GRE'],[1,2,'hot']],[[[0,1,2],'gold',{d:3.5}]]);
+N('span 3,span_g 0',rsp);N('span_g 1',ers);
+N('trouble_j 0',one('sw','SW1',g(7),'pc','PC','red'));
+N('trouble_j 5',()=>net(125,[['pc',45,45,'PC'],['sw',200,45,'SW1'],['sw',350,45,'SW2']],[[0,1,'','copper|bakar',{pb:g(7),dx:-26,dy:-13}],[1,2,'hot','fiber|optika',{pa:'Te1/1/1',dx:16,dy:-14}]]));
+N('snmp_j 0',()=>net(125,[['srv',50,45,'10.0.0.90'],['rt',200,45,'R1'],['cloud',350,45,'',{in:'LAN'}]],[[0,1,'gold','archive',{dy:-13}],[1,2,'','',{pa:G1}]]));
+N('trouble_k 1',two('rt','R1','R2',G1,''));N('trouble_k 4',edge('10.1.1.5','','R1','',G0,'hot','hot'));
+N('acl 3',()=>net(125,[['pc',45,45,'10.1.1.0/24'],['rt',200,45,'R1'],['srv',350,45,'10.2.0.10 : 443']],[[0,1,'hot','in',{pb:G1,dx:-28,dy:-13}],[1,2,'green']]));
+N('copp 5',edge('LAN','','R1','',G0));C('threat_g 3',{0:['',G1],1:[G0,'']});
+// ---- questions
+const sq={0:[g(1),g(1)],1:[g(2),g(1)],2:[g(2),g(1)],3:[g(2),g(2)]};
+Q('stp_u0 stp_u1',sq);
+Q('stp0 stp2',{});
+Q('guard_g0 t27 x36',{0:[g(1),g(1)],1:[g(2),g(2)]});Q('stp_d0',{0:['',g(1)],1:['',g(2)]});
+Q('guard_g2',{0:[g(3),g(3)],1:[g(1),g(1)],2:[g(1),g(2)]});
+Q('ec1 ec_d0',{0:[g(1),g(1)],1:[g(2),g(2)]});
+X('ipsec_d1 x21',tun('Tunnel1','R1','R2'));
+Q('trouble_j0',{0:['Te1/1/1','Te1/1/1']});
+X('path_g3',()=>net(130,[['pc',30,45,''],['rt',125,45,'A / 10.1.0.0/16'],['cloud',240,45,'',{in:'internet'}],['rt',350,45,'B / 10.2.0.0/16']],[[0,1],[1,2,'','',{pa:G0}],[2,3]]));Q('fhrp3 fhrp_d0 t35 x60',{0:['',G0]});
+Q('nat1 nat_d1 nat_g1',{0:['',G1],1:[G0,'']});
+X('gw_g2',one('pc','PC','','sw','SW1','red','',g(5)));
+X('vlan_k0',two('sw','SW1','SW2',g(48),g(48),'','trunk'));
+X('vlan_k1',()=>net(125,[['rt',85,45,'R1'],['sw',315,45,'SW1']],[[0,1,'','trunk',{pa:'Gi0/0.10',dx:20}]]));
+X('trunk_d2',two('sw','SW1','SW2',g(1),'','','trunk'));
+X('stp_g2',one('sw','this switch|ovaj svič',g(23),'sw','?'));X('stp_u2',one('sw','this switch|ovaj svič',g(7),'non',''));
+X('stp_d2',()=>net(125,[['non',45,45,''],['sw',200,45,'SW1'],['non',355,45,'']],[[0,1,'','',{pb:g(2)}],[1,2,'','',{pa:g(3)}]],[],tag(45,45,'?')+tag(355,45,'?')));
+X('guard_k0',one('sw','SW1',g(3),'sw','?'));
+X('ec_g0',pair('sw',['SW1','SW2'],g(1),g(2),g(1),g(2),'','',ring('Po1')));
+X('ec_k0 x32 ec_d1',pair('sw',['SW1','SW2'],g(1),g(2),'','','','',ring('Po1')));
+X('ec_d2',pair('sw',['SW1','SW2'],g(1),g(2),'','','','red',ring('Po1')));
+X('ec_k4 x126 ec_u0',pair('sw',['SW1','SW2'],'','','','','','',ring('Po1')));
+X('path_g1',tun('Tunnel1','R1','R2'));X('ipsec_k0',tun('Tunnel100','R1','R2'));
+X('static_k0',()=>net(190,[['rt',70,85,'R1'],['cloud',310,35,'192.0.2.1',{in:'ISP1'}],['cloud',310,130,'198.51.100.1',{in:'ISP2'}]],[[0,1,'','',{pa:G0}],[0,2,'','',{pa:G1}]]));
+X('eigrp_g0',fork('R1',G1,'10.1.2.2',G2,'10.1.3.3'));
+X('lsa_d0',fork('R1',G0,'10.0.13.1',G1,'10.0.34.4','','','31','120'));
+X('ospfcfg_g0 ospf_d0 x43',two('rt','R1','R2: 10.0.12.2',G0,G0,''));X('ospfcfg_g2',two('rt','R1','R2: 2.2.2.2',G0,G0,'red'));
+X('ospfcfg_k0',two('rt','my router|moj ruter','neighbor',G1,'',''));
+X('lsa_d2',()=>net(125,[['rt',45,45,'R9'],['cloud',150,45,'',{in:'5 hops'}],['rt',255,45,'R1'],['rt',355,45,'10.0.12.2']],[[0,1],[1,2],[2,3]]));
+X('lsa_u2',fork('R1','','BG','','NS','','','30','5'));
+X('ospfv3_j2',one('pc','2001:DB8:10::25','','rt','R1','','',G1));
+X('pim_g0',()=>net(125,[['rt',85,45,'10.1.23.3'],['rt',315,45,'R1']],[[0,1,'','239.1.1.1',{pb:G2,dx:-22}]]));X('pim_k0',()=>net(125,[['rt',85,45,'10.0.12.2'],['rt',315,45,'R1']],[[0,1,'','239.1.1.1',{pb:G0,dx:-22}]]));
+X('queue_k0',()=>net(125,[['tel',45,45,'phone|telefon'],['sw',140,45,'SW1'],['rt',245,45,'R1'],['cloud',360,45,'',{in:'WAN'}]],[[0,1],[1,2],[2,3,'','',{pa:G0,bx:12}]]));
+X('fhrp_k2',edge('','ISP','R1','',G0));X('nat_d0',edge('LAN',''));
+X('span_g1',ers);X('x72',()=>net(205,[['sw',95,40,'SW1',{up:1}],['sw',305,40,'SW2',{up:1}],['pc',95,150,'PC'],['pc',305,150,'analyzer']],[[0,2,'','',{pa:g(1)}],[0,1,'','VLAN 99'],[1,3,'','',{pa:g(9)}]]));
+X('trouble_j3',one('sw','SW1','Te1/1/1','sw','SW2','','fiber|optika'));
+X('threat_g1',edge('INSIDE','OUTSIDE'));X('x57',()=>net(125,[['pc',45,45,'PC'],['rt',200,45,'R1: PBR'],['cloud',350,45,'',{in:'WAN'}]],[[0,1,'','',{pb:G1}],[1,2]]));
+X('x81',()=>net(125,[['rt',85,45,'R1: ACL out'],['cloud',315,45,'',{in:'WAN'}]],[[0,1,'','',{pa:G0}]]));
+X('x125',()=>net(125,[['sw',65,45,'SW1'],['tel',220,45,'VLAN 20'],['pc',350,45,'VLAN 10']],[[0,1,'','',{pa:g(5)}],[1,2]]));
+})();

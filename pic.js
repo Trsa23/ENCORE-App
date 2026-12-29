@@ -32,11 +32,18 @@ const env=(c)=>box(-11,-8,22,16,2.5,c||O,'#fff')+`<path d="M-10 -7L0 2L10 -7" st
 // a packet that travels along points
 const pk=(pts,c,o={})=>{const p='M'+pts.map(q=>q.join(' ')).join('L');if(still()){const a=pts[0],b=pts[1];return`<g transform="translate(${(a[0]+b[0])/2} ${(a[1]+b[1])/2})">${env(COL[c])}</g>`}
  return`<g>${env(COL[c])}<animateMotion dur="${o.d||3.5}s" begin="${-(o.b||0)}s" repeatCount="indefinite" path="${p}" calcMode="linear"/></g>`};
-const cab=(x1,y1,x2,y2,s='',l,p={})=>{const mx=x1+(x2-x1)*(p.t??.5)+(p.dx||0),my=y1+(y2-y1)*(p.t??.5)+(p.dy??-9);const c=s=='blk'?G:COL[s]||'var(--ink)';
- return`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${s=='hot'||s=='gold'||s=='green'?5:3}" ${s=='blk'||s=='dash'||s=='dim'?'stroke-dasharray="7 6"':''} stroke-linecap="round" fill="none"/>${s=='blk'||s=='red'?`<path d="M${(x1+x2)/2-9} ${(y1+y2)/2-9}l18 18m0 -18l-18 18" stroke="${RD}" stroke-width="5" stroke-linecap="round"/>`:''}`+(l?['LBL',tt(mx,my,l,{h:1,z:14})].join(''):'')};
+const cab=(x1,y1,x2,y2,s='',l,p={})=>{const mx=x1+(x2-x1)*(p.t??.5)+(p.dx||0),my=y1+(y2-y1)*(p.t??.5)+(p.dy??-9);const c=s=='blk'?G:COL[s]||'var(--ink)',XX=x1+(x2-x1)*(p.xt??.5),XY=y1+(y2-y1)*(p.xt??.5);
+ return`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${s=='hot'||s=='gold'||s=='green'?5:3}" ${s=='blk'||s=='dash'||s=='dim'?'stroke-dasharray="7 6"':''} stroke-linecap="round" fill="none"/>${s=='blk'||s=='red'?`<path d="M${XX-9} ${XY-9}l18 18m0 -18l-18 18" stroke="${RD}" stroke-width="5" stroke-linecap="round"/>`:''}`+(l?['LBL',tt(mx,my,l,{h:1,z:14})].join(''):'')};
 // network: nodes [type,x,y,label,opts], links [from,to,style,label,opts], packets [[node...],color,opts], extra svg
-const net=(h,N,K=[],P=[],x='',alt)=>{const L1=K.map(([a,b,s,l,o={}])=>cab(N[a][1]+(o.ax||0),N[a][2]+(o.ay||0),N[b][1]+(o.bx||0),N[b][2]+(o.by||0),s,l,o)),lines=L1.map(s=>s.split('LBL')[0]).join(''),lab=L1.map(s=>s.split('LBL')[1]||'').join('');
- return svg(h,(x.under||'')+lines+P.map(([p,c,o])=>pk(p.map(i=>Array.isArray(i)?i:[N[i][1],N[i][2]]),c,o)).join('')+N.map(dev).join('')+lab+(typeof x=='string'?x:x.over||''),alt)};
+// port names: a small frame on the cable, right next to the device that owns the port. PRT[link number]=[name at the first end, name at the second end, changed link options]
+let PRT=null;
+const WW={sw:36,l3:36,rt:28,pc:22,srv:17,fw:25,cloud:34,cam:22,tel:17,usr:17,ctl:27,non:4};
+const port=(A,B,ox,oy,qx,qy,n)=>{const x1=A[1]+ox,y1=A[2]+oy,x2=B[1]+qx,y2=B[2]+qy,l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,w=n.length*6.7+8,up=A[4]?.up,H=(HH[A[0]]||0)+4+(A[3]&&Math.abs(v)>.25&&(v>0)==!up?18*Math.min(1,Math.abs(v)*1.6):0);
+ const W=(WW[A[0]]||20)-Math.abs(ox),d=Math.min(Math.abs(u)>.01?(W+w/2+3)/Math.abs(u):1e9,Math.abs(v)>.01?(H+8-Math.abs(oy))/Math.abs(v):1e9),x=x1+u*d,y=y1+v*d;
+ return`<g class="port"><rect x="${x-w/2}" y="${y-8}" width="${w}" height="16" rx="4" fill="var(--tint)" stroke="${G}" stroke-width="1.5"/>${tt(x,y+4.5,n,{z:12})}</g>`};
+const net=(h,N,K=[],P=[],x='',alt)=>{const R=PRT;PRT=null;if(R)K=K.map((k,i)=>R[i]?.[2]?[k[0],k[1],k[2],R[i][2].l??k[3],{...k[4],...R[i][2]}]:k);K=K.map((k,i)=>{const q=R?.[i]||[k[4]?.pa,k[4]?.pb];return q[0]||q[1]?[k[0],k[1],k[2],k[3],{dy:-14,xt:q[0]&&q[1]?.5:q[0]?.68:.32,...k[4]}]:k});const L1=K.map(([a,b,s,l,o={}])=>cab(N[a][1]+(o.ax||0),N[a][2]+(o.ay||0),N[b][1]+(o.bx||0),N[b][2]+(o.by||0),s,l,o)),lines=L1.map(s=>s.split('LBL')[0]).join(''),lab=L1.map(s=>s.split('LBL')[1]||'').join('');
+ const pl=K.map(([a,b,s,l,o={}],i)=>{const q=R?.[i]||[o.pa,o.pb],A=N[a],B=N[b],c=[o.ax||0,o.ay||0],e=[o.bx||0,o.by||0];return(q[0]?port(A,B,...c,...e,q[0]):'')+(q[1]?port(B,A,...e,...c,q[1]):'')}).join('');
+ return svg(h,(x.under||'')+lines+P.map(([p,c,o])=>pk(p.map(i=>Array.isArray(i)?i:[N[i][1],N[i][2]]),c,o)).join('')+N.map(dev).join('')+lab+pl+(typeof x=='string'?x:x.over||''),alt)};
 const zone=(x,y,w,h,l,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${COL[c]||G}" fill-opacity=".13" stroke="${COL[c]||G}" stroke-width="2.5"/>${l?tt(x+w/2,y+18,l,{z:15}):''}`;
 const tag=(x,y,s,c,w)=>{const t=pick(s);w=w||t.length*8+16;return box(x-w/2,y-12,w,24,6,COL[c]||DP)+tt(x,y+5,s,{z:14,f:c&&c!='red'&&c!='dim'?'#1d0d00':'#fff'})};
 // conversation: actors [type,label], messages [from,to,text,color]

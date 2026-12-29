@@ -70,7 +70,7 @@ const LN=String.raw`
 ^spanning-tree vlan (\S+) priority (\d+)$ ¦ In VLAN $1 the priority is $2. The lowest becomes the root. ¦ U VLAN-u $1 priority je $2. Najmanji postaje root.
 ^spanning-tree vlan (\d+) root primary$ ¦ Calculates a low priority once, so that this switch becomes the root for VLAN $1. ¦ Jednom izračuna mali priority, da ovaj svič postane root za VLAN $1.
 ^spanning-tree vlan (\d+) root secondary$ ¦ This switch is the spare root for VLAN $1. ¦ Ovaj svič je rezervni root za VLAN $1.
-^spanning-tree vlan (\d+) cost (\d+)$ ¦ For VLAN $1 this port costs $2, so I would rather go this way to the root. ¦ Za VLAN $1 ovaj port košta $2, pa radije idem ovuda do root-a.
+^spanning-tree vlan (\d+) cost (\d+)$ ¦ For VLAN $1 this port costs $2. A lower number = I would rather go this way to the root, a higher one = I avoid it. ¦ Za VLAN $1 ovaj port košta $2. Manji broj = radije idem ovuda do root-a, veći = izbegavam ga.
 ^spanning-tree port-priority (\d+)$ ¦ The priority of the port, $1. The neighbor below looks at it when he chooses between two equal cables. ¦ Prednost porta, $1. Gleda je neighbor ispod kad bira između dva ista kabla.
 ^show spanning-tree vlan (\d+)$ ¦ Shows the tree for VLAN $1: who is the root and what the ports do. ¦ Pokaže tree za VLAN $1: ko je root i šta rade portovi.
 ^show spanning-tree vlan (\d+) detail \| include ¦ From the long output takes only the lines about changes and from where they came. ¦ Iz dugog ispisa uzme samo redove o promenama i odakle su došle.
