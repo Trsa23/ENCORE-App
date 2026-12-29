@@ -173,7 +173,7 @@ k:['Allow only SSH with a local user','R1','Domain name lab.local|^ip domain-nam
 add({ch:26,id:'aaa',n:'AAA',x:'5.1.b',v:'do',r:'803-809',c:[
 ['Three questions',tbl([['A','Question'],['Authentication','Who are you?'],['Authorization','What may you do?'],['Accounting','What did you do?']])],
 ['TACACS+ or RADIUS',tbl([['','TACACS+','RADIUS'],['Port','TCP 49','UDP 1812, 1813'],['Encrypts','Whole message body','Only the password'],['AAA parts','Separate','Authentication and authorization together'],['Best for','Managing devices','Users who enter the network']])+'<p>TACACS+ can check <b>every command</b>.</p>'],
-['Read a method list','Try TACACS+ first. If the server <b>does not answer</b>, use the local list. If the server says <b>no</b>, it is no: the local list is not tried.',cli('aaa authentication login default group tacacs+ local')],
+['Read a method list','Try TACACS+ first. If the server <b>does not answer</b>, use the local list. If the server says <b>no</b>, it is no: the local list is not tried.',cli('R1(config)# aaa authentication login default group tacacs+ local')],
 ['Configure it',cli('R1(config)# aaa new-model\nR1(config)# tacacs server ISE\nR1(config-server-tacacs)# address ipv4 10.0.0.70\nR1(config-server-tacacs)# key S3cret\nR1(config)# aaa authentication login default group tacacs+ local\nR1(config)# aaa authorization exec default group tacacs+ local')],
 ['default or a name','The <b>default</b> list applies to all lines by itself. A named list works only where you put it: <code>login authentication CONSOLE</code>.']],
 w:'Create a local user with level 15 <b>before</b> you type <code>aaa new-model</code>. Otherwise you can lock yourself out at once.',

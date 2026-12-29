@@ -808,6 +808,7 @@ const LN=String.raw`
 ^Latest operation return code: Timeout$ ¦ The last test got no answer. ¦ Poslednji test nije dobio odgovor.
 ^Number of successes: (\d+)$ ¦ The test succeeded $1 times. ¦ Test je uspeo $1 puta.
 ^Number of failures: (\d+)$ ¦ It failed $1 times. If this grows, the fault is happening now. ¦ Nije uspeo $1 puta. Ako ovo raste, kvar je upravo sada.
+^Extended IP access list (\w+)$ ¦ The list is called $1 and it looks at source, destination and port. ¦ Spisak se zove $1 i gleda izvor, odredište i port.
 ^Standard IP access list (\w+)$ ¦ The list is called $1 and it looks only at the source. ¦ Spisak se zove $1 i gleda samo izvor.
 ^(\d+) permit (\S+), wildcard bits (\S+) \((\d+) matches\)$ ¦ Row $1 lets through addresses from the network $2 (wildcard $3). It caught $4 packets. ¦ Red $1 pušta adrese iz mreže $2 (wildcard $3). Uhvatio je $4 paketa.
 ^-> 400 Bad Request$ ¦ The answer: the request is not good. ¦ Odgovor: zahtev nije dobar.
@@ -825,7 +826,7 @@ const LN=String.raw`
 `.trim().split('\n').map(r=>{const p=r.split(' ¦ ');if(p.length!=3)throw Error('y: '+r);const g=p[0].match(/^@(\S+) (.*)$/);return[new RegExp(g?g[2]:p[0]),p[1],p[2],g?g[1]:'']});
 const lineOf=raw=>raw.replace(/^\s*[A-Za-z][\w-]+(\([\w-]+\))?[#>]\s*/,'').replace(/\s+#\s.*$/,'').trim();
 const explainLine=(raw,sr,all='')=>{const s=lineOf(raw);if(!s)return'';for(const[r,e,x,g]of LN){if(g&&!all.includes(g))continue;const m=s.match(r);if(m)return(sr?x:e).replace(/\$(\d)/g,(_,n)=>(m[n]??'').trim().replace(/</g,'&lt;'))}return null};
-const lineBox=(pre,sr,known)=>{const t=pre.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&#64;/g,'@'),seen={},o=[];t.split('\n').forEach(l=>{const s=lineOf(l);if(!s||seen[s]||(known||'').includes(`<code>${s.replace(/</g,'&lt;')}</code>`))return;seen[s]=1;const x=explainLine(l,sr,t);if(x)o.push([s,x])});
-return o.length?`<details class="ln"${lnOpen?' open':''}><summary>${sr?'Red po red':'Line by line'}</summary>${o.map(([a,b])=>`<div><code>${a.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</code><p>${b}</p></div>`).join('')}</details>`:''};
+const lineBox=(pre,sr,known)=>{const t=pre.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&#64;/g,'@'),seen={},o=[];t.split('\n').forEach(l=>{const s=lineOf(l);if(!s||seen[s]||(known||'').includes(`<code>${s.replace(/</g,'&lt;')}</code>`))return;seen[s]=1;const x=explainLine(l,sr,t);if(x)o.push([s,x,(l.match(/^\s*([A-Za-z][\w-]+(\([\w-]+\))?[#>])\s/)||[])[1]||''])});
+return o.length?`<details class="ln"${lnOpen?' open':''}><summary>${sr?'Red po red':'Line by line'}</summary>${o.map(([a,b,p])=>`<div>${p?`<span class="pm">${p.replace('>','&gt;')}</span> `:''}<code>${a.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</code><p>${b}</p></div>`).join('')}</details>`:''};
 let lnOpen=true;try{lnOpen=localStorage.getItem('encor-ln')!='0'}catch(e){}
 if(typeof document!='undefined')document.addEventListener('toggle',e=>{if(e.target.classList?.contains('ln')){lnOpen=e.target.open;try{localStorage.setItem('encor-ln',lnOpen?'1':'0')}catch(x){}}},true);
