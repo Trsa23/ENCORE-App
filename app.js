@@ -17,14 +17,16 @@ const $=i=>document.getElementById(i),KEY='encor-v1',RK='encor-round',GAP=[1,2,4
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
-let S={done:{},q:{}},R=null,saved=null,remote=null,busy=false,again=false;
+let S={done:{},q:{}},R=null,saved=null,side=null,remote=null,busy=false,again=false;
 {const o=read(KEY);if(o&&o.done&&o.q)S=o}S.rs??={};S.ex??=[];S.st??={};S.gm??={};S.tk??={};
 const byId=id=>L.findIndex(l=>l.id==id);
 const okRound=r=>r&&Array.isArray(r.s)&&r.p<r.s.length&&(r.id==null||byId(r.id)>=0)&&r.s.every(s=>s.t!='q'||QS[s.k]);
 const QS={};for(const l of L)l.q.forEach((q,i)=>QS[l.id+i]={k:l.id+i,q,l});
 {const r=read(RK);if(okRound(r)){ // rounds saved by an older version began with review questions from other lessons
  if(r.id){const old=s=>s.t=='q'&&QS[s.k].l.id!=r.id;r.p-=r.s.slice(0,r.p).filter(old).length;r.s=r.s.filter(s=>!old(s))}
- saved=r.p?r:null}}
+ if(r.id)saved=r.p?r:null;else{if(r.p&&!read(RK+'2'))write(RK+'2',r);write(RK,null)}}const x=read(RK+'2');if(okRound(x)&&x.p&&!x.id)side=x}
+// a lesson in progress and a review or test in progress are kept apart, so one never replaces the other
+function hold(v){if(R.id){saved=v;write(RK,v)}else{side=v;write(RK+'2',v)}}
 // done values: a day number in old saves, a timestamp in new ones. rs[lesson] = when it was reset, so a reset also wins on other devices
 const at=v=>v<1e6?v*864e5:v;
 const clean=()=>{for(const id in S.rs){if(at(S.done[id]??0)<=S.rs[id])delete S.done[id];if(S.st[id]<=S.rs[id])delete S.st[id];for(const k of [0,1,2,3,4,5,6,7,'k'])if(S.q[id+k]?.t<=S.rs[id])delete S.q[id+k]}};
@@ -101,7 +103,7 @@ function home(){armed=null;synced();
  $('rack').innerHTML=Object.keys(CH).map(Number).map((c,x)=>{const a=L.filter(l=>l.ch==c),k=a.filter(l=>S.done[l.id]!=null).length,on=openCh==c||openCh=='all',lamp=k==a.length?'#1fae5b':a.some(touched)?'#ff7a1a':'#7d8c8a';
   return `<h2 class="unit${on?' on':''}" id="ch${c}" style="order:${x*2}"><button data-ch="${c}" aria-expanded="${on}"><i style="background:${lamp}"></i><span>${c}. ${tr(CH,CHS)[c]}</span><span class="n">${k}/${a.length}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5l5-5" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button></h2>${on?`<section class="ub" id="cb${c}" aria-label="${tr(CH,CHS)[c]}" style="--a:${x*2+1};--b:${(x|1)*2+1}"><p>${c}. ${tr(CH,CHS)[c]}</p><div class="ports">${a.map(port).join('')}</div>${a.some(touched)?`<button class="rst" data-reset="${c}">${tr('Reset chapter','Resetuj poglavlje')}</button>`:''}</section>`:''}`}).join('');
  plan(n);$('fill').style.width=100*n/L.length+'%';$('count').textContent=tr(`${n} of ${L.length} lessons done`,`${n} od ${L.length} lekcija završeno`);
- $('start').textContent=saved?`${tr('Continue','Nastavi')}: ${saved.id?V(L[byId(saved.id)]).n:nm(saved.name)}`:nx?`${tr('Start','Kreni')}: ${V(nx).n}`:tr('All lessons done. Take a test','Sve lekcije su gotove. Uradi test');
+ $('start').textContent=saved?`${tr('Continue','Nastavi')}: ${V(L[byId(saved.id)]).n}`:nx?`${tr('Start','Kreni')}: ${V(nx).n}`:tr('All lessons done. Take a test','Sve lekcije su gotove. Uradi test');
  $('rev').textContent=`${tr('Review','Ponovi')} (${d})`;$('rev').disabled=!d;$('rev').style.opacity=d?1:.55;
 }
 // a lesson always opens on its own first card; questions due for review wait under the Review button
@@ -159,7 +161,7 @@ function help(full){const s=R.s[R.p],c=steps(L[byId(s.id)])[s.i];if(!c)return;co
  if(full){s.hint=w.length;s.miss++}else s.hint=Math.min(s.hint+1,w.length);
  if(!full&&s.hint==w.length&&w.length>1)s.miss++;
  s.log.push('! '+w.slice(0,s.hint).join(' ')+(s.hint<w.length?' ...':''));term()}
-function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];if(R.p)write(RK,R);
+function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];if(R.p)hold(R);
  $('log').textContent=s.log.join('\n');$('log').scrollTop=1e6;$('tform').hidden=$('tools').hidden=s.ok;
  $('task').textContent=s.ok?(s.miss?tr('Done. Try it again tomorrow without showing the command.','Gotovo. Probaj sutra opet, bez prikazane komande.'):tr('Done, all by yourself.','Gotovo, sve si sam.')):`${s.i+1} ${tr('of','od')} ${st.length}: ${c.t}`;
  if(!s.ok){$('prompt').textContent=c.p;$('cmd').value='';$('cmd').focus({preventScroll:true})}
@@ -169,7 +171,7 @@ function term(){const s=R.s[R.p],st=steps(L[byId(s.id)]),c=st[s.i];if(R.p)write(
 // text around tables, commands and drawings goes into paragraphs, so bold words stay inside their sentence
 const body=(h,k)=>(h||'').split(/(<div class="scroll">[\s\S]*?<\/div>|<pre>[\s\S]*?<\/pre>|<div class="fig[\s\S]*?<\/svg><\/div>)/).map((x,i)=>{if(i%2)return k!=null&&x.startsWith('<pre>')?x+lineBox(x,lang=='sr',k):x;x=x.replace(/^(\s|<br>)+|(\s|<br>)+$/g,'');return!x||/<(p|ul|ol|div)\b/.test(x)?x:`<p>${x}</p>`}).join('');
 function draw(){
- const s=R.s[R.p],l=R.id?V(L[byId(R.id)]):null;show('play');if(R.p&&R.id&&!S.st[R.id]){S.st[R.id]=Date.now();save()}if(R.p){saved=s.t=='end'?null:R;write(RK,saved)} // opening a lesson by accident does not replace the one in progress
+ const s=R.s[R.p],l=R.id?V(L[byId(R.id)]):null;show('play');if(R.p&&R.id&&!S.st[R.id]){S.st[R.id]=Date.now();save()}if(R.p)hold(s.t=='end'?null:R); // opening a lesson by accident does not replace the one in progress
 
  $('steps').innerHTML=R.s.map((_,i)=>`<i class="${i<=R.p?'on':''}"></i>`).join('');
  $('back').hidden=!R.p||s.t=='end';$('back').textContent=tr('Back','Nazad');$('next').hidden=false;$('next').textContent=tr('Next','Dalje');let h='';
@@ -199,7 +201,7 @@ const back=()=>{if(R.p&&R.s[R.p].t!='end'){R.p--;draw()}};
 $('rack').onclick=e=>{const u=e.target.closest('[data-ch]');if(u){const c=+u.dataset.ch;setOpen(openCh==c?-1:c);home();const n=$('ch'+c);n.querySelector('button').focus({preventScroll:true});const y=n.getBoundingClientRect().top;if(y<0||($('cb'+c)||n).getBoundingClientRect().bottom>innerHeight)scrollBy(0,y-12);return}const z=e.target.closest('[data-reset]');if(z)return ask(z,L.filter(l=>l.ch==z.dataset.reset));const b=e.target.closest('[data-id]');if(b)begin(b.dataset.id)};
 $('start').onclick=()=>{if(saved){R=saved;return draw()}const n=L.find(l=>S.done[l.id]==null);n?begin(n.id):test()};
 $('all').onclick=e=>ask(e.currentTarget,L);
-$('rev').onclick=()=>set('Review',due().slice(0,12).map(x=>quiz(x.k)));$('test').onclick=test;$('labs').onclick=labs;$('lback').onclick=home;$('dictb').onclick=()=>{$('dcq').value='';dict();scrollTo(0,0)};$('dcback').onclick=()=>{home();scrollTo(0,0)};$('dcq').oninput=dictList;$('dcl').onclick=e=>{const b=e.target.closest('[data-id]');if(b){ret={f:dict,y:scrollY};begin(b.dataset.id)}};
+const go=(n,f)=>()=>{if(side?.name==n){R=side;draw()}else f()};$('rev').onclick=go('Review',()=>set('Review',mix(due().slice(0,24)).slice(0,12).map(x=>quiz(x.k))));$('test').onclick=go('Test',test);$('labs').onclick=labs;$('lback').onclick=home;$('dictb').onclick=()=>{$('dcq').value='';dict();scrollTo(0,0)};$('dcback').onclick=()=>{home();scrollTo(0,0)};$('dcq').oninput=dictList;$('dcl').onclick=e=>{const b=e.target.closest('[data-id]');if(b){ret={f:dict,y:scrollY};begin(b.dataset.id)}};
 $('lablist').onclick=e=>{const b=e.target.closest('[data-id]');if(b){ret={f:labs,y:scrollY};set('Commands',[lab(b.dataset.id)])}};
 $('card').addEventListener('toggle',e=>{if(e.target.id=='more'){moreOpen=e.target.open;try{localStorage.setItem('encor-more',moreOpen?'1':'0')}catch(x){}}},true);
 $('next').onclick=next;$('back').onclick=()=>R.s[R.p].t=='end'?leave():back();$('quit').onclick=leave;
