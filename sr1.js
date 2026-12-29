@@ -71,7 +71,7 @@ q:[['Svič je priključen u port sa PortFast i BPDU guard. Šta se dešava?',['P
 ['Šta blokira port koji naglo prestane da prima BPDU?',['Loop guard','PortFast','Root guard'],'Bez njega bi tišina mogla da otvori blokiran port i napravi loop.']],
 k:['Zaštiti korisnički port Gi1/0/5 i port ka sviču Gi1/0/24','Otvori port Gi1/0/5','Preskoči čekanje na ovom portu','Ugasi ga ako stigne BPDU','Otvori port Gi1/0/24','Svič iza njega nikad ne sme da bude root','Prikaži portove koje je zaštita blokirala']});
 sr('mst',{n:'MST',c:[
-['Tree za svaki VLAN je rasipanje','Sa 500 VLAN-ova PVST+ vodi 500 stabala, a pravih puteva imaš obično dva. <b>MST</b> (802.1s) stavlja mnogo VLAN-ova u jednu <b>instancu</b>. Sa dve instance koristiš oba uplinka.',t('Instanca|VLAN-ovi|Root\n1|10, 20|SW1\n2|30, 40|SW2')],
+['Tree za svaki VLAN je rasipanje','Sa 500 VLAN-ova PVST+ vodi 500 tree-ova, a pravih puteva imaš obično dva. <b>MST</b> (802.1s) stavlja mnogo VLAN-ova u jednu <b>instancu</b>. Sa dve instance koristiš oba uplinka.',t('Instanca|VLAN-ovi|Root\n1|10, 20|SW1\n2|30, 40|SW2')],
 ['Region mora potpuno da se poklopi','Svičevi su u istom <b>regionu</b> samo ako im je isto troje: <b>ime</b>, <b>revision</b> broj i <b>raspored VLAN-ova po instancama</b>.'],
 ['Instanca 0 je posebna','Instanca 0 je <b>IST</b>. Svi VLAN-ovi kreću u njoj. Ona nosi BPDU-ove za ceo region i priča sa svičevima spolja. Spolja region izgleda kao jedan veliki svič.'],
 ['Podešavanje','@'],

@@ -100,7 +100,7 @@ np('sda_g',3,()=>pkt([['VXLAN',[['flags',2,''],['Group Policy ID: SGT',5,'hot'],
 np('sda_g',0,()=>net(188,[['sw',100,90,'Fabric'],['rt',215,40,'Internal'],['rt',215,140,'Default'],['srv',340,40,'DC'],['cloud',340,140,'',{in:'Internet'}]],[[0,1,'gold'],[0,2,'hot'],[1,3,'gold'],[2,4,'hot']],[[[0,2,4],'hot',{d:4}]]));
 np('snmp',2,()=>stack([['v2c',[['public','red'],['open text|čitljivo','red']]],['authNoPriv',[['password|lozinka','green'],['open text|čitljivo','red']]],['authPriv',[['password|lozinka','green'],['locked|šifrovano','green']]]]));
 np('nflow',2,()=>stack([['match (key)|match (ključ)',[['source IP','hot'],['destination IP','hot'],['ports|portovi','hot']]],['collect',[['bytes|bajtovi','gold'],['packets|paketi','gold']]]]));
-np('nflow',5,()=>flow([['v5','','IPv4 only|samo IPv4'],['v9','hot','templates|šabloni'],['IPFIX','green','standard']]));
+np('nflow',5,()=>flow([['v5','','IPv4 only|samo IPv4'],['v9','hot','templates'],['IPFIX','green','standard']]));
 np('span',1,()=>net(196,[['sw',60,50,'SW1'],['sw',200,50,'SW2'],['rt',330,50,''],['pc',60,140,'SPAN'],['pc',200,140,'RSPAN'],['pc',330,140,'ERSPAN']],[[0,1,'gold','VLAN'],[1,2,'hot','GRE'],[0,3,'green'],[1,4,'gold'],[2,5,'hot']]));
 np('span',2,()=>net(190,[['pc',50,50,''],['sw',200,50,'SW1'],['srv',350,50,''],['pc',200,140,'Wireshark']],[[0,1,'hot'],[1,2,'hot'],[1,3,'gold','copy|kopija',{dx:38,dy:8}]],[[[0,1,2],'hot',{d:3}],[[1,3],'gold',{d:3,b:1.5}]]));
 np('sla',3,()=>stack([['ping',[['alive?|živ?','gold']]],['HTTP',[['does it open?|otvara li?','gold']]],['UDP jitter',[['delay|kašnjenje','hot'],['jitter','hot'],['loss|gubitak','hot'],['MOS','green']]]]));
@@ -127,7 +127,7 @@ np('acl_u',0,()=>flow([['the boss\'s mail|mejl od šefa','d'],['who, where, port
 np('aaa_u',4,()=>stack([['Helpdesk',[['show','green'],['conf t','red']]],['Operator',[['show','green'],['interface','green'],['reload','red']]],['Engineer|Inženjer',[['show','green'],['interface','green'],['reload','green']]]]));
 np('virt',0,()=>stack([['before|pre',[['1 app|1 aplikacija','gold'],['1 OS',''],['server 10%','red']]],['now|sada',[['VM  VM  VM  VM','hot'],['hypervisor','gold'],['server 80%','green']]]]));
 np('virt',4,()=>net(170,[['srv',80,45,'Host 1'],['srv',320,45,'Host 2'],['sw',200,130,'distributed']],[[0,2,'hot'],[1,2,'hot'],[0,1,'dash','VM →']],[[[0,1],'gold',{d:4}]]));
-np('virt',5,()=>flow([['Image','gold','frozen meal|smrznuto jelo'],['Engine','','oven: Docker|rerna: Docker'],['Container|Kontejner','hot','on the table|na stolu']]));
+np('virt',5,()=>flow([['Image','gold','frozen meal|smrznuto jelo'],['Engine','','oven: Docker|rerna: Docker'],['Container','hot','on the table|na stolu']]));
 np('virt_g',1,()=>flow([['NIC','','packet|paket'],['CPU: copy 1|CPU: kopija 1','red'],['vSwitch','gold'],['CPU: copy 2|CPU: kopija 2','red'],['VM','green']]));
 np('rest',6,()=>seq([['pc','Script|Skripta'],['srv','Catalyst C.']],[[0,1,'POST  name + password|POST  ime + lozinka','gold'],[1,0,'Token: eyJ...','green'],[0,1,'GET + X-Auth-Token','hot'],[1,0,'200 { ... }','green']]));
 np('json',0,()=>svg(138,box(20,6,360,126,10,G)+tt(38,28,'{',{z:20,a:'start',f:'#10292b'})+box(60,20,130,30,5,AU)+tt(125,40,'"hostname"',{z:14,f:'#1d0d00'})+box(206,20,156,30,5,O)+tt(284,40,'"SW1"',{z:14,f:'#1d0d00'})+box(60,64,130,30,5,AU)+tt(125,84,'"vlans"',{z:14,f:'#1d0d00'})+[10,20,30].map((n,i)=>box(206+i*54,64,48,30,5,O)+tt(230+i*54,84,n,{z:14,f:'#1d0d00'})).join('')+tt(125,118,'name|ime',{z:14,f:'#10292b'})+tt(284,118,'value|vrednost',{z:14,f:'#10292b'})));

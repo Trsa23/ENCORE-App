@@ -119,7 +119,7 @@ const LN=String.raw`
 ^show adjacency detail$ ¦ Shows neighbors and their ready MAC headers. ¦ Pokaže neighbor-e i njihova gotove MAC header-e.
 ^show processes cpu sorted$ ¦ Shows which process uses the CPU most. ¦ Pokaže koji proces najviše troši CPU.
 ^show sdm prefer$ ¦ Shows how the fast memory is divided. ¦ Pokaže kako je podeljena brza memorija.
-^sdm prefer vlan$ ¦ Choose the template with more room for MAC addresses. ¦ Izaberi šablon sa više mesta za MAC adrese.
+^sdm prefer vlan$ ¦ Choose the template with more room for MAC addresses. ¦ Izaberi template sa više mesta za MAC adrese.
 ^reload$ ¦ Restart. Only after it does the new template apply. ¦ Restart. Tek posle njega važi novi šablon.
 ^%CDP-4-NATIVE ¦ CDP warns: the native VLAN is not the same ... ¦ CDP upozorava: native VLAN nije isti ...
 ^on GigabitEthernet1/0/1 \(1\) ¦ ... on my end it is 1, on the other 99. ¦ ... na mom kraju je 1, na drugom 99.
@@ -356,13 +356,13 @@ const LN=String.raw`
 ^ip nat inside$ ¦ Here is the inner side, toward the computers. ¦ Ovde je unutrašnja strana, ka računarima.
 ^ip nat outside$ ¦ Here is the outer side, toward the internet. ¦ Ovde je spoljna strana, ka internetu.
 ^ip nat inside source list (\w+) interface (\S+) overload$ ¦ Whoever is on the list $1 goes out with the address of the port $2. overload = many share one address. ¦ Ko je na spisku $1, izlazi sa adresom porta $2. overload = mnogi dele jednu adresu.
-^ip nat inside source list (\w+) pool (\w+) overload$ ¦ Those from the list $1 share the addresses from the bag $2, by ports. ¦ Oni sa spiska $1 dele adrese iz vreće $2, po portovima.
-^ip nat inside source list (\w+) pool (\w+)$ ¦ Each one from the list $1 gets one address from the bag $2. ¦ Svako sa spiska $1 dobije jednu adresu iz vreće $2.
+^ip nat inside source list (\w+) pool (\w+) overload$ ¦ Those from the list $1 share the addresses from the pool $2, by ports. ¦ Oni sa spiska $1 dele adrese iz pool-a $2, po portovima.
+^ip nat inside source list (\w+) pool (\w+)$ ¦ Each one from the list $1 gets one address from the pool $2. ¦ Svako sa spiska $1 dobije jednu adresu iz pool-a $2.
 ^ip nat inside source static tcp (\S+) (\d+) interface (\S+) (\d+)$ ¦ Who comes to the address of the port $3 on $4 goes to the server $1. ¦ Ko dođe na adresu porta $3 na $4, ide na server $1.
 ^ip nat inside source static tcp (\S+) (\d+) (\S+) (\d+)$ ¦ Who comes to $3 on port $4 goes to the server $1. ¦ Ko dođe na $3 na port $4, ide na server $1.
 ^ip nat inside source static (\S+) (\S+)$ ¦ The server $1 is always seen from outside as $2. ¦ Server $1 se spolja uvek vidi kao $2.
 ^ip nat outside source static (\S+) (\S+) add-route$ ¦ The foreign server $1 is seen by our people as $2. add-route = add the route to it at once. ¦ Tuđi server $1 naši ljudi vide kao $2. add-route = odmah dodaj i rutu do njega.
-^ip nat pool (\w+) (\S+) (\S+) prefix-length (\d+)$ ¦ A bag of addresses called $1: from $2 to $3. ¦ Vreća adresa po imenu $1: od $2 do $3.
+^ip nat pool (\w+) (\S+) (\S+) prefix-length (\d+)$ ¦ A pool of addresses called $1: from $2 to $3. ¦ Pool adresa po imenu $1: od $2 do $3.
 ^! or, shared by ports:$ ¦ Everything after ! is only a note. ¦ Sve posle ! je samo beleška.
 ^ip nat translation timeout (\d+)$ ¦ Forget a translation after $1 seconds of silence. ¦ Zaboravi prevod posle $1 sekundi tišine.
 ^clear ip nat translation \*$ ¦ Delete all translations. It breaks everybody's connections! ¦ Obriši sve prevode. Prekida svima veze!
@@ -797,6 +797,31 @@ const LN=String.raw`
 ^Configuration register is 0x2102$ ¦ 0x2102 = start normally, with the saved settings. ¦ 0x2102 = kreni normalno, sa sačuvanim podešavanjima.
 ^show tech-support \| redirect ¦ Collects everything about the device and sends it into a file. ¦ Skupi sve o uređaju i pošalji u fajl.
 ^copy flash:tech\.txt ¦ Copies that file to the server. ¦ Kopira taj fajl na server.
+^No authoritative response ¦ Silence: no server answered. That is not a "no". ¦ Tišina: nijedan server nije odgovorio. To nije „ne".
+^ports = \{"Gi1/0/1": "up" ¦ A dictionary: the name of the port is the key, its state is the value. ¦ Rečnik: ime porta je ključ, a njegovo stanje vrednost.
+^down = 0$ ¦ The counter starts from zero. ¦ Brojač kreće od nule.
+^for name, state in ports\.items\(\):$ ¦ For each port take the name and the state, and do this: ¦ Za svaki port uzmi ime i stanje, i uradi ovo:
+^if state == "down":$ ¦ if the port is down: ¦ ako je port down:
+^down \+= 1$ ¦ add one to the counter, ¦ dodaj jedan na brojač,
+^print\(name\)$ ¦ and write its name. ¦ i ispiši njegovo ime.
+^print\("Total:", down\)$ ¦ It is at the edge, so it runs once, at the end: Total: 2. ¦ Stoji uz ivicu, pa se izvrši jednom, na kraju: Total: 2.
+^Latest operation return code: Timeout$ ¦ The last test got no answer. ¦ Poslednji test nije dobio odgovor.
+^Number of successes: (\d+)$ ¦ The test succeeded $1 times. ¦ Test je uspeo $1 puta.
+^Number of failures: (\d+)$ ¦ It failed $1 times. If this grows, the fault is happening now. ¦ Nije uspeo $1 puta. Ako ovo raste, kvar je upravo sada.
+^Standard IP access list (\w+)$ ¦ The list is called $1 and it looks only at the source. ¦ Spisak se zove $1 i gleda samo izvor.
+^(\d+) permit (\S+), wildcard bits (\S+) \((\d+) matches\)$ ¦ Row $1 lets through addresses from the network $2 (wildcard $3). It caught $4 packets. ¦ Red $1 pušta adrese iz mreže $2 (wildcard $3). Uhvatio je $4 paketa.
+^-> 400 Bad Request$ ¦ The answer: the request is not good. ¦ Odgovor: zahtev nije dobar.
+^\{ "ietf-restconf:errors" ¦ In the body is a list of errors. ¦ U telu je spisak grešaka.
+^"error-type" ¦ In which part the error happened: here in the application, that is, in the data. ¦ U kom delu je greška: ovde u aplikaciji, to jest u podacima.
+^"error-tag" ¦ The kind of error: I do not know that field. ¦ Vrsta greške: to polje ne poznajem.
+^"error-message" ¦ Exactly which one: descripton, with a typing mistake. ¦ Tačno koje: descripton, sa greškom u kucanju.
+^5 minute offered rate (\d+) bps, drop rate (\d+) bps$ ¦ $1 bits per second come into this class, and $2 are thrown away. ¦ U ovu klasu dolazi $1 bita u sekundi, a baca se $2.
+^\(queue depth/total drops ¦ Now waiting / thrown away in total / thrown away for lack of memory. Here all zero: good. ¦ Sada čeka / ukupno bačeno / bačeno zbog nedostatka memorije. Ovde sve nula: dobro.
+^RPF information for \? \((\S+)\)$ ¦ The answer for the sender $1. ? = it has no name in DNS, that is not a fault. ¦ Odgovor za pošiljaoca $1. ? = nema ime u DNS-u, to nije kvar.
+^RPF interface: (\S+)$ ¦ I expect him only on the port $1. From others I throw it away. ¦ Očekujem ga samo na portu $1. Sa ostalih bacam.
+^RPF neighbor: \? \((\S+)\)$ ¦ The stream should come from the neighbor $1. ¦ Strim treba da dođe od neighbor-a $1.
+^show spanning-tree mst configuration digest$ ¦ Shows the name, revision and the fingerprint of the VLAN map. ¦ Pokaže ime, revision i otisak mape VLAN-ova.
+^Digest +0x ¦ The fingerprint of the map. It must be the same on all the switches in the region. ¦ Otisak mape. Mora biti isti na svim svičevima u regionu.
 `.trim().split('\n').map(r=>{const p=r.split(' ¦ ');if(p.length!=3)throw Error('y: '+r);const g=p[0].match(/^@(\S+) (.*)$/);return[new RegExp(g?g[2]:p[0]),p[1],p[2],g?g[1]:'']});
 const lineOf=raw=>raw.replace(/^\s*[A-Za-z][\w-]+(\([\w-]+\))?[#>]\s*/,'').replace(/\s+#\s.*$/,'').trim();
 const explainLine=(raw,sr,all='')=>{const s=lineOf(raw);if(!s)return'';for(const[r,e,x,g]of LN){if(g&&!all.includes(g))continue;const m=s.match(r);if(m)return(sr?x:e).replace(/\$(\d)/g,(_,n)=>(m[n]??'').trim().replace(/</g,'&lt;'))}return null};

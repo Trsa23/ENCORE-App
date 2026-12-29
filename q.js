@@ -26,7 +26,7 @@ qf('fhrp0','HSRP: R1 (priority 110) returns after a failure, but stays standby. 
 qf('fhrp3','HSRP: R1 is active with priority 110 and tracking decrement 5, R2 has 100 and preempt. The uplink of R1 fails. What happens?','HSRP: R1 je active, ima priority 110 i tracking decrement 5. R2 ima 100 i preempt. Uplink na R1 padne. Šta se dešava?');
 qf('ipsec0','Which part of IPsec encrypts the data?','Koji deo IPsec-a šifruje podatke?');
 qf('ipsec2','In show crypto ipsec sa the number of encaps grows, and decaps stays at 0. Where is the problem?','U show crypto ipsec sa broj encaps raste, a decaps stoji na 0. Gde je problem?');
-qf('ha1','Your chassis must survive a supervisor switchover without losing OSPF. The neighbor is an old router that does not know Graceful Restart. What do you use?','Tvoj uređaj treba da pređe na drugi supervizor, a da OSPF ne padne. Neighbor je stari ruter koji ne zna Graceful Restart. Šta koristiš?');
+qf('ha1','Your chassis must survive a supervisor switchover without losing OSPF. The neighbor is an old router that does not know Graceful Restart. What do you use?','Tvoj uređaj treba da pređe na drugi supervisor, a da OSPF ne padne. Neighbor je stari ruter koji ne zna Graceful Restart. Šta koristiš?');
 qf('snmp3','To which port of the server does a device send SNMP traps?','Na koji port servera uređaj šalje SNMP trap poruke?');
 qf('sla1','A static route should disappear when an IP SLA test fails. What connects the two?','Statička ruta treba da nestane kad IP SLA test ne prođe. Šta spaja to dvoje?');
 qf('copp2','You turn on CoPP on a router that is already working in the company. What is the safest first step?','Uključuješ CoPP na ruteru koji već radi u firmi. Koji je najbezbedniji prvi korak?');

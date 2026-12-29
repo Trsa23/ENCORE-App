@@ -61,7 +61,7 @@ Q('best','snmp','Which SNMP setup gives the MOST secure monitoring?','Koje SNMP 
 ['SNMPv2c with inform messages','Inform is a confirmation of delivery, not security.','Inform je potvrda prijema, a ne bezbednost.']],1,'The first two are both v3 and both have auth. The difference is in one word: Priv or NoPriv.','Prva dva su oba v3 i oba imaju auth. Razlika je u jednoj reči: Priv ili NoPriv.');
 Q('best','ha','Hosts must keep a working default gateway when an ENTIRE distribution switch fails. What is the BEST solution?','Računari moraju da zadrže gateway i kad otkaže CEO distribution svič. Šta je NAJBOLJE rešenje?','',[
 ['HSRP between two distribution switches','The second box takes over the IP and the MAC of the gateway.','Druga kutija preuzima IP i MAC adresu gateway-a.'],
-['SSO with NSF in the chassis','Saves you from the failure of one <b>supervisor</b>, not of the whole box.','Spasava te od otkaza jednog <b>supervizora</b>, a ne cele kutije.'],
+['SSO with NSF in the chassis','Saves you from the failure of one <b>supervisor</b>, not of the whole box.','Spasava te od otkaza jednog <b>supervisora</b>, a ne cele kutije.'],
 ['Graceful restart toward the core','Helps routing survive a restart. It gives nothing to the hosts.','Pomaže rutiranju da preživi restart. Računarima ne daje ništa.'],
 ['An EtherChannel to the distribution switch','Saves you from a broken cable, but both cables go to the same dead box.','Spasava te od prekinutog kabla, ali oba kabla idu u istu mrtvu kutiju.']],1,'All four are high availability. The word ENTIRE throws out three.','Sva četiri su visoka dostupnost. Reč ENTIRE izbacuje tri.');
 Q('best','queue','A branch router has a 1 Gbps port and a contract for 100 Mbps. Voice breaks up when the line is busy. What is the MOST effective fix?','Ruter u filijali ima port od 1 Gbps i ugovor od 100 Mbps. Glas puca kad je gužva. Šta NAJVIŠE pomaže?','',[
@@ -234,7 +234,7 @@ Q('real','nflow','A link is 90 % full. Why would you use NetFlow and not only SN
 ['It shows how full the link is','SNMP already told you that: 90 %.','To ti je već rekao SNMP: 90 %.'],
 ['It sends data to a server over UDP','True, but SNMP does that as well.','Tačno, ali to radi i SNMP.'],
 ['Version 9 uses templates','True, but it does not help you with the full link.','Tačno, ali ti to ne pomaže oko pune veze.']],1,'Look for the <b>difference</b> between the two, not for a true fact about one of them.','Traži <b>razliku</b> između ta dva, a ne tačnu činjenicu o jednom.');
-Q('real','virt','What is the main reason why a container starts faster than a virtual machine?','Koji je glavni razlog što se kontejner pokreće brže od virtuelne mašine?','',[
+Q('real','virt','What is the main reason why a container starts faster than a virtual machine?','Koji je glavni razlog što se container pokreće brže od virtuelne mašine?','',[
 ['It uses the kernel of the host, which is already running','A VM must wake up a whole operating system first.','VM prvo mora da probudi ceo operativni sistem.'],
 ['It is often managed by Kubernetes','True, but Kubernetes only gives orders, it does not start faster because of it.','Tačno, ali Kubernetes samo izdaje naređenja, ne kreće brže zbog toga.'],
 ['It is isolated more strongly than a VM','Not true, it is the other way round.','Netačno, obrnuto je.'],

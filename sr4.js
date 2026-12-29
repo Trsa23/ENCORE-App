@@ -20,7 +20,7 @@ q:[['Šta sam SSO NE čuva?',['Adjacency u rutiranju','Layer 2 stanje','Konfigur
 ['Šta radi NSF?',['Prosleđuje pakete dok se rutiranje oporavlja','Bira active ruter','Kopira IOS'],'Non-stop forwarding.']]});
 sr('sda',{n:'SD-Access',c:[
 ['Pravila idu za korisnikom','U klasičnoj mreži pravila zavise od VLAN-a i IP adrese. U <b>SD-Access</b> zavise od toga <b>ko</b> si. Pređeš na drugi sprat i pravila idu sa tobom.'],
-['Četiri ravni. Nauči ovu tabelu',t('Plane|Tehnologija|Posao\nControl|LISP|Gde je korisnik?\nData|VXLAN|Nosi saobraćaj\nPolicy|TrustSec (SGT)|Ko sme sa kim?\nManagement|Catalyst Center|Podešava i nadgleda')],
+['Četiri plane-a. Nauči ovu tabelu',t('Plane|Tehnologija|Posao\nControl|LISP|Gde je korisnik?\nData|VXLAN|Nosi saobraćaj\nPolicy|TrustSec (SGT)|Ko sme sa kim?\nManagement|Catalyst Center|Podešava i nadgleda')],
 ['Underlay i overlay','<b>Underlay</b>: pravi kablovi i jednostavno rutiranje. Catalyst Center može sam da ga napravi preko IS-IS-a (LAN automation). <b>Overlay</b>: virtuelne mreže iznad.'],
 ['Uloge',t('Čvor|Posao\nEdge|Tu se povezuju korisnici. Kao access svič\nControl plane|LISP baza: ko je gde\nBorder|Vrata ka spolja\nIntermediate|Samo prosleđuje u underlay-u')],
 ['Dva nivoa razdvajanja','<b>Macro</b>: virtuelne mreže (VN), a to su VRF-ovi. Zaposleni i kamere se nikad ne sreću. <b>Micro</b>: SGT grupe unutar jedne VN.'],
@@ -32,8 +32,8 @@ q:[['Koja tehnologija je control plane u SD-Access?',['LISP','VXLAN','OSPF'],'VX
 ['VLAN mora da postoji i u starom kampusu i u fabric-u tokom prelaska. Šta koristiš?',['Layer 2 handoff na border čvoru','GRE tunel sa svakog edge-a','HSRP između edge čvorova'],'Spaja VLAN sa mrežom u fabric-u.']]});
 sr('sdwan',{n:'Catalyst SD-WAN',c:[
 ['Problem','50 filijala, svaki ruter podešen ručno. <b>SD-WAN</b> upravlja svima sa jednog mesta i koristi internet, MPLS i 5G u isto vreme.'],
-['Ravni i nova imena','Knjiga koristi stara imena, ispit nova.',t('Plane|Novo ime|Staro ime\nManagement|SD-WAN Manager|vManage\nControl|SD-WAN Controller|vSmart\nOrchestration|SD-WAN Validator|vBond\nData|WAN Edge|cEdge, vEdge')],
-['Ko šta radi','<b>Manager</b>: web interfejs, šabloni, API. <b>Controller</b>: šalje rute i policy preko <b>OMP</b>. <b>Validator</b>: prvi kontakt, proverava uređaje i pomaže oko NAT-a. <b>WAN Edge</b>: nosi saobraćaj kroz IPsec.'],
+['Plane-ovi i nova imena','Knjiga koristi stara imena, ispit nova.',t('Plane|Novo ime|Staro ime\nManagement|SD-WAN Manager|vManage\nControl|SD-WAN Controller|vSmart\nOrchestration|SD-WAN Validator|vBond\nData|WAN Edge|cEdge, vEdge')],
+['Ko šta radi','<b>Manager</b>: web interfejs, template-i, API. <b>Controller</b>: šalje rute i policy preko <b>OMP</b>. <b>Validator</b>: prvi kontakt, proverava uređaje i pomaže oko NAT-a. <b>WAN Edge</b>: nosi saobraćaj kroz IPsec.'],
 ['Reči koje ti trebaju',t('Izraz|Značenje\nOMP|Protokol između kontrolera i edge rutera\nTLOC|Jedan izlaz jednog rutera: system IP, color, encapsulation\nBFD|Meri gubitak, kašnjenje i jitter u svakom tunelu\nVPN 0|Transport, ka WAN-u\nVPN 512|Upravljanje')],
 ['Application-aware routing','Kažeš: glasu treba gubitak ispod 1% i kašnjenje ispod 150 ms. BFD stalno meri tunele. Ako MPLS postane loš, glas prelazi na drugi link.'],
 ['Prednosti i ograničenja','<b>Dobro</b>: jeftiniji linkovi, jedna policy, brze nove filijale, pregled. <b>Ograničenja</b>: licence, zavisnost od kontrolera, nova znanja za tim i internet linkovi bez garantovanog kvaliteta.']],

@@ -13,11 +13,11 @@ sr('static',{n:'Statičke rute',c:[
 ['Rutu pišeš sam','Za 10.2.0.0/24 šalji na 10.0.0.2.'],
 ['Tri načina',t('Tip|Šta zadaješ\nDirectly attached|Izlazni interfejs. Dobro na serijskom linku, loše na Ethernetu\nRecursive|Next hop. Ruter sam traži kako do njega\nFully specified|Interfejs i next hop. Najbolje na Ethernetu')],
 ['Floating static: rezerva','Daj statičkoj ruti veći AD nego što ima glavni protokol. Pojavi se tek kad glavna ruta nestane.'],
-['Null0: korpa za smeće','Ruta ka <b>Null0</b> odbacuje pakete. Sprečava loop kad oglašavaš zbirnu rutu, a nemaš sve manje mreže iz nje.'],
+['Null0: korpa za smeće','Ruta ka <b>Null0</b> odbacuje pakete. Sprečava loop kad oglašavaš summary rutu, a nemaš sve manje mreže iz nje.'],
 ['IPv6','@']],
 w:'Statička ruta ne primećuje kvar dalje na putu: interfejs je i dalje podignut. Spoji je sa IP SLA praćenjem, to učiš u poglavlju 24.',
 q:[['Hoćeš statičku rezervu za OSPF. Koji AD odgovara?',['120','1','90'],'Mora biti veći od 110, da OSPF pobeđuje dok radi.'],
-['Zašto dodaješ rutu ka Null0 za zbirnu rutu?',['Da sprečiš loop u rutiranju','Da ruta bude brža','Da beležiš svaki paket'],'Nepoznati delovi se odbacuju, umesto da se vrate po default ruti.'],
+['Zašto dodaješ rutu ka Null0 za summary rutu?',['Da sprečiš loop u rutiranju','Da ruta bude brža','Da beležiš svaki paket'],'Nepoznati delovi se odbacuju, umesto da se vrate po default ruti.'],
 ['Najbolji tip statičke rute na Ethernetu?',['Fully specified','Directly attached','Null0'],'Sa samim interfejsom ruter bi slao ARP za svako odredište.']],
 k:['Dodaj statičku rutu i rezervnu default rutu','Do 10.2.0.0/24 preko 10.0.0.2','Default ruta preko 192.0.2.1 sa AD 200','Prikaži statičke rute']});
 sr('pbr',{n:'Policy-based routing',c:[
@@ -45,7 +45,7 @@ sr('eigrp',{n:'EIGRP ideje',c:[
 ['Ispit traži ideju','Za ENCOR <b>porediš</b> EIGRP sa OSPF-om. Ne treba ti duboko podešavanje. EIGRP koristi algoritam <b>DUAL</b> i drži spremnu rezervu bez loop-a.'],
 ['Successor i feasible successor',t('Izraz|Značenje\nSuccessor|Najbolji next hop\nFeasible distance (FD)|Moja najniža metrika do mreže\nReported distance (RD)|Metrika koju ima neighbor\nFeasible successor|Rezervni next hop, bezbedan odmah')],
 ['Feasibility condition','Neighbor je bezbedna rezerva ako je njegov <b>RD manji od mog FD</b>. Tada je bliži cilju od mene, pa ne može da šalje preko mene.',t('Neighbor|RD|Rezerva ako je moj FD 3000?\nR2|2500|Da\nR3|3500|Ne')],
-['Nema rezerve? Pitaj','Bez feasible successora ruta postaje <b>active</b> i ruter šalje <b>query</b> poruke. Zbirne rute ograničavaju dokle one idu. Ako odgovor ne stigne, dobiješ <b>stuck in active</b>.'],
+['Nema rezerve? Pitaj','Bez feasible successora ruta postaje <b>active</b> i ruter šalje <b>query</b> poruke. Summary rute ograničavaju dokle one idu. Ako odgovor ne stigne, dobiješ <b>stuck in active</b>.'],
 ['Metrika i opterećenje','Metrika podrazumevano koristi <b>najmanji bandwidth</b> na putu i <b>ukupan delay</b> (K1 i K3). <code>variance</code> dozvoljava <b>nejednaku</b> podelu, ali samo preko feasible successora.'],
 ['Brojevi','Protokol 88. Multicast 224.0.0.10. Hello 5 s i hold 15 s (60 i 180 na sporim multipoint linkovima). Neighbor-i moraju imati isti AS broj i iste K vrednosti.']],
 w:'EIGRP živi uglavnom u čistim Cisco mrežama. U mešanoj mreži obično srećeš OSPF unutra i BGP na ivici.',
@@ -111,7 +111,7 @@ k:['Zaviri u OSPF bazu','Prikaži pregled baze','Prikaži LSA tip 1 detaljno','P
 sr('ospfsum',{n:'OSPF: sumiranje i filter',c:[
 ['Mnogo mreža, jedan red','Area 1 ima 10.1.0.0/24 do 10.1.255.0/24. ABR može da oglasi jednu rutu, 10.1.0.0/16. Tabele su manje, a jedna nestabilna /24 ne smeta drugim area.'],
 ['Sumiraš na ABR-u','Između area: <code>area range</code> na ABR-u. Broj area je tamo <b>odakle mreže dolaze</b>. Ruter sam doda rutu ka Null0.','@<p>Za external rute: <code>summary-address</code> na ASBR-u.</p>'],
-['Sakrij mrežu','Dodaj <code>not-advertise</code>, i ABR ne šalje ni zbirnu rutu ni manje mreže.'],
+['Sakrij mrežu','Dodaj <code>not-advertise</code>, i ABR ne šalje ni summary rutu ni manje mreže.'],
 ['Filter area','Prefix list na ABR-u filtrira LSA tip 3 koji ulaze (<b>in</b>) u area ili izlaze (<b>out</b>) iz nje.'],
 ['Zašto ne unutar area?','Svi ruteri u area moraju imati <b>istu</b> bazu. <code>distribute-list in</code> samo sakrije rutu iz tabele rutiranja <b>tog</b> rutera. LSA ide dalje ostalima.']],
 w:'Adrese planiraj tako da svaka lokacija bude jedan blok. Onda jedan red sumira celu lokaciju.',

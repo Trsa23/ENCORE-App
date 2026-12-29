@@ -4,7 +4,7 @@ ip multicast-routing|First this, otherwise the router throws multicast away.|Prv
 ip pim sparse-mode|On every port along the way, also toward the viewers (it turns on IGMP too).|Na svakom portu duž puta, i ka gledaocima (uključuje i IGMP).
 ip pim rp-address 10.0.0.1|RP by hand. It must be the same on <b>all</b> routers.|RP ručno. Mora biti isti na <b>svim</b> ruterima.
 ip pim dr-priority 200|Who is the DR in a network: the one that reports viewers to the RP. The higher wins, then the higher IP.|Ko je DR u mreži: onaj koji gledaoce prijavljuje RP-u. Veći pobeđuje, pa veća IP.
-ip pim spt-threshold infinity|Stay on the common tree and do not switch to the shorter one. By default it switches after the first packet.|Ostani na zajedničkom drvetu i ne prelazi na kraće. Podrazumevano pređe posle prvog paketa.
+ip pim spt-threshold infinity|Stay on the common tree and do not switch to the shorter one. By default it switches after the first packet.|Ostani na zajedničkom tree-u i ne prelazi na kraći. Podrazumevano pređe posle prvog paketa.
 ip pim bidir-enable|Allows bidirectional PIM, for groups where everybody speaks (many to many).|Dozvoljava dvosmerni PIM, za grupe gde svi pričaju (mnogi ka mnogima).
 ip pim ssm default|SSM for 232.0.0.0/8: the viewer names the sender too, so no RP is needed.|SSM za 232.0.0.0/8: gledalac kaže i ko je pošiljalac, pa RP ne treba.`),
 kc('Let the RP be found automatically','Neka se RP sam pronađe','By hand is fine for five routers. For fifty there are two automatic ways. Choose one, do not mix them.','Ručno je u redu za pet rutera. Za pedeset postoje dva automatska načina. Izaberi jedan, ne mešaj ih.',`
@@ -56,7 +56,7 @@ set dscp ef|Write a mark. It travels through the whole network, CoS is lost at t
 priority percent 20|<b>LLQ</b>: goes first, but at most 20 % when the line is full. For voice.|<b>LLQ</b>: ide prvi, ali najviše 20 % kad je linija puna. Za glas.
 priority level 1 percent 15|Two fast lanes: level 1 (voice) before level 2 (video).|Dve brze trake: level 1 (glas) pre level 2 (video).
 bandwidth percent 30|<b>CBWFQ</b>: <b>at least</b> 30 % when it is crowded. When it is empty, may take more.|<b>CBWFQ</b>: <b>najmanje</b> 30 % kad je gužva. Kad je prazno, sme više.
-bandwidth remaining percent 40|A percentage of what the priority queue left.|Procenat od onoga što je ostalo posle priority reda.
+bandwidth remaining percent 40|A percentage of what the priority queue left.|Procenat od onoga što je ostalo posle priority queue-a.
 fair-queue|Inside the class everybody gets a turn, one download does not suffocate the others.|Unutar klase svako dođe na red, jedan download ne uguši ostale.
 queue-limit 128 packets|How long the queue may be. Longer = fewer drops, but more delay.|Koliko dug sme da bude red. Duži = manje bacanja, ali više kašnjenja.
 random-detect dscp-based|<b>WRED</b>: before the queue fills up, it throws away a few packets, those with a worse mark first. TCP slows down in time.|<b>WRED</b>: pre nego što se red napuni, baci poneki paket, prvo one sa lošijom oznakom. TCP uspori na vreme.
@@ -128,11 +128,11 @@ ip nat inside|On the port toward your computers.|Na portu ka tvojim računarima.
 ip nat outside|On the port toward the internet.|Na portu ka internetu.
 ip nat inside source static 10.1.1.20 203.0.113.20|One to one, always. For a server.|Jedan za jedan, uvek. Za server.
 ip nat inside source static tcp 10.1.1.20 443 203.0.113.5 443|Only one port. The rest of the public address stays free.|Samo jedan port. Ostatak javne adrese ostaje slobodan.
-ip nat pool PUB 203.0.113.10 203.0.113.20 prefix-length 24|A bag of public addresses.|Vreća javnih adresa.
-ip nat inside source list LAN pool PUB|From the bag, one to one. When the bag is empty, new ones are <b>thrown away</b>.|Iz vreće, jedan za jedan. Kad se vreća isprazni, novi se <b>bacaju</b>.
+ip nat pool PUB 203.0.113.10 203.0.113.20 prefix-length 24|A pool of public addresses.|Pool javnih adresa.
+ip nat inside source list LAN pool PUB|From the bag, one to one. When the pool is empty, new ones are <b>thrown away</b>.|Iz pool-a, jedan za jedan. Kad se pool isprazni, novi se <b>bacaju</b>.
 ip nat inside source list LAN interface gi0/0 overload|PAT: everybody behind one address, distinguished by port. This is what you have at home.|PAT: svi iza jedne adrese, razlikuju se po portu. To imaš kod kuće.
 show ip nat translations|The table: who is hidden behind which address.|Tabela: ko se krije iza koje adrese.
-show ip nat statistics|How many, which port is inside and which outside, how much is left in the bag.|Koliko, koji port je inside, a koji outside, koliko je ostalo u vreći.
+show ip nat statistics|How many, which port is inside and which outside, how much is left in the pool.|Koliko, koji port je inside, a koji outside, koliko je ostalo u vreći.
 clear ip nat translation *|Erase the table. Needed when you change NAT and the old entries still live.|Obriši tabelu. Treba kad promeniš NAT, a stari zapisi još žive.
 ip nat translation timeout 3600|How long an unused entry lives. Default 24 h.|Koliko živi neiskorišćen zapis. Podrazumevano 24 h.`)],[
 ['',['HSRP: R1 has priority 110 and comes back after a fault, but R2 (100) stays Active. What is missing on R1?',['standby 10 preempt','standby 10 track 1','standby version 2'],'In HSRP it is off by default. In VRRP it is on.'],['HSRP: R1 ima priority 110 i vrati se posle kvara, ali R2 (100) ostaje Active. Šta fali na R1?',['standby 10 preempt','standby 10 track 1','standby version 2'],'Kod HSRP-a je podrazumevano isključen. Kod VRRP-a je uključen.']],

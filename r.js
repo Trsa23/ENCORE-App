@@ -443,6 +443,7 @@ header~|-|The front part of a message: from whom, to whom.|Prednji deo poruke: o
 cost~|-|The price of a road. The lower one wins.|Cena puta. Manja pobeđuje.
 priority~|-|A number that says who has the advantage.|Broj koji kaže ko ima prednost.
 policy|-|A set of rules that is applied to traffic.|Skup pravila koji se primenjuje na saobraćaj.
+queue~|-|The line in which packets wait until the link is free.|Red u kom paketi čekaju da link bude slobodan.
 tree~|-|Roads that branch from one point, without a circle.|Putevi koji se granaju iz jedne tačke, bez kruga.
 flag~|-|A small mark, on or off.|Mala oznaka: uključena ili isključena.
 handshake|-|The agreement of two sides before they start talking.|Dogovor dve strane pre nego što počnu da pričaju.

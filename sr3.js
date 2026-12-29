@@ -51,7 +51,7 @@ w:'QoS ne pravi bandwidth. Samo odlučuje ko trpi kad je link pun. Na linku koji
 q:[['Koji model koristi RSVP rezervacije?',['IntServ','DiffServ','Best effort'],'Pamti svaki tok posebno, pa ne može da raste.'],
 ['Šta je podrazumevano u class map?',['match-all','match-any','class-default'],'Kod match-all svaki uslov mora biti ispunjen.'],
 ['Koja komanda stavlja policy na interfejs?',['service-policy','policy-map','class-map'],'Dodaj smer: input ili output.']],
-k:['Daj prednost glasu na Gi0/0','Klasa VOICE, dovoljan je jedan uslov','Obuhvati DSCP EF','Napravi policy WAN','Dodaj klasu VOICE','Priority red sa 10 procenata','Otvori Gi0/0','Primeni policy na odlazni saobraćaj','Vidi brojače na Gi0/0']});
+k:['Daj prednost glasu na Gi0/0','Klasa VOICE, dovoljan je jedan uslov','Obuhvati DSCP EF','Napravi policy WAN','Dodaj klasu VOICE','Priority queue sa 10 procenata','Otvori Gi0/0','Primeni policy na odlazni saobraćaj','Vidi brojače na Gi0/0']});
 sr('mark',{n:'QoS: označavanje',c:[
 ['Razvrstaj jednom, obeleži, pa veruj','Pažljivo pogledaj paket jednom, blizu izvora, i upiši oznaku. Ostali uređaji samo čitaju oznaku.'],
 ['Gde stoji oznaka',t('Layer|Polje|Veličina\n2|CoS (PCP) u 802.1Q tagu|3 bita, 0-7\n3|DSCP u IP header-u|6 bita, 0-63')+'<p>CoS postoji samo na frejmovima sa tagom. DSCP preživi ceo put.</p>'],
@@ -75,7 +75,7 @@ q:[['Šta čuva višak paketa u baferu?',['Shaping','Policing','Označavanje'],'
 ['Šta je CIR?',['Dogovorena prosečna brzina','Veličina kante','Najveći nalet u bajtovima'],'Committed information rate.']],
 k:['Ograniči odlazni saobraćaj na Gi0/0 na 100 Mbps, shaping','Napravi policy SHAPE','Koristi podrazumevanu klasu','Prosečna brzina 100000000 bita u sekundi','Otvori Gi0/0','Primeni na odlazni saobraćaj','Proveri brojače']});
 sr('queue',{n:'QoS: redovi čekanja',c:[
-['Redovi rade tek kad je link pun','Paketi čekaju u softverskim redovima. Scheduler odlučuje ko je sledeći.'],
+['Redovi rade tek kad je link pun','Paketi čekaju u softverskim redovima. Takav red se zove <b>queue</b>. Scheduler odlučuje ko je sledeći.'],
 ['Dva tipa reda koja ti trebaju',t('Red|Komanda|Daje\nCBWFQ|bandwidth|Najmanje toliko kad je link pun\nLLQ|priority|Ide prvi, malo kašnjenje, za glas')],
 ['Zašto priority ima granicu','Red koji uvek ide prvi mogao bi da uguši ostale. Zato je LLQ pri zagušenju <b>ograničen</b> na svoju vrednost. Čest savet: do oko 33% linka.'],
 ['Ne čekaj da se red napuni','Pun red odbacuje sve (<b>tail drop</b>). Mnogo TCP tokova uspori zajedno, pa zajedno ubrza: <b>TCP global synchronization</b>. <b>WRED</b> ranije i nasumično odbaci po koji paket. Pomaže TCP-u, zato ga ne koristi za glas.'],
